@@ -1,0 +1,84 @@
+{
+  "more-itertools": {
+    "before": {
+      "source_sha256": "4c5b66ad67598091ea54ccfa4fffdf746619f90d7d8adcd4204e5a7aae05b1b6",
+      "task_id": "34669ca3-1b67-4855-9a38-7508b114749e",
+      "analysis_id": "879583bf-c5f9-4116-9dc5-827dab355cf1",
+      "seconds": 11.246,
+      "findings": [
+        {
+          "rule": "python:S8493",
+          "line": 411,
+          "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+        }
+      ],
+      "revision": "5bf957ea572ff864ef78de8c384e9230a75f24e1",
+      "path": "more_itertools/more.py",
+      "project": "vericode-extension-91d98cf716dd474984c846be83f52e48"
+    },
+    "after": {
+      "source_sha256": "7d8cbc29244a71a1693ce0f9223b4f15bcd8f52bcb688cc8a800fd406c9e1fd8",
+      "task_id": "f39ab26f-9e88-42c8-9368-b927f2966306",
+      "analysis_id": "c1d330d3-dd9f-4583-9db5-1bf1dbe5212e",
+      "seconds": 11.675,
+      "findings": [],
+      "revision": "ada89cfa1318bb3438afab05a38b867f2e8c0106",
+      "path": "more_itertools/more.py",
+      "project": "vericode-extension-44637fe5a67c48e1b213a00b87524566"
+    }
+  },
+  "pypdf": {
+    "before": {
+      "source_sha256": "0974bc1d7c8f465f870fecaa703f860f8f2f8423bb139714c5ff8d800b933ff3",
+      "task_id": "6f57a972-79ab-4545-bfb9-a3cb0362f0ce",
+      "analysis_id": "27f11e47-1dba-41a8-9009-492eb7703af1",
+      "seconds": 9.186,
+      "findings": [
+        {
+          "rule": "python:S8493",
+          "line": 671,
+          "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+        },
+        {
+          "rule": "python:S8493",
+          "line": 677,
+          "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+        }
+      ],
+      "revision": "cb32323a4c2581c0a0c395bbe2320b6ca776c67d",
+      "path": "PyPDF2/generic.py",
+      "project": "vericode-extension-c6124676f1244bafadf5220fd9d4a6bf"
+    },
+    "after": {
+      "source_sha256": "c72e2148a91c385111b7389aac72810e754d055c0703e0b1cdbd052137fd569b",
+      "task_id": "86d9b941-05cd-4cf1-8255-805e9b5c106a",
+      "analysis_id": "69399836-6afb-455a-afa7-8e168758ea42",
+      "seconds": 9.318,
+      "findings": [
+        {
+          "rule": "python:S8493",
+          "line": 686,
+          "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+        },
+        {
+          "rule": "python:S8493",
+          "line": 695,
+          "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+        },
+        {
+          "rule": "python:S8504",
+          "line": 1057,
+          "message": "Add a return statement to this property method."
+        },
+        {
+          "rule": "python:S2201",
+          "line": 1063,
+          "message": "The return value of \"dict.get\" must be used."
+        }
+      ],
+      "revision": "fcd1aed0f762d5c26eba9bcdff4eb8e0eb39ca8f",
+      "path": "PyPDF2/generic.py",
+      "project": "vericode-extension-42ad470bfae545d39537eaa48e3794d1"
+    }
+  }
+}

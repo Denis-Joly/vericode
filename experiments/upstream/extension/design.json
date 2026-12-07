@@ -1,0 +1,44 @@
+{
+  "more-itertools": {
+    "repository": "more-itertools/more-itertools",
+    "module": "more_itertools.more",
+    "test_file": "more_itertools/tests/test_more.py",
+    "scope": "Inside intersperse(e, iterable), which interleaves a separator between successive items.",
+    "test": "list(intersperse(None, '01')) should equal ['0', None, '1']. Observed RuntimeError: generator raised StopIteration.",
+    "target": "IntersperseTest::test_even",
+    "group": "IntersperseTest",
+    "count": 4,
+    "parent_pass": 0,
+    "lines": [
+      405,
+      411
+    ],
+    "warning_line": 411,
+    "before": "5bf957ea572ff864ef78de8c384e9230a75f24e1",
+    "after": "ada89cfa1318bb3438afab05a38b867f2e8c0106",
+    "path": "more_itertools/more.py",
+    "test_sha256": "c60e38318e5f55f0cda8096eb92f553f3bd6afb8e14664871f646c7234917bc4",
+    "explanation": "When StopIteration escapes from a generator body, Python converts it to RuntimeError. Normal completion of a generator signals exhaustion to its caller."
+  },
+  "pypdf": {
+    "repository": "py-pdf/pypdf",
+    "module": "PyPDF2.generic",
+    "test_file": "Tests/test_generic.py",
+    "scope": "Inside TreeObject.children(self), which yields the children of a PDF tree node in order.",
+    "test": "list(d) should equal [] for a destination with no children. Observed RuntimeError: generator raised StopIteration.",
+    "target": "test_destination_fit_r",
+    "group": "test_destination",
+    "count": 3,
+    "parent_pass": 2,
+    "lines": [
+      670,
+      678
+    ],
+    "warning_line": 671,
+    "before": "cb32323a4c2581c0a0c395bbe2320b6ca776c67d",
+    "after": "fcd1aed0f762d5c26eba9bcdff4eb8e0eb39ca8f",
+    "path": "PyPDF2/generic.py",
+    "test_sha256": "9242cca8042bdb26191f1a1eaddafb1f9298d682573309249c0120701375bc27",
+    "explanation": "When StopIteration escapes from a generator body, Python converts it to RuntimeError. Normal completion of a generator signals exhaustion to its caller."
+  }
+}
