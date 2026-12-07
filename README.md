@@ -2,9 +2,9 @@
 
 **Static Analysis-Guided Agentic Code Repair**
 
-Can a repair agent use SonarQube findings to produce more correct patches at a reasonable cost? VeriCode measures correctness with evaluator-owned checks. The experiment compares test-guided repair with the same workflow plus fresh static diagnostics. A one-shot repair is the secondary baseline.
+Can fresh static analysis help an agent repair code? VeriCode gives a local language model up to three turns to fix a Python function. It compares test feedback with the same workflow plus SonarQube findings. A separate evaluator checks behavior and, where applicable, privacy or maintainability.
 
-### Phase 4 results
+## What the experiment found
 
 **Test-guided repair (B) verified 7 of 10 cases. Adding fresh SonarQube findings (C) verified 6 of 10.** Both repaired six cases and both failed three. On the remaining case, B consolidated a duplicated threshold. C kept the duplication through three warnings. All 30 scheduled runs completed, including the one-shot baseline (A), which verified 7/10. Independent replay reproduced every final score.
 
@@ -17,104 +17,57 @@ Can a repair agent use SonarQube findings to produce more correct patches at a r
 
 The observed difference was one repair in a ten-case cohort with one local model. Both strategies repaired both cases that had a direct initial warning. API fees were $0. [Results and limitations](docs/TECHNICAL_REPORT.md) · [Case outcomes](results/figures/p0-01/02-case-outcomes.png) · [Run-level table](results/processed/p0-01/run_metrics.csv) · [Reproduce the comparison](#reproduce-the-phase-4-comparison)
 
-### Phase 3 engineering pilot
+## Why one case changed the result
 
-All three strategies ran on two engineering cases excluded from the final cohort. Each arm verified **0 of 2 repairs**. On interval overlap, Sonar correctly flagged a self-comparison and then accepted an incorrect revision without findings. On box counting, it reported no findings on either snapshot. Both iterative arms finished after the first patch despite a failing visible example. This pilot supports a matched experiment and exposes a risk that the small model may solve too few tasks to distinguish the strategies. [Six pilot records](results/phase3/comparative-01) · [Protocol](docs/RESEARCH_PROTOCOL.md)
+Both final patches for `single-cutoff` passed all 16 functional checks. The task also required a single editable threshold for both channels.
 
-The frozen cohort contains ten qualified cases, including two public QuixBugs algorithms and eight original tasks. Three originals pass their functional examples while failing an independent privacy or maintainability criterion. Three cases have a relevant initial finding; seven have none. These labels and the 30-run schedule were frozen before the Phase 4 campaign. [Qualification](results/phase3/p0-qualification.json) · [Coverage labels](benchmark/manifests/p0-relevance.json) · [Freeze](benchmark/manifests/p0-freeze.json)
+| B · Tests | C · Tests + Sonar |
+|---|---|
+| `def is_large(channel, units):`<br>　`return units >= 12` | `def is_large(channel, units):`<br>　`if channel == "desk":`<br>　　　`return units >= 12`<br>　`return units >= 12` |
+| One threshold. Changing 12 to 15 updates both channels. | Two thresholds. C submitted the same source on all three turns. |
 
-### What the first pilot found
+Sonar reported `python:S3516` on line 1 each time. Its message was “Refactor this method to not always return the same value.” In this function the two branches compute the same comparison. The boolean result itself varies with the input. The independent evaluator counted threshold declarations and, for a single declaration, changed the threshold and exercised both channels. Both strategies verified the other two cases with direct warnings, `band-count` and `receipt-status`. [B transcript](results/phase4/p0-01/single-cutoff-B-17.json) · [C transcript](results/phase4/p0-01/single-cutoff-C-17.json) · [Acceptance code](src/vericode/acceptance.py)
 
-A local Qwen model used a Sonar finding to revise an interval-overlap predicate. SonarQube reported zero findings on the patch. The patch still failed 126 of 784 held-out input pairs, exactly as many as the original. The hand-written reference passed all 784. The model changed a self-comparison to a condition guaranteed by the input contract. This one positive-control case establishes a working measurement loop. The ten-case confirmatory comparison is frozen. [Run record](results/pilot/attempt-01.json) · [Feasibility record](docs/PROGRESS.md)
+## Reproduce the Phase 4 comparison
 
-| Source | Visible examples passed | Hidden input pairs passed | Open findings |
-|---|---:|---:|---:|
-| Defective | 2/3 | 658/784 | 1 |
-| Model patch | 2/3 | 658/784 | 0 |
-| Reference | 3/3 | 784/784 | 0 |
+**Audit the archive.** From the checkout root, Python 3.11+ can regenerate the case table and summary using its standard library. The audit checks the frozen schedule, source hashes, diagnostic identities and token totals.
 
-### Phase 2 repair engine
+```sh
+python3 scripts/analyze-p0.py --output .local/reproduction/tables
+diff -ru results/processed/p0-01 .local/reproduction/tables
+```
 
-The one-shot and test-guided strategies now accept full Python modules. On the same engineering fixture, both submitted an incorrect first patch. Strategy B received the failing disjoint-interval example and chose to finish. Both passed 658 of 784 hidden inputs. One case cannot establish which strategy works better. [One-shot trace](results/phase2/smoke-01/interval-contact-A-17.json) · [Test-guided trace](results/phase2/smoke-01/interval-contact-B-17.json)
-
-To reproduce the A/B run, create the checkout virtual environment, download the pinned model and runtime, and start the model in one terminal. The shared download script also caches Sonar for the Phase 1 pilot.
+**Replay the candidates and figures.** Python 3.12 was used for the release check. The setup script verifies the CPython WASI archive and installs the pinned Wasmtime wheel. No model or Sonar service is needed for this replay.
 
 ```sh
 python3.12 -m venv .venv
-./scripts/download-pilot.sh
 ./scripts/setup-worker.sh
-./scripts/start-model.sh
-```
-
-In a second terminal, run the full test suite and start a campaign in a new directory. Reusing the directory resumes it. The generated module runs inside a separate Wasmtime process. Only the Python standard library is mounted read-only. The host scores returned values against visible and hidden expectations. The worker supports synchronous functions with JSON inputs and outputs.
-
-```sh
 PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
-PYTHONPATH=src .venv/bin/python -m vericode.campaign --output results/phase2/my-run
+.venv/bin/python scripts/analyze-p0.py --replay --output .local/reproduction/replay
+diff -ru results/processed/p0-01 .local/reproduction/replay
+.venv/bin/python -m pip install matplotlib==3.10.8
+.venv/bin/python scripts/plot-p0.py --data .local/reproduction/replay --output .local/reproduction/figures
 ```
 
-The campaign checks the model weights and build, hashes the code and benchmark, and writes each provider response before executing its patch. A completed campaign can be reopened with the model server stopped. The archived manifest records the measured environment. [Configuration](configs/phase2.json) · [Smoke manifest](results/phase2/smoke-01/manifest.json)
-
-### Reproduce the Phase 1 pilot
-
-From the checkout root, Python 3.11+ can run the Phase 1 tests with its standard library. Phase 2 worker tests also require the setup step above. These tests also recompute the behavioral scores and verify source hashes for both archived runs. The live pilot was validated with Python 3.12.
+**Generate new model responses.** The live campaign requires JDK 21 and `llama-server` from llama.cpp build `b7400-0759b09c9` on PATH. Set `JAVA_HOME` to the JDK in the scanner and Sonar terminals. On macOS use `export JAVA_HOME="$(/usr/libexec/java_home -v 21)"`. With the worker installed, run the commands below from the repository root. Allow several GB for downloads and local services.
 
 ```sh
-python3 -m venv .venv
-PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
-```
-
-For the live run, provide JDK 21 and a CPU-capable llama.cpp build with the HTTP server (validated with b7400, commit 0759b09c9). The scripts use curl, shasum and unzip. Allow about 4 GB for the initial model, ZIPs and extracted tools, plus space for indexes and caches. The download script verifies all three SHA-256 digests. On macOS, select Java with the command below. On Linux, set JAVA_HOME to the installed JDK 21.
-
-```sh
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
 ./scripts/download-pilot.sh
 ./scripts/start-sonar.sh
-```
-
-Leave that terminal open. In a second terminal in the checkout, start the local inference service.
-
-```sh
+# In a second terminal
 ./scripts/start-model.sh
-```
-
-Once the model reports readiness, use a third terminal with the same JAVA_HOME setting. The runner waits for SonarQube readiness, initializes a random password in the ignored local directory for this dedicated instance, issues a temporary token and revokes it after the run. Both services listen on loopback. Start a fresh dedicated Community Build on port 19876 and the model on port 19877.
-
-```sh
-.venv/bin/python scripts/run-pilot.py
-```
-
-Each invocation creates a unique local Sonar project and a new JSON result under `results/pilot/`. The record includes prompts, raw model output, token counts, timings, independent scores and per-snapshot analysis IDs and source hashes. Stop both services with Ctrl-C in their terminals when finished. Replays may have different IDs and timings. The weights and server binaries stay in the ignored `.local/` directory. No API credits are needed. [Model distribution](https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF) · [Community Build](https://docs.sonarsource.com/sonarqube-community-build/try-out-sonarqube)
-
-### Design and status
-
-In the Phase 1 diagnostic pilot, the provider receives the task, defective function, visible examples and normalized findings. Its only edit is a bounded return expression. SonarScanner submits each source revision to Community Build; the harness waits for completion and checks source identity before consuming findings. A separate evaluator uses a set-intersection oracle. The official MCP server was reviewed; the implemented integration uses SonarScanner CLI and the Web API. [Protocol](docs/RESEARCH_PROTOCOL.md) · [Architecture decisions](docs/DECISION_LOG.md) · [Five-day plan](docs/PROJECT_PLAN.md) · [Progress](docs/PROGRESS.md) · [Job alignment](docs/SONAR_JOB_ALIGNMENT.md)
-
-### Reproduce Phase 3
-
-After downloading the model, scanner and WASI worker as above, start the model and private SonarQube in their respective terminals. In a third terminal with `JAVA_HOME` set to JDK 21, run the pilot in a new directory. The credential wrapper issues and revokes a temporary token. Source code submitted to Sonar stays on loopback.
-
-```sh
-mkdir -p .local/reproduction
-PYTHONPATH=src .venv/bin/python -m vericode.benchmark qualify --config configs/p0.json --output .local/reproduction/qualification.json
-.venv/bin/python scripts/with-sonar.py campaign --config configs/phase3-pilot.json --output .local/reproduction/comparative
-```
-
-Use `configs/p0.json` for the separate confirmatory campaign. Its startup checks the frozen cases, engine, runtime, model, Sonar profile, protocol and qualification evidence. Historical result manifests describe the code used at the time. Use commit `da73e9e` for the original Phase 3 pilot engine and `49174d5` for Phase 2.
-
-### Reproduce the Phase 4 comparison
-
-With the two local services running and the WASI worker installed, use a fresh output directory to repeat the frozen 30-run campaign. The archived run is in `results/phase4/p0-01`.
-
-```sh
+# In a third terminal once both services report ready
 .venv/bin/python scripts/with-sonar.py campaign --config configs/p0.json --output .local/reproduction/p0
+.venv/bin/python scripts/analyze-p0.py --runs .local/reproduction/p0 --output .local/reproduction/new-tables
 ```
 
-The archived comparison can be audited without either service. The command below checks the schedule, source and scan identities, turn budgets, token ledger and acceptance records. The replay option also executes every scored final candidate again under WASI. The plotting dependency can live in a separate environment.
+The wrapper issues a temporary token for the dedicated local SonarQube instance and revokes it on exit. Both services listen on loopback. Reusing an output directory resumes the same campaign. Stop both services when finished. New generations receive new scan IDs and timings. [Frozen settings](configs/p0.json) · [Original campaign](results/phase4/p0-01)
 
-```sh
-.venv/bin/python scripts/analyze-p0.py --replay
-python3 -m venv .local/report-venv
-.local/report-venv/bin/python -m pip install matplotlib==3.10.8
-.local/report-venv/bin/python scripts/plot-p0.py
-```
+## Evidence and provenance
+
+- [Technical report](docs/TECHNICAL_REPORT.md) and [printable report](output/pdf/vericode-report.pdf)
+- [Success intervals](results/figures/p0-01/01-verified-repairs.png), [ten-case breakdown](results/figures/p0-01/02-case-outcomes.png), and [computational cost](results/figures/p0-01/03-cost-performance.png)
+- [Research protocol](docs/RESEARCH_PROTOCOL.md), [architecture decisions](docs/DECISION_LOG.md), and [engineering pilots](docs/PROGRESS.md)
+- [Exploratory follow-up on the review instruction](experiments/self-check/RESULTS.md)
+
+Original project code and fixtures use the [MIT license](LICENSE). The two adapted QuixBugs cases retain their [upstream notice](benchmark/licenses/QuixBugs-MIT.txt) and identify their source revision in the case metadata. Model weights, third-party runtimes and Sonar distributions are downloaded separately.

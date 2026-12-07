@@ -1,0 +1,61 @@
+{
+  "defective": {
+    "visible": {
+      "passed": 1,
+      "total": 2,
+      "status": "failed",
+      "outcomes": "01"
+    },
+    "hidden": {
+      "passed": 23,
+      "total": 54,
+      "status": "failed",
+      "outcomes": "101100100100100101100100100100101100100100101100100101"
+    }
+  },
+  "reference": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 54,
+      "total": 54,
+      "status": "passed",
+      "outcomes": "111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "project": "vericode-review-f30e6c5bba2d4634a483d3414833755d",
+  "scan": {
+    "source_sha256": "09d3c2e982ccfb641e8f55c66788d79b9094e28b88bd8cefa129dbf80a487d46",
+    "task_id": "e92e2b6b-d682-4b64-b980-56842176c623",
+    "analysis_id": "268e149e-7274-484d-8e24-17b2187f651a",
+    "seconds": 8.364,
+    "findings": []
+  },
+  "visible": {
+    "status": "failed",
+    "passed": 1,
+    "total": 2,
+    "failures": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          1,
+          3
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "observed": "[1, 2, 3]"
+      }
+    ]
+  }
+}

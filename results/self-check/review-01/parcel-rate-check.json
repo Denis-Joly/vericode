@@ -1,0 +1,41 @@
+{
+  "case": "parcel-rate",
+  "arm": "check",
+  "status": "failed_acceptance",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+    },
+    {
+      "role": "user",
+      "content": "{\"task\": \"Return the integer price in the rates dictionary for the zone. Return -1 when the zone is missing. A listed zero price is valid.\\n\", \"source\": \"def parcel_rate(rates, zone):\\n    try:\\n        price = rates[zone]\\n    except KeyError:\\n        return -1\\n    finally:\\n        return rates.get(zone, 0)\\n\", \"visible_test_feedback\": {\"status\": \"failed\", \"passed\": 1, \"total\": 2, \"failures\": [{\"args\": [{}, \"S\"], \"expected\": -1, \"observed\": \"0\"}]}, \"instruction\": \"Review the current draft against the task and all available feedback. Check whether each item identifies a concrete defect, then submit the corrected module.\"}"
+    }
+  ],
+  "completion": {
+    "answer": "```python\ndef parcel_rate(rates, zone):\n    try:\n        price = rates[zone]\n    except KeyError:\n        return -1\n    finally:\n        return rates.get(zone, 0)\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 44,
+      "prompt_tokens": 203,
+      "total_tokens": 247
+    },
+    "seconds": 1.462,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  },
+  "candidate": "def parcel_rate(rates, zone):\n    try:\n        price = rates[zone]\n    except KeyError:\n        return -1\n    finally:\n        return rates.get(zone, 0)\n",
+  "scores": {
+    "visible": {
+      "passed": 1,
+      "total": 2,
+      "status": "failed",
+      "outcomes": "10"
+    },
+    "hidden": {
+      "passed": 5,
+      "total": 16,
+      "status": "failed",
+      "outcomes": "0000001011000101"
+    }
+  }
+}

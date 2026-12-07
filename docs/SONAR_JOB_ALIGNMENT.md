@@ -15,3 +15,5 @@ Sonar's public Lever API returned HTTP 200 on December 7, 2026. The title is **R
 | Desirable fine-tuning, semantic search, large-scale processing and cloud | Outside the pilot | Draw on prior work when available |
 
 The team also asks engineers to design code-centric data pipelines, diagnose scaling bottlenecks and communicate practical engineering decisions. The case-level records and scanner timings offer small-scale examples. The portfolio cannot establish experience operating a large training-data pipeline.
+
+The application materials translate this evidence into three CV bullets, a 100-word project summary and five interview answers. [Application draft](APPLICATION.md)

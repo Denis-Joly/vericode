@@ -35,3 +35,7 @@
 ## Phase 4 · Reporting the frozen campaign
 
 Use all ten scheduled cases for each arm. The offline replay reproduced all 30 final scores. Report one B-only repair alongside the six joint successes and three joint failures. Keep repair-loop timing and end-to-end active timing side by side because the frozen design charges C for live scans and measures A/B final scans after repair. Retain the ten-case milestone for release preparation. [Report](TECHNICAL_REPORT.md) · [Run records](../results/phase4/p0-01)
+
+## Phase 5 · December 7, 2026
+
+Package P0 as a local v0.1.0 release candidate. Preserve its frozen source, protocol and 30-run denominator. To investigate the review instruction, commit three new review cases and four budget-matched conditions before inference. Archive the follow-up independently because the common input was an author-supplied draft and each arm had one review turn. [Follow-up results](../experiments/self-check/RESULTS.md) · [Release review](RELEASE.md)

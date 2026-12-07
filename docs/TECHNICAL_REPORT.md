@@ -34,7 +34,7 @@ Within categories, both arms verified both public algorithms and both exception-
 
 ## What happened on individual cases?
 
-The protocol selected the first case in stable ID order within each observed paired outcome.
+The protocol selected the first case in stable ID order within each observed paired outcome. The README shows the two single-cutoff patches side by side with the exact warning. [Patch comparison](../README.md#why-one-case-changed-the-result)
 
 - **B only · single-cutoff.** B reduced the function to a single threshold comparison. C submitted the original two identical branches three times, each time after seeing Sonar rule S3516. Both passed all 16 functional checks. Only B passed the independent check that changes the threshold in one place and exercises both channels. [B trace](../results/phase4/p0-01/single-cutoff-B-17.json) · [C trace](../results/phase4/p0-01/single-cutoff-C-17.json)
 - **Both passed · audit-label.** Both removed a print statement that emitted private details. Both passed the hidden behavior and independent privacy check. The baseline scan had no finding. [B trace](../results/phase4/p0-01/audit-label-B-17.json) · [C trace](../results/phase4/p0-01/audit-label-C-17.json)
@@ -61,3 +61,7 @@ C used 48.7% more tokens than B. Its 37 in-loop scans consumed 325.6 seconds, ab
 For this model, cohort and scanning policy, adding fresh diagnostics yielded no additional verified repair. The direct warnings occurred on two cases that the model already repaired using tests alone. The one discordance shows that delivering an accurate warning can leave a maintainability defect unresolved. The runtime overhead was more consistent than the correctness difference. Ten selected small functions, one greedy repetition and three relevant initial findings leave the effect on other models, repositories and diagnostic profiles open. Public cases may have appeared in training, and some original tasks were designed with knowledge of static-analysis patterns.
 
 All 30 final candidates were re-executed offline and reproduced their archived suite scores. The analysis checks the frozen schedule, source hashes, per-turn diagnostics, token usage and scan identities. The resulting tables and figures can be regenerated locally. [Reproduction commands](../README.md#reproduce-the-phase-4-comparison) · [Raw records](../results/phase4/p0-01)
+
+## Exploratory follow-up
+
+A separate review experiment froze three fresh drafts and crossed two instructions (plain revision or explicit self-check) with two feedback conditions (visible tests alone or tests plus Sonar). Each condition had one review turn. With the self-check, adding findings changed one failed parcel-rate review into a verified repair. Plain revision verified all three cases with or without findings. On the parcel case, the self-check without findings kept a return in a finally block that overrode the correct missing-zone value. The other three conditions all produced the same passing patch. The follow-up supplies one example of a warning changing the result under matched review. An explicit self-check added zero verified repairs when findings were already available. [Frozen design and all twelve results](../experiments/self-check/RESULTS.md)

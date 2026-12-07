@@ -1,0 +1,41 @@
+{
+  "case": "parcel-rate",
+  "arm": "check-sonar",
+  "status": "verified",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+    },
+    {
+      "role": "user",
+      "content": "{\"task\": \"Return the integer price in the rates dictionary for the zone. Return -1 when the zone is missing. A listed zero price is valid.\\n\", \"source\": \"def parcel_rate(rates, zone):\\n    try:\\n        price = rates[zone]\\n    except KeyError:\\n        return -1\\n    finally:\\n        return rates.get(zone, 0)\\n\", \"visible_test_feedback\": {\"status\": \"failed\", \"passed\": 1, \"total\": 2, \"failures\": [{\"args\": [{}, \"S\"], \"expected\": -1, \"observed\": \"0\"}]}, \"instruction\": \"Review the current draft against the task and all available feedback. Check whether each item identifies a concrete defect, then submit the corrected module.\", \"static_findings\": [{\"rule\": \"python:S1143\", \"line\": 7, \"message\": \"Remove this \\\"return\\\" statement from this \\\"finally\\\" block.\"}]}"
+    }
+  ],
+  "completion": {
+    "answer": "```python\ndef parcel_rate(rates, zone):\n    try:\n        price = rates[zone]\n    except KeyError:\n        return -1\n    return rates.get(zone, 0)\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 41,
+      "prompt_tokens": 243,
+      "total_tokens": 284
+    },
+    "seconds": 0.924,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  },
+  "candidate": "def parcel_rate(rates, zone):\n    try:\n        price = rates[zone]\n    except KeyError:\n        return -1\n    return rates.get(zone, 0)\n",
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 16,
+      "total": 16,
+      "status": "passed",
+      "outcomes": "1111111111111111"
+    }
+  }
+}

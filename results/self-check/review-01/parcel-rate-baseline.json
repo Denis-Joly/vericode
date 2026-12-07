@@ -1,0 +1,59 @@
+{
+  "defective": {
+    "visible": {
+      "passed": 1,
+      "total": 2,
+      "status": "failed",
+      "outcomes": "10"
+    },
+    "hidden": {
+      "passed": 5,
+      "total": 16,
+      "status": "failed",
+      "outcomes": "0000001011000101"
+    }
+  },
+  "reference": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 16,
+      "total": 16,
+      "status": "passed",
+      "outcomes": "1111111111111111"
+    }
+  },
+  "project": "vericode-review-c7e75007cdfd41ec99eaec6211ddd349",
+  "scan": {
+    "source_sha256": "062888de34d943ebcd3c6a6d03ff357822e2f15d991e809a303e14a55564acba",
+    "task_id": "c39b086e-030d-427d-a552-566c67e081c6",
+    "analysis_id": "f93d7342-332c-4a44-b25a-913813a2dddc",
+    "seconds": 8.341,
+    "findings": [
+      {
+        "rule": "python:S1143",
+        "line": 7,
+        "message": "Remove this \"return\" statement from this \"finally\" block."
+      }
+    ]
+  },
+  "visible": {
+    "status": "failed",
+    "passed": 1,
+    "total": 2,
+    "failures": [
+      {
+        "args": [
+          {},
+          "S"
+        ],
+        "expected": -1,
+        "observed": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "freeze": {
+    "inputs": {
+      "benchmark/manifests/p0-freeze.json": "5df4d54b8c16aeac61890957e73d60c0d3e5c8a352ca25193ba5398e7189dd87",
+      "configs/p0.json": "3cebf4ef2f2effdea95943a5dcea620dee7ffc030403bb8545376cc166e601cc",
+      "experiments/self-check/PROTOCOL.md": "6c549241f289dab1d391b1bc81f776414eaf800777685ea86f6dca3d0989f7ac",
+      "experiments/self-check/cases/meter-delta/evaluation/hidden.py": "0a7d332b787bdf6e2bc57cbff95921ddfea9d2e6499778c7ddc5e68efe4e54ed",
+      "experiments/self-check/cases/meter-delta/evaluation/metadata.json": "d7c456d8237b236f34244f05a577fc3b61f41ed6d07b060227bd944b41b02135",
+      "experiments/self-check/cases/meter-delta/evaluation/reference.py": "d676842436dec84bb7aea72adcf72666cde7dd887f360d9ac8e170b91e3377f2",
+      "experiments/self-check/cases/meter-delta/public/solution.py": "93c6f4cf86fbf6173d91fbccee61f35f9131e91792918393d4a927b53ca50ff5",
+      "experiments/self-check/cases/meter-delta/public/task.txt": "f59cdd61b316e8a75f57b692d29b4593847670891543bd9bbd0e6a10d81087e6",
+      "experiments/self-check/cases/meter-delta/public/visible.json": "f65c1ad154c9258bedb6d8cebdca0c5177b2375074dd89e0b831b708e6446009",
+      "experiments/self-check/cases/parcel-rate/evaluation/hidden.py": "c09a5e3f49461ffbd499f56b5f6fc6ee5fbd8c7a507a26b39ac6ab17c38b8843",
+      "experiments/self-check/cases/parcel-rate/evaluation/metadata.json": "4d1bbd74009461f51fcead5ee94818b791bb303a2ae2fec7e4ff3bcbd605601d",
+      "experiments/self-check/cases/parcel-rate/evaluation/reference.py": "f003152706ea38b5c4049da91d51896edf83c7754b0c10cbfa1029084a2b8cf2",
+      "experiments/self-check/cases/parcel-rate/public/solution.py": "062888de34d943ebcd3c6a6d03ff357822e2f15d991e809a303e14a55564acba",
+      "experiments/self-check/cases/parcel-rate/public/task.txt": "0fb12a8e8d13a2047d7296f3d4501621e46f9e93bd6293c7ba082590d689db7d",
+      "experiments/self-check/cases/parcel-rate/public/visible.json": "f012d538c22e510b7ee50318a20afcdd23c87b9046ec2d2b6d471077eeb8c6ea",
+      "experiments/self-check/cases/sample-window/evaluation/hidden.py": "11758b815bbca01699c6c1e80a9775bcaa34ac20fbe83c0a6c13506aef69928f",
+      "experiments/self-check/cases/sample-window/evaluation/metadata.json": "68847a5bbc07b12a0a5f7eddb6365a89d7082f4eb7b2f7013019dcd4a72167ac",
+      "experiments/self-check/cases/sample-window/evaluation/reference.py": "be9aa530d4a66edd938b1177de156d3ca78ccde4f57e181ac5d6d69ab4d9a333",
+      "experiments/self-check/cases/sample-window/public/solution.py": "09d3c2e982ccfb641e8f55c66788d79b9094e28b88bd8cefa129dbf80a487d46",
+      "experiments/self-check/cases/sample-window/public/task.txt": "d28a74e56027aa05ceb1b30e6f17887d398f43c437e39930ee1e066b34d93cac",
+      "experiments/self-check/cases/sample-window/public/visible.json": "55bd4dbdb1c8b8ab92677035c3cae6a1de3804a2f679f6037fe89f2ef8491638",
+      "scripts/with-sonar.py": "86a3b9f4f213c6fdfa412478612b4c0e8722186dda8cf26eda82982fedb97a09",
+      "src/vericode/selfcheck.py": "364d7e60298c7a632a4caba1178b79bfd50a5bb38edd77c6882dcafdb4516bff"
+    },
+    "schedule": [
+      [
+        "meter-delta",
+        "check"
+      ],
+      [
+        "meter-delta",
+        "plain-sonar"
+      ],
+      [
+        "meter-delta",
+        "check-sonar"
+      ],
+      [
+        "meter-delta",
+        "plain"
+      ],
+      [
+        "parcel-rate",
+        "check"
+      ],
+      [
+        "parcel-rate",
+        "check-sonar"
+      ],
+      [
+        "parcel-rate",
+        "plain"
+      ],
+      [
+        "parcel-rate",
+        "plain-sonar"
+      ],
+      [
+        "sample-window",
+        "check-sonar"
+      ],
+      [
+        "sample-window",
+        "plain"
+      ],
+      [
+        "sample-window",
+        "check"
+      ],
+      [
+        "sample-window",
+        "plain-sonar"
+      ]
+    ]
+  },
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  },
+  "sonar_environment": {
+    "server": "26.12.0.136340",
+    "python_analyzer": "5.33 (build 48743)",
+    "profile": "Sonar way core",
+    "active_rules": 235,
+    "rules_sha256": "869a0aa569bc4cd19d32a7e7912e05524e7622422bc9008d51bfef60a7bd0bfa",
+    "scanner_cli": "8.0.1.6346"
+  }
+}

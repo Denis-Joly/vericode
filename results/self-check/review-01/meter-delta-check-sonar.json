@@ -1,0 +1,41 @@
+{
+  "case": "meter-delta",
+  "arm": "check-sonar",
+  "status": "verified",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+    },
+    {
+      "role": "user",
+      "content": "{\"task\": \"Return the increase from the earlier integer reading to the later one. A reset or unchanged reading contributes zero.\\n\", \"source\": \"def meter_delta(earlier, later):\\n    if later >= later:\\n        return later - earlier\\n    return 0\\n\", \"visible_test_feedback\": {\"status\": \"failed\", \"passed\": 1, \"total\": 2, \"failures\": [{\"args\": [9, 2], \"expected\": 0, \"observed\": \"-7\"}]}, \"instruction\": \"Review the current draft against the task and all available feedback. Check whether each item identifies a concrete defect, then submit the corrected module.\", \"static_findings\": [{\"rule\": \"python:S1764\", \"line\": 2, \"message\": \"Correct one of the identical sub-expressions on both sides of operator \\\">=\\\".\"}]}"
+    }
+  ],
+  "completion": {
+    "answer": "```python\ndef meter_delta(earlier, later):\n    if later >= earlier:\n        return later - earlier\n    return 0\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 31,
+      "prompt_tokens": 224,
+      "total_tokens": 255
+    },
+    "seconds": 0.881,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  },
+  "candidate": "def meter_delta(earlier, later):\n    if later >= earlier:\n        return later - earlier\n    return 0\n",
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 64,
+      "total": 64,
+      "status": "passed",
+      "outcomes": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  }
+}

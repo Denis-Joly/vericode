@@ -1,0 +1,59 @@
+{
+  "defective": {
+    "visible": {
+      "passed": 1,
+      "total": 2,
+      "status": "failed",
+      "outcomes": "10"
+    },
+    "hidden": {
+      "passed": 36,
+      "total": 64,
+      "status": "failed",
+      "outcomes": "1111111101111111001111110001111100001111000001110000001100000001"
+    }
+  },
+  "reference": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 64,
+      "total": 64,
+      "status": "passed",
+      "outcomes": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "project": "vericode-review-d797518115ed49359e98106d98ada4fd",
+  "scan": {
+    "source_sha256": "93c6f4cf86fbf6173d91fbccee61f35f9131e91792918393d4a927b53ca50ff5",
+    "task_id": "f61d6409-3fe1-40a5-b453-c31efef0f8da",
+    "analysis_id": "884c1a32-bf2b-4030-b421-099f169e3f5d",
+    "seconds": 9.235,
+    "findings": [
+      {
+        "rule": "python:S1764",
+        "line": 2,
+        "message": "Correct one of the identical sub-expressions on both sides of operator \">=\"."
+      }
+    ]
+  },
+  "visible": {
+    "status": "failed",
+    "passed": 1,
+    "total": 2,
+    "failures": [
+      {
+        "args": [
+          9,
+          2
+        ],
+        "expected": 0,
+        "observed": "-7"
+      }
+    ]
+  }
+}
