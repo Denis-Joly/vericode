@@ -41,3 +41,5 @@ The default replay executes the native tests and WASI checks, verifies the sourc
 These cases were deliberately screened for a warning on the changed behavior. For example, the parent of Click’s `fab5356` fix for dash paths had no findings in the affected module under this profile, so it could not supply a warning-positive case. The two selected cases establish positive controls for studying diagnostic feedback. Their public histories and selection method limit claims about production warning prevalence or model generalization.
 
 The subsequent six-run agent comparison used these same two cases. Only the raw-warning condition passed both surrounding test groups. [Agent patches, maintainer comparisons and replay](agent/RESULTS.md)
+
+The replication added more-itertools and PyPDF2. Raw and explained warnings each passed two of the four complete test groups across cohorts. [Four-project study, figures and replay](extension/README.md)

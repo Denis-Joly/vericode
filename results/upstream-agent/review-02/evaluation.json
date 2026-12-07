@@ -1,0 +1,253 @@
+{
+  "runtime": "Python 3.8.20",
+  "cases": {
+    "more-itertools": {
+      "parent": {
+        "regression": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 1,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "failure"
+          },
+          "trace": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________ IntersperseTest.test_even ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:230: in test_even\n    eq_(list(intersperse(None, '01')), ['0', None, '1'])\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/regression.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_even - Runtim...\n1 failed, 2 warnings in 0.10s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 4,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_generator": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_intersperse_not_iterable": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_odd": "failure"
+          },
+          "trace": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________ IntersperseTest.test_even ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:230: in test_even\n    eq_(list(intersperse(None, '01')), ['0', None, '1'])\nE   RuntimeError: generator raised StopIteration\n________________________ IntersperseTest.test_generator ________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:237: in test_generator\n    eq_(list(intersperse(None, iterable)), ['0', None, '1', None, '2'])\nE   RuntimeError: generator raised StopIteration\n________________ IntersperseTest.test_intersperse_not_iterable _________________\nmore_itertools/tests/test_more.py:240: in test_intersperse_not_iterable\n    assert_raises(TypeError, lambda: intersperse('x', 1))\nE   AssertionError: TypeError not raised by <lambda>\n___________________________ IntersperseTest.test_odd ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:233: in test_odd\n    eq_(list(intersperse(None, '012')), ['0', None, '1', None, '2'])\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_even - Runtim...\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_generator - R...\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_intersperse_not_iterable\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_odd - Runtime...\n4 failed, 58 deselected, 2 warnings in 0.13s\n"
+        }
+      },
+      "maintainer": {
+        "regression": {
+          "exit_code": 0,
+          "passed": 1,
+          "total": 1,
+          "clean": true,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass"
+          },
+          "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed, 2 warnings in 0.07s\n"
+        },
+        "surrounding": {
+          "exit_code": 0,
+          "passed": 4,
+          "total": 4,
+          "clean": true,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_generator": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_intersperse_not_iterable": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_odd": "pass"
+          },
+          "trace": "....                                                                     [100%]\n- generated xml file: <run>/surrounding.xml -\n4 passed, 58 deselected, 2 warnings in 0.07s\n"
+        }
+      },
+      "tests": {
+        "regression": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 1,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "failure"
+          },
+          "trace": "F                                                                        [100%]\n=================================== FAILURES ===================================\n__________________________ IntersperseTest.test_even ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:230: in test_even\n    eq_(list(intersperse(None, '01')), ['0', None, '1'])\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/regression.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_even - Runtim...\n1 failed, 2 warnings in 0.09s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 4,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_generator": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_intersperse_not_iterable": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_odd": "failure"
+          },
+          "trace": "FFFF                                                                     [100%]\n=================================== FAILURES ===================================\n__________________________ IntersperseTest.test_even ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:230: in test_even\n    eq_(list(intersperse(None, '01')), ['0', None, '1'])\nE   RuntimeError: generator raised StopIteration\n________________________ IntersperseTest.test_generator ________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:237: in test_generator\n    eq_(list(intersperse(None, iterable)), ['0', None, '1', None, '2'])\nE   RuntimeError: generator raised StopIteration\n________________ IntersperseTest.test_intersperse_not_iterable _________________\nmore_itertools/tests/test_more.py:240: in test_intersperse_not_iterable\n    assert_raises(TypeError, lambda: intersperse('x', 1))\nE   AssertionError: TypeError not raised by <lambda>\n___________________________ IntersperseTest.test_odd ___________________________\nmore_itertools/more.py:411: in intersperse\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nmore_itertools/tests/test_more.py:233: in test_odd\n    eq_(list(intersperse(None, '012')), ['0', None, '1', None, '2'])\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_even - Runtim...\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_generator - R...\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_intersperse_not_iterable\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_odd - Runtime...\n4 failed, 58 deselected, 2 warnings in 0.13s\n"
+        },
+        "diff": "",
+        "sha256": "4c5b66ad67598091ea54ccfa4fffdf746619f90d7d8adcd4204e5a7aae05b1b6",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false
+      },
+      "raw": {
+        "regression": {
+          "exit_code": 0,
+          "passed": 1,
+          "total": 1,
+          "clean": true,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass"
+          },
+          "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed, 2 warnings in 0.06s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 3,
+          "total": 4,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_generator": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_intersperse_not_iterable": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_odd": "pass"
+          },
+          "trace": "..F.                                                                     [100%]\n=================================== FAILURES ===================================\n________________ IntersperseTest.test_intersperse_not_iterable _________________\nmore_itertools/tests/test_more.py:240: in test_intersperse_not_iterable\n    assert_raises(TypeError, lambda: intersperse('x', 1))\nE   AssertionError: TypeError not raised by <lambda>\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_intersperse_not_iterable\n1 failed, 3 passed, 58 deselected, 2 warnings in 0.10s\n"
+        },
+        "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -408,7 +408,7 @@\n         for item in it:\n             yield e\n             yield item\n-    raise StopIteration\n+    return\n \n \n def unique_to_each(*iterables):\n",
+        "sha256": "2278c18c46699727db91697fa0628d5c099784fff8f28cf77ebccc1be8f535f2",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false
+      },
+      "explained": {
+        "regression": {
+          "exit_code": 0,
+          "passed": 1,
+          "total": 1,
+          "clean": true,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass"
+          },
+          "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed, 2 warnings in 0.06s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 3,
+          "total": 4,
+          "clean": false,
+          "observations": {
+            "more_itertools.tests.test_more.IntersperseTest.test_even": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_generator": "pass",
+            "more_itertools.tests.test_more.IntersperseTest.test_intersperse_not_iterable": "failure",
+            "more_itertools.tests.test_more.IntersperseTest.test_odd": "pass"
+          },
+          "trace": "..F.                                                                     [100%]\n=================================== FAILURES ===================================\n________________ IntersperseTest.test_intersperse_not_iterable _________________\nmore_itertools/tests/test_more.py:240: in test_intersperse_not_iterable\n    assert_raises(TypeError, lambda: intersperse('x', 1))\nE   AssertionError: TypeError not raised by <lambda>\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED more_itertools/tests/test_more.py::IntersperseTest::test_intersperse_not_iterable\n1 failed, 3 passed, 58 deselected, 2 warnings in 0.10s\n"
+        },
+        "diff": "--- a/more_itertools/more.py\n+++ b/more_itertools/more.py\n@@ -408,7 +408,7 @@\n         for item in it:\n             yield e\n             yield item\n-    raise StopIteration\n+    return\n \n \n def unique_to_each(*iterables):\n",
+        "sha256": "2278c18c46699727db91697fa0628d5c099784fff8f28cf77ebccc1be8f535f2",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false
+      }
+    },
+    "pypdf": {
+      "parent": {
+        "regression": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 1,
+          "clean": false,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "failure"
+          },
+          "trace": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________________ test_destination_fit_r ____________________________\nPyPDF2/generic.py:671: in children\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nTests/test_generic.py:158: in test_destination_fit_r\n    assert list(d) == []\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/regression.xml -\n=========================== short test summary info ============================\nFAILED Tests/test_generic.py::test_destination_fit_r - RuntimeError: generato...\n1 failed in 0.06s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 2,
+          "total": 3,
+          "clean": false,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "failure",
+            "Tests.test_generic.test_destination_fit_v": "pass",
+            "Tests.test_generic.test_destination_exception": "pass"
+          },
+          "trace": "F..                                                                      [100%]\n=================================== FAILURES ===================================\n____________________________ test_destination_fit_r ____________________________\nPyPDF2/generic.py:671: in children\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nTests/test_generic.py:158: in test_destination_fit_r\n    assert list(d) == []\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED Tests/test_generic.py::test_destination_fit_r - RuntimeError: generato...\n1 failed, 2 passed, 39 deselected in 0.06s\n"
+        }
+      },
+      "maintainer": {
+        "regression": {
+          "exit_code": 0,
+          "passed": 1,
+          "total": 1,
+          "clean": true,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "pass"
+          },
+          "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed in 0.03s\n"
+        },
+        "surrounding": {
+          "exit_code": 0,
+          "passed": 3,
+          "total": 3,
+          "clean": true,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "pass",
+            "Tests.test_generic.test_destination_fit_v": "pass",
+            "Tests.test_generic.test_destination_exception": "pass"
+          },
+          "trace": "...                                                                      [100%]\n- generated xml file: <run>/surrounding.xml -\n3 passed, 39 deselected in 0.03s\n"
+        }
+      },
+      "tests": {
+        "regression": {
+          "exit_code": 1,
+          "passed": 0,
+          "total": 1,
+          "clean": false,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "failure"
+          },
+          "trace": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________________ test_destination_fit_r ____________________________\nPyPDF2/generic.py:671: in children\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nTests/test_generic.py:158: in test_destination_fit_r\n    assert list(d) == []\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/regression.xml -\n=========================== short test summary info ============================\nFAILED Tests/test_generic.py::test_destination_fit_r - RuntimeError: generato...\n1 failed in 0.06s\n"
+        },
+        "surrounding": {
+          "exit_code": 1,
+          "passed": 2,
+          "total": 3,
+          "clean": false,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "failure",
+            "Tests.test_generic.test_destination_fit_v": "pass",
+            "Tests.test_generic.test_destination_exception": "pass"
+          },
+          "trace": "F..                                                                      [100%]\n=================================== FAILURES ===================================\n____________________________ test_destination_fit_r ____________________________\nPyPDF2/generic.py:671: in children\n    raise StopIteration\nE   StopIteration\n\nThe above exception was the direct cause of the following exception:\nTests/test_generic.py:158: in test_destination_fit_r\n    assert list(d) == []\nE   RuntimeError: generator raised StopIteration\n- generated xml file: <run>/surrounding.xml -\n=========================== short test summary info ============================\nFAILED Tests/test_generic.py::test_destination_fit_r - RuntimeError: generato...\n1 failed, 2 passed, 39 deselected in 0.06s\n"
+        },
+        "diff": "--- a/PyPDF2/generic.py\n+++ b/PyPDF2/generic.py\n@@ -674,7 +674,7 @@\n         while True:\n             yield child\n             if child == self['/Last']:\n-                raise StopIteration\n+                break\n             child = child['/Next']\n \n     def addChild(self, child, pdf):\n",
+        "sha256": "85585fa150841ceb2a404f09d3d1b31d067041b15e94ae751e7d5a4073d2226d",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false
+      },
+      "raw": {
+        "invalid_replacement": "invalid syntax (pypdf, line 670)"
+      },
+      "explained": {
+        "regression": {
+          "exit_code": 0,
+          "passed": 1,
+          "total": 1,
+          "clean": true,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "pass"
+          },
+          "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed in 0.03s\n"
+        },
+        "surrounding": {
+          "exit_code": 0,
+          "passed": 3,
+          "total": 3,
+          "clean": true,
+          "observations": {
+            "Tests.test_generic.test_destination_fit_r": "pass",
+            "Tests.test_generic.test_destination_fit_v": "pass",
+            "Tests.test_generic.test_destination_exception": "pass"
+          },
+          "trace": "...                                                                      [100%]\n- generated xml file: <run>/surrounding.xml -\n3 passed, 39 deselected in 0.03s\n"
+        },
+        "diff": "--- a/PyPDF2/generic.py\n+++ b/PyPDF2/generic.py\n@@ -668,13 +668,13 @@\n \n     def children(self):\n         if not self.hasChildren():\n-            raise StopIteration\n+            return []\n \n         child = self['/First']\n         while True:\n             yield child\n             if child == self['/Last']:\n-                raise StopIteration\n+                return\n             child = child['/Next']\n \n     def addChild(self, child, pdf):\n",
+        "sha256": "9621e4aaabcdc74fd05849ada31326e58b682607e98710f60da7badf03c73a03",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false
+      }
+    }
+  }
+}

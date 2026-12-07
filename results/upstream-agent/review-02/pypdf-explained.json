@@ -1,0 +1,26 @@
+{
+  "case": "pypdf",
+  "arm": "explained",
+  "state": "received",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the buggy Python block with the smallest necessary edit. Return only the complete replacement block, preserving its relative indentation. The surrounding function is already present."
+    },
+    {
+      "role": "user",
+      "content": "Inside TreeObject.children(self), which yields the children of a PDF tree node in order.\n\nFailing test: list(d) should equal [] for a destination with no children. Observed RuntimeError: generator raised StopIteration.\n\nBuggy block, original lines 670-678:\nif not self.hasChildren():\n    raise StopIteration\n\nchild = self['/First']\nwhile True:\n    yield child\n    if child == self['/Last']:\n        raise StopIteration\n    child = child['/Next']\n\n\nSonar finding: {\"rule\": \"python:S8493\", \"line\": 671, \"message\": \"Replace this \\\"raise StopIteration\\\" with a \\\"return\\\" statement.\"}\n\nRule explanation: When StopIteration escapes from a generator body, Python converts it to RuntimeError. Normal completion of a generator signals exhaustion to its caller."
+    }
+  ],
+  "completion": {
+    "answer": "```python\nif not self.hasChildren():\n    return []\n\nchild = self['/First']\nwhile True:\n    yield child\n    if child == self['/Last']:\n        return\n    child = child['/Next']\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 48,
+      "prompt_tokens": 220,
+      "total_tokens": 268
+    },
+    "seconds": 1.141,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  }
+}

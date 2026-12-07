@@ -87,3 +87,7 @@ NetworkX’s empty edge traversal and CPython’s conflicting SMTP options each 
 ## Upstream agent comparison · December 7, 2026
 
 Froze three feedback conditions before generation and collected six local model responses. The raw-warning patches passed both upstream test groups. The explained NetworkX patch passed the empty-graph regression and broke all 15 neighboring tests. All three CPython patches matched the maintainer module's syntax tree. Offline replay reproduced every result. [Comparison and native traces](../experiments/upstream/agent/RESULTS.md)
+
+## Upstream replication · December 7, 2026
+
+Six frozen-condition responses added more-itertools and PyPDF2. The raw condition passed neither complete group, while the explained condition passed PyPDF2. One rejected raw response contained code identical to the passing explained patch. A separate extraction replay passed all three tests. The two warning conditions each passed two of four projects cumulatively. [Research report, brief, figures and native evidence](../experiments/upstream/extension/README.md)

@@ -1,0 +1,26 @@
+{
+  "case": "more-itertools",
+  "arm": "explained",
+  "state": "received",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the buggy Python block with the smallest necessary edit. Return only the complete replacement block, preserving its relative indentation. The surrounding function is already present."
+    },
+    {
+      "role": "user",
+      "content": "Inside intersperse(e, iterable), which interleaves a separator between successive items.\n\nFailing test: list(intersperse(None, '01')) should equal ['0', None, '1']. Observed RuntimeError: generator raised StopIteration.\n\nBuggy block, original lines 405-411:\nit = iter(iterable)\nif it:\n    yield next(it)\n    for item in it:\n        yield e\n        yield item\nraise StopIteration\n\n\nSonar finding: {\"rule\": \"python:S8493\", \"line\": 411, \"message\": \"Replace this \\\"raise StopIteration\\\" with a \\\"return\\\" statement.\"}\n\nRule explanation: When StopIteration escapes from a generator body, Python converts it to RuntimeError. Normal completion of a generator signals exhaustion to its caller."
+    }
+  ],
+  "completion": {
+    "answer": "```python\nit = iter(iterable)\nif it:\n    yield next(it)\n    for item in it:\n        yield e\n        yield item\nreturn\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 35,
+      "prompt_tokens": 210,
+      "total_tokens": 245
+    },
+    "seconds": 1.511,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  }
+}

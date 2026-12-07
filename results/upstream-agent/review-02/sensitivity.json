@@ -1,0 +1,30 @@
+{
+  "official_score_changed": false,
+  "new_model_calls": 0,
+  "identical_to_explained_module": true,
+  "source_sha256": "9621e4aaabcdc74fd05849ada31326e58b682607e98710f60da7badf03c73a03",
+  "native": {
+    "regression": {
+      "exit_code": 0,
+      "passed": 1,
+      "total": 1,
+      "clean": true,
+      "observations": {
+        "Tests.test_generic.test_destination_fit_r": "pass"
+      },
+      "trace": ".                                                                        [100%]\n- generated xml file: <run>/regression.xml -\n1 passed in 0.03s\n"
+    },
+    "surrounding": {
+      "exit_code": 0,
+      "passed": 3,
+      "total": 3,
+      "clean": true,
+      "observations": {
+        "Tests.test_generic.test_destination_fit_r": "pass",
+        "Tests.test_generic.test_destination_fit_v": "pass",
+        "Tests.test_generic.test_destination_exception": "pass"
+      },
+      "trace": "...                                                                      [100%]\n- generated xml file: <run>/surrounding.xml -\n3 passed, 39 deselected in 0.03s\n"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "experiments/upstream/extension/design.json": "be87e1aa4e5afe407cd84c3b09d68f571001373b5e9dc6eb848cea320576e816",
+    "experiments/upstream/extension/scans.json": "f746b0d396d9592fe589e9ff2ad4a29a646b6a094d40f4ca788af720bf2cc677",
+    "experiments/upstream/extension/PROTOCOL.md": "f672c78451b368487a241f8cc2ead7b99944d6082d06385703edd329df105a66",
+    "experiments/upstream/extension/run.py": "7b3ff0509220f25cb92db366f95e4d48d2916131537a879021ab14132d824dae",
+    "configs/p0.json": "3cebf4ef2f2effdea95943a5dcea620dee7ffc030403bb8545376cc166e601cc",
+    "src/vericode/provider.py": "5ba955d25eca112b2bf9d057cdde317c8a3c092675f0ca152ff1981b631a4bee",
+    "experiments/upstream/agent/generate.py": "4bf63e983434118894f635623f5002ffbf1733c00b511d7a6d769adb350b6e59"
+  },
+  "schedule": [
+    [
+      "more-itertools",
+      "explained"
+    ],
+    [
+      "pypdf",
+      "tests"
+    ],
+    [
+      "more-itertools",
+      "raw"
+    ],
+    [
+      "pypdf",
+      "raw"
+    ],
+    [
+      "more-itertools",
+      "tests"
+    ],
+    [
+      "pypdf",
+      "explained"
+    ]
+  ],
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  }
+}

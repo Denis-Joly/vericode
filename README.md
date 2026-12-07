@@ -72,3 +72,5 @@ The wrapper issues a temporary token for the dedicated local SonarQube instance 
 - [Two upstream bug qualifications with maintainer fixes, original tests, and Sonar findings](experiments/upstream/README.md)
 
 Original project code and fixtures use the [MIT license](LICENSE). The two adapted QuixBugs cases retain their [upstream notice](benchmark/licenses/QuixBugs-MIT.txt) and identify their source revision in the case metadata. Model weights, third-party runtimes and Sonar distributions are downloaded separately.
+
+The four-project upstream repair study includes a three-page illustrated report and a one-page brief. Raw and explained Sonar warnings each produced two patches that passed the selected upstream test groups. [Research report and reproducible figures](experiments/upstream/extension/README.md)
