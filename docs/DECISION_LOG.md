@@ -39,3 +39,7 @@ Use all ten scheduled cases for each arm. The offline replay reproduced all 30 f
 ## Phase 5 · December 7, 2026
 
 Package P0 as a local v0.1.0 release candidate. Preserve its frozen source, protocol and 30-run denominator. To investigate the review instruction, commit three new review cases and four budget-matched conditions before inference. Archive the follow-up independently because the common input was an author-supplied draft and each arm had one review turn. [Follow-up results](../experiments/self-check/RESULTS.md) · [Release review](RELEASE.md)
+
+## Research outlook · December 7, 2026
+
+The literature review identifies real Python cases with independent acceptance, already-correct controls, and a matched comparison of raw versus explained diagnostics as the highest-priority extensions. A separate trace audit quantified repeated scans of identical source. [Research review and proposed design](RELATED_WORK.md)
