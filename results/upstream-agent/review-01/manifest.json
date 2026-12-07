@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "experiments/upstream/agent/design.json": "c2796588fb3cbfe7e8e6865ee5f6f257f40ed1268b16f45719a59da7b551d9ff",
+    "experiments/upstream/agent/PROTOCOL.md": "33ba37492006b6cf321ebcfa006f8ed7dd62c0b0d149c85a9c72f1e4ec7ebaaa",
+    "experiments/upstream/agent/generate.py": "4bf63e983434118894f635623f5002ffbf1733c00b511d7a6d769adb350b6e59",
+    "experiments/upstream/cases.json": "598c1afacbca1fc97ec3118db96f6618446b26a92c2b92e2f5b00863cc98181f",
+    "experiments/upstream/qualification.json": "691135946dd1d6b5ffee425920e834dd577b63a10a811bd10d962d86479ba762",
+    "configs/p0.json": "3cebf4ef2f2effdea95943a5dcea620dee7ffc030403bb8545376cc166e601cc",
+    "src/vericode/provider.py": "5ba955d25eca112b2bf9d057cdde317c8a3c092675f0ca152ff1981b631a4bee"
+  },
+  "schedule": [
+    [
+      "networkx",
+      "explained"
+    ],
+    [
+      "cpython",
+      "tests"
+    ],
+    [
+      "networkx",
+      "raw"
+    ],
+    [
+      "cpython",
+      "raw"
+    ],
+    [
+      "networkx",
+      "tests"
+    ],
+    [
+      "cpython",
+      "explained"
+    ]
+  ],
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  }
+}

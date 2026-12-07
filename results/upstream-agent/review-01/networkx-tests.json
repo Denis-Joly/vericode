@@ -1,0 +1,26 @@
+{
+  "case": "networkx",
+  "arm": "tests",
+  "state": "received",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the buggy Python block with the smallest necessary edit. Return only the complete replacement block, preserving its relative indentation. The surrounding function is already present."
+    },
+    {
+      "role": "user",
+      "content": "Inside the edge_bfs generator. Other paths yield edges during traversal.\n\nFailing test: list(edge_bfs(nx.Graph())) should equal []. Observed RuntimeError: generator raised StopIteration.\n\nBuggy block, original lines 97-104:\nnodes = list(G.nbunch_iter(source))\nif not nodes:\n    raise StopIteration\n\ndirected = G.is_directed()\nkwds = {'data': False}\nif G.is_multigraph() is True:\n    kwds['keys'] = True\n"
+    }
+  ],
+  "completion": {
+    "answer": "```python\nnodes = list(G.nbunch_iter(source))\nif not nodes:\n    raise StopIteration\ndirected = G.is_directed()\nkwds = {'data': False}\nif G.is_multigraph() is True:\n    kwds['keys'] = True\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 57,
+      "prompt_tokens": 146,
+      "total_tokens": 203
+    },
+    "seconds": 0.948,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  }
+}

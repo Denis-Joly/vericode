@@ -1,0 +1,26 @@
+{
+  "case": "cpython",
+  "arm": "raw",
+  "state": "received",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the buggy Python block with the smallest necessary edit. Return only the complete replacement block, preserving its relative indentation. The surrounding function is already present."
+    },
+    {
+      "role": "user",
+      "content": "Inside SMTPChannel.__init__. Preserve the existing behavior for valid option combinations.\n\nFailing test: SMTPChannel(..., enable_SMTPUTF8=True, decode_data=True) should raise ValueError. Observed AssertionError: ValueError not raised by SMTPChannel.\n\nBuggy block, original lines 137-147:\nself.enable_SMTPUTF8 = enable_SMTPUTF8\nif enable_SMTPUTF8:\n    if decode_data:\n        ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n                   \" True at the same time\")\n    decode_data = False\nif decode_data is None:\n    warn(\"The decode_data default of True will change to False in 3.6;\"\n         \" specify an explicit value for this keyword\",\n         DeprecationWarning, 2)\n    decode_data = True\n\n\nSonar finding: {\"rule\": \"python:S3984\", \"line\": 140, \"message\": \"Raise this exception or remove this useless statement.\"}"
+    }
+  ],
+  "completion": {
+    "answer": "```python\nself.enable_SMTPUTF8 = enable_SMTPUTF8\nif enable_SMTPUTF8:\n    if decode_data:\n        raise ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n                   \" True at the same time\")\n    decode_data = False\nif decode_data is None:\n    warn(\"The decode_data default of True will change to False in 3.6;\"\n         \" specify an explicit value for this keyword\",\n         DeprecationWarning, 2)\n    decode_data = True\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 111,
+      "prompt_tokens": 249,
+      "total_tokens": 360
+    },
+    "seconds": 2.031,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  }
+}

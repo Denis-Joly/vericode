@@ -1,0 +1,279 @@
+{
+  "runtime": "Python 3.8.20",
+  "cases": {
+    "networkx": {
+      "parent": {
+        "regression": {
+          "passed": 0,
+          "total": 1,
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": "E\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_empty\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 99, in edge_bfs\n    raise StopIteration\nStopIteration\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 18, in test_empty\n    edges = list(edge_bfs(G))\nRuntimeError: generator raised StopIteration\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+        },
+        "surrounding": {
+          "passed": 15,
+          "total": 16,
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py"
+          ],
+          "trace": ".........E......\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_empty\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 99, in edge_bfs\n    raise StopIteration\nStopIteration\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 18, in test_empty\n    edges = list(edge_bfs(G))\nRuntimeError: generator raised StopIteration\n\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nFAILED (errors=1)\n"
+        },
+        "revision": "fbce5c9a6fcc473d27240fd218db1378c6b38d34"
+      },
+      "maintainer": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 16,
+          "total": 16,
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py"
+          ],
+          "trace": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nOK\n"
+        },
+        "revision": "7c016c49a8e5f9f5bf46406633ed27f5c74ae768",
+        "diff": "--- a/networkx/algorithms/traversal/edgebfs.py\n+++ b/networkx/algorithms/traversal/edgebfs.py\n@@ -96,7 +96,7 @@\n     \"\"\"\n     nodes = list(G.nbunch_iter(source))\n     if not nodes:\n-        raise StopIteration\n+        return\n \n     directed = G.is_directed()\n     kwds = {'data': False}\n"
+      },
+      "tests": {
+        "regression": {
+          "passed": 0,
+          "total": 1,
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": "E\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_empty\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 99, in edge_bfs\n    raise StopIteration\nStopIteration\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 18, in test_empty\n    edges = list(edge_bfs(G))\nRuntimeError: generator raised StopIteration\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+        },
+        "surrounding": {
+          "passed": 15,
+          "total": 16,
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py"
+          ],
+          "trace": ".........E......\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_empty\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 99, in edge_bfs\n    raise StopIteration\nStopIteration\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 18, in test_empty\n    edges = list(edge_bfs(G))\nRuntimeError: generator raised StopIteration\n\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nFAILED (errors=1)\n"
+        },
+        "source_sha256": "2ced3936e7c896f2e17273d2adb9ccdc5f983834fb97d1974e3f30cfefab70e9",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false,
+        "diff": "--- a/networkx/algorithms/traversal/edgebfs.py\n+++ b/networkx/algorithms/traversal/edgebfs.py\n@@ -97,7 +97,6 @@\n     nodes = list(G.nbunch_iter(source))\n     if not nodes:\n         raise StopIteration\n-\n     directed = G.is_directed()\n     kwds = {'data': False}\n     if G.is_multigraph() is True:\n"
+      },
+      "raw": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 16,
+          "total": 16,
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py"
+          ],
+          "trace": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nOK\n"
+        },
+        "source_sha256": "eb90d1462fae69f5b232b1d44001e6c4fea02a6940ac521bfceaf17584ab5c31",
+        "maintainer_byte_match": true,
+        "maintainer_ast_match": true,
+        "diff": "--- a/networkx/algorithms/traversal/edgebfs.py\n+++ b/networkx/algorithms/traversal/edgebfs.py\n@@ -96,7 +96,7 @@\n     \"\"\"\n     nodes = list(G.nbunch_iter(source))\n     if not nodes:\n-        raise StopIteration\n+        return\n \n     directed = G.is_directed()\n     kwds = {'data': False}\n"
+      },
+      "explained": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 1,
+          "total": 16,
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py"
+          ],
+          "trace": "EEEEEEEEE.EEEEEE\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 36, in test_digraph\n    x = list(edge_bfs(G, self.nodes))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph2\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 61, in test_digraph2\n    x = list(edge_bfs(G, [0]))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_ignore\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 110, in test_digraph_ignore\n    x = list(edge_bfs(G, self.nodes, orientation='ignore'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_ignore2\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 118, in test_digraph_ignore2\n    x = list(edge_bfs(G, [0], orientation='ignore'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_orientation_invalid\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 43, in test_digraph_orientation_invalid\n    assert_raises(nx.NetworkXError, list, edge_iterator)\n  File \"<runtime>/lib/python3.8/unittest/case.py\", line 816, in assertRaises\n    return context.handle('assertRaises', args, kwargs)\n  File \"<runtime>/lib/python3.8/unittest/case.py\", line 202, in handle\n    callable_obj(*args, **kwargs)\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_orientation_none\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 47, in test_digraph_orientation_none\n    x = list(edge_bfs(G, self.nodes, orientation=None))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_orientation_original\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 53, in test_digraph_orientation_original\n    x = list(edge_bfs(G, self.nodes, orientation='original'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_rev\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 67, in test_digraph_rev\n    x = list(edge_bfs(G, self.nodes, orientation='reverse'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_digraph_rev2\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 75, in test_digraph_rev2\n    x = list(edge_bfs(G, [3], orientation='reverse'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_graph\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 30, in test_graph\n    x = list(edge_bfs(G, self.nodes))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_graph_single_source\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 24, in test_graph_single_source\n    x = list(edge_bfs(G, [0]))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_multidigraph\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 93, in test_multidigraph\n    x = list(edge_bfs(G, self.nodes))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_multidigraph_ignore\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 124, in test_multidigraph_ignore\n    x = list(edge_bfs(G, self.nodes, orientation='ignore'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_multidigraph_rev\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 99, in test_multidigraph_rev\n    x = list(edge_bfs(G, self.nodes, orientation='reverse'))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 105, in edge_bfs\n    elif not directed or orientation == 'original':\nNameError: name 'directed' is not defined\n\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_multigraph\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<candidate>/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 81, in test_multigraph\n    x = list(edge_bfs(G, self.nodes))\n  File \"<candidate>/networkx/algorithms/traversal/edgebfs.py\", line 122, in edge_bfs\n    if directed:\nNameError: name 'directed' is not defined\n\n----------------------------------------------------------------------\nRan 16 tests in 0.003s\n\nFAILED (errors=15)\n"
+        },
+        "source_sha256": "750de517efa6cdeea7f34caef6dea4d3ee848930fd43ac3e3bb8b75b8a5c3651",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": false,
+        "diff": "--- a/networkx/algorithms/traversal/edgebfs.py\n+++ b/networkx/algorithms/traversal/edgebfs.py\n@@ -96,12 +96,7 @@\n     \"\"\"\n     nodes = list(G.nbunch_iter(source))\n     if not nodes:\n-        raise StopIteration\n-\n-    directed = G.is_directed()\n-    kwds = {'data': False}\n-    if G.is_multigraph() is True:\n-        kwds['keys'] = True\n+        return\n \n     # set up edge lookup\n     if orientation is None:\n"
+      }
+    },
+    "cpython": {
+      "parent": {
+        "regression": {
+          "passed": 0,
+          "total": 1,
+          "exit_code": 1,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... FAIL\n\n======================================================================\nFAIL: test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<upstream-test-support>/test/test_smtpd.py\", line 317, in test_decode_data_and_enable_SMTPUTF8_raises\n    self.assertRaises(\nAssertionError: ValueError not raised by SMTPChannel\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+        },
+        "surrounding": {
+          "passed": 64,
+          "total": 65,
+          "exit_code": 1,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest"
+          ],
+          "trace": "test_DATA_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EXPN_not_implemented (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_parameter_rejected_when_extensions_not_enabled (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command_unknown (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_RCPT_unknown_parameters (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_limit_extended_with_SIZE (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_rejects_SMTPUTF8_by_default (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_empty_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_invalid_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_missing_address (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter_larger_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT_arg_ignored (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_lowercase_to_OK (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_attribute_deprecations (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_bad_state (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_broken_connect (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_command_too_long (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_dialog (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_longer_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_transparency_section_4_5_2 (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... FAIL\ntest_decode_data_default_warning (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_extended_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_manual_status (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_missing_data (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_multiple_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_nested_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_DATA (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_server_accept (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_unknown_command (test.test_smtpd.SMTPDChannelTest) ... ok\n\n======================================================================\nFAIL: test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<upstream-test-support>/test/test_smtpd.py\", line 317, in test_decode_data_and_enable_SMTPUTF8_raises\n    self.assertRaises(\nAssertionError: ValueError not raised by SMTPChannel\n\n----------------------------------------------------------------------\nRan 65 tests in 0.011s\n\nFAILED (failures=1)\n"
+        },
+        "revision": "5ae56919ab46e07e9bd6e5530cddac75e0276505"
+      },
+      "maintainer": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 65,
+          "total": 65,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest"
+          ],
+          "trace": "test_DATA_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EXPN_not_implemented (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_parameter_rejected_when_extensions_not_enabled (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command_unknown (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_RCPT_unknown_parameters (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_limit_extended_with_SIZE (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_rejects_SMTPUTF8_by_default (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_empty_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_invalid_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_missing_address (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter_larger_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT_arg_ignored (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_lowercase_to_OK (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_attribute_deprecations (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_bad_state (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_broken_connect (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_command_too_long (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_dialog (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_longer_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_transparency_section_4_5_2 (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_default_warning (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_extended_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_manual_status (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_missing_data (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_multiple_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_nested_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_DATA (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_server_accept (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_unknown_command (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 65 tests in 0.011s\n\nOK\n"
+        },
+        "revision": "1a815389cccef2e28e2d27f14e71a1b708cfb20f",
+        "diff": "--- a/Lib/smtpd.py\n+++ b/Lib/smtpd.py\n@@ -137,8 +137,8 @@\n         self.enable_SMTPUTF8 = enable_SMTPUTF8\n         if enable_SMTPUTF8:\n             if decode_data:\n-                ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n-                           \" True at the same time\")\n+                raise ValueError(\"decode_data and enable_SMTPUTF8 cannot\"\n+                                 \" be set to True at the same time\")\n             decode_data = False\n         if decode_data is None:\n             warn(\"The decode_data default of True will change to False in 3.6;\"\n"
+      },
+      "tests": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 65,
+          "total": 65,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest"
+          ],
+          "trace": "test_DATA_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EXPN_not_implemented (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_parameter_rejected_when_extensions_not_enabled (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command_unknown (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_RCPT_unknown_parameters (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_limit_extended_with_SIZE (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_rejects_SMTPUTF8_by_default (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_empty_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_invalid_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_missing_address (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter_larger_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT_arg_ignored (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_lowercase_to_OK (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_attribute_deprecations (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_bad_state (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_broken_connect (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_command_too_long (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_dialog (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_longer_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_transparency_section_4_5_2 (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_default_warning (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_extended_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_manual_status (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_missing_data (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_multiple_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_nested_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_DATA (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_server_accept (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_unknown_command (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 65 tests in 0.011s\n\nOK\n"
+        },
+        "source_sha256": "ad44dc9fd31b27d86fa430ff568b37fc95a033d3a5d9646b56039926a1fb25f4",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": true,
+        "diff": "--- a/Lib/smtpd.py\n+++ b/Lib/smtpd.py\n@@ -137,7 +137,7 @@\n         self.enable_SMTPUTF8 = enable_SMTPUTF8\n         if enable_SMTPUTF8:\n             if decode_data:\n-                ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n+                raise ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n                            \" True at the same time\")\n             decode_data = False\n         if decode_data is None:\n"
+      },
+      "raw": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 65,
+          "total": 65,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest"
+          ],
+          "trace": "test_DATA_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EXPN_not_implemented (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_parameter_rejected_when_extensions_not_enabled (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command_unknown (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_RCPT_unknown_parameters (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_limit_extended_with_SIZE (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_rejects_SMTPUTF8_by_default (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_empty_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_invalid_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_missing_address (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter_larger_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT_arg_ignored (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_lowercase_to_OK (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_attribute_deprecations (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_bad_state (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_broken_connect (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_command_too_long (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_dialog (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_longer_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_transparency_section_4_5_2 (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_default_warning (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_extended_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_manual_status (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_missing_data (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_multiple_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_nested_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_DATA (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_server_accept (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_unknown_command (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 65 tests in 0.011s\n\nOK\n"
+        },
+        "source_sha256": "ad44dc9fd31b27d86fa430ff568b37fc95a033d3a5d9646b56039926a1fb25f4",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": true,
+        "diff": "--- a/Lib/smtpd.py\n+++ b/Lib/smtpd.py\n@@ -137,7 +137,7 @@\n         self.enable_SMTPUTF8 = enable_SMTPUTF8\n         if enable_SMTPUTF8:\n             if decode_data:\n-                ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n+                raise ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n                            \" True at the same time\")\n             decode_data = False\n         if decode_data is None:\n"
+      },
+      "explained": {
+        "regression": {
+          "passed": 1,
+          "total": 1,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+        },
+        "surrounding": {
+          "passed": 65,
+          "total": 65,
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest"
+          ],
+          "trace": "test_DATA_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_EXPN_not_implemented (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_EHLO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_duplicate (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELO_parameter_rejected_when_extensions_not_enabled (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_HELP_command_unknown (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_RCPT_unknown_parameters (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_limit_extended_with_SIZE (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_command_rejects_SMTPUTF8_by_default (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_empty_chevrons (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_invalid_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_missing_address (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_quoted_localpart_with_size_no_angles (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_size_parameter_larger_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_MAIL_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_NOOP_bad_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_QUIT_arg_ignored (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_lowercase_to_OK (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_EHLO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RCPT_syntax_HELO (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_RSET_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_VRFY_syntax (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_attribute_deprecations (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_bad_state (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_broken_connect (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_command_too_long (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_dialog (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_longer_than_default_data_size_limit (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_data_transparency_section_4_5_2 (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_decode_data_default_warning (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_extended_MAIL_allows_space_after_colon (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_manual_status (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_missing_data (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_multiple_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_need_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_nested_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_DATA (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_MAIL (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_no_HELO_RCPT (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_server_accept (test.test_smtpd.SMTPDChannelTest) ... ok\ntest_unknown_command (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 65 tests in 0.011s\n\nOK\n"
+        },
+        "source_sha256": "ad44dc9fd31b27d86fa430ff568b37fc95a033d3a5d9646b56039926a1fb25f4",
+        "maintainer_byte_match": false,
+        "maintainer_ast_match": true,
+        "diff": "--- a/Lib/smtpd.py\n+++ b/Lib/smtpd.py\n@@ -137,7 +137,7 @@\n         self.enable_SMTPUTF8 = enable_SMTPUTF8\n         if enable_SMTPUTF8:\n             if decode_data:\n-                ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n+                raise ValueError(\"decode_data and enable_SMTPUTF8 cannot be set to\"\n                            \" True at the same time\")\n             decode_data = False\n         if decode_data is None:\n"
+      }
+    }
+  }
+}

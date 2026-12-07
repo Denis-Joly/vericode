@@ -83,3 +83,7 @@ The clean-clone verification covered installation of the worker and plotting pac
 ## Upstream qualification · December 7, 2026
 
 NetworkX’s empty edge traversal and CPython’s conflicting SMTP options each reproduced a real upstream regression on the parent revision. The same upstream test passed on the maintainer revision using CPython 3.8.20. Full-module Sonar scans identified the changed statements, and the target warnings cleared with the fixes. The WASI inputs preserved the two behavioral failures and the corresponding diagnostics. These are historical, warning-selected qualification cases with separate provenance from P0. [Case cards and replay instructions](../experiments/upstream/README.md)
+
+## Upstream agent comparison · December 7, 2026
+
+Froze three feedback conditions before generation and collected six local model responses. The raw-warning patches passed both upstream test groups. The explained NetworkX patch passed the empty-graph regression and broke all 15 neighboring tests. All three CPython patches matched the maintainer module's syntax tree. Offline replay reproduced every result. [Comparison and native traces](../experiments/upstream/agent/RESULTS.md)
