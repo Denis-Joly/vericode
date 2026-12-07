@@ -1,0 +1,75 @@
+{
+  "case": "optional-reading",
+  "strategy": "A",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:35:55.497337+00:00",
+  "active_seconds": 11.006155708018923,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Use int(value) to convert a decimal string, integer or null. Return the supplied integer fallback when conversion raises ValueError or TypeError.\\n\", \"source\": \"def optional_reading(value, fallback):\\n    try:\\n        return int(value)\\n    except ValueError:\\n        return fallback\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef optional_reading(value, fallback):\n    try:\n        return int(value)\n    except (ValueError, TypeError):\n        return fallback\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 102,
+          "total_tokens": 134
+        },
+        "seconds": 0.575,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def optional_reading(value, fallback):\n    try:\n        return int(value)\n    except (ValueError, TypeError):\n        return fallback\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 3,
+        "total": 3,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 102,
+    "completion_tokens": 32,
+    "total_tokens": 134
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def optional_reading(value, fallback):\n    try:\n        return int(value)\n    except (ValueError, TypeError):\n        return fallback\n",
+  "lines_added": 1,
+  "lines_removed": 1,
+  "repair_seconds": 1.4789524170046207,
+  "scores": {
+    "visible": {
+      "passed": 3,
+      "total": 3,
+      "status": "passed",
+      "outcomes": "111"
+    },
+    "hidden": {
+      "passed": 18,
+      "total": 18,
+      "status": "passed",
+      "outcomes": "111111111111111111"
+    }
+  },
+  "sonar_project": "vericode-run-44494c0b37d4493293d27d79a68e6de0",
+  "final_scan": {
+    "source_sha256": "3ac793edaec23a46ae94ce96e229a6af6c44ee155e54dbf99f056a2841d3a32d",
+    "task_id": "59973f51-7a69-47d9-886f-a3a694c2e1cb",
+    "analysis_id": "e3e59e9e-2fff-47c5-84f8-9e6bb77221ae",
+    "seconds": 7.894,
+    "findings": []
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "arms": {
+    "A": {
+      "calls": 10,
+      "patches": 10,
+      "turns": 10,
+      "invalid_outputs": 0,
+      "input_tokens": 1460,
+      "output_tokens": 385,
+      "tokens": 1845,
+      "unknown_calls": 0,
+      "scans": 10,
+      "added_lines": 11,
+      "removed_lines": 66,
+      "regressed_checks": 0,
+      "comparable_initial_passes": 154,
+      "missing_masks": 0,
+      "resolved_locations": 3,
+      "new_locations": 0,
+      "worker_timeout_or_fuel_events": 0,
+      "posthoc_scan_error": 0,
+      "finished_on_failure": 0,
+      "repair_s": 17.449824086012086,
+      "active_s": 123.46025712499977,
+      "inference_s": 8.518,
+      "scan_s": 86.029,
+      "api_usd": 0.0,
+      "scheduled": 10,
+      "scored": 10,
+      "verified": 7,
+      "statuses": {
+        "verified": 7,
+        "failed_acceptance": 3
+      },
+      "regressed_runs": 0,
+      "timed_runs": 10,
+      "visible_pass_but_unverified": 1,
+      "final_scans": 10,
+      "initial_findings_matched": 3,
+      "final_findings": 0,
+      "tokens_per_verified": 263.57142857142856,
+      "repair_s_per_verified": 2.492832012287441,
+      "api_usd_per_verified": 0.0
+    },
+    "B": {
+      "calls": 23,
+      "patches": 16,
+      "turns": 23,
+      "invalid_outputs": 0,
+      "input_tokens": 3707,
+      "output_tokens": 569,
+      "tokens": 4276,
+      "unknown_calls": 0,
+      "scans": 10,
+      "added_lines": 13,
+      "removed_lines": 68,
+      "regressed_checks": 0,
+      "comparable_initial_passes": 154,
+      "missing_masks": 0,
+      "resolved_locations": 3,
+      "new_locations": 0,
+      "worker_timeout_or_fuel_events": 0,
+      "posthoc_scan_error": 0,
+      "finished_on_failure": 2,
+      "repair_s": 30.980153002979932,
+      "active_s": 138.08659566901042,
+      "inference_s": 17.174,
+      "scan_s": 87.401,
+      "api_usd": 0.0,
+      "scheduled": 10,
+      "scored": 10,
+      "verified": 7,
+      "statuses": {
+        "verified": 7,
+        "failed_acceptance": 3
+      },
+      "regressed_runs": 0,
+      "timed_runs": 10,
+      "visible_pass_but_unverified": 1,
+      "final_scans": 10,
+      "initial_findings_matched": 3,
+      "final_findings": 0,
+      "tokens_per_verified": 610.8571428571429,
+      "repair_s_per_verified": 4.4257361432828475,
+      "api_usd_per_verified": 0.0
+    },
+    "C": {
+      "calls": 29,
+      "patches": 27,
+      "turns": 29,
+      "invalid_outputs": 0,
+      "input_tokens": 5205,
+      "output_tokens": 1152,
+      "tokens": 6357,
+      "unknown_calls": 0,
+      "scans": 37,
+      "added_lines": 16,
+      "removed_lines": 66,
+      "regressed_checks": 0,
+      "comparable_initial_passes": 154,
+      "missing_masks": 0,
+      "resolved_locations": 2,
+      "new_locations": 0,
+      "worker_timeout_or_fuel_events": 0,
+      "posthoc_scan_error": 0,
+      "finished_on_failure": 1,
+      "repair_s": 374.6089387899556,
+      "active_s": 393.146846749034,
+      "inference_s": 26.698999999999998,
+      "scan_s": 325.643,
+      "api_usd": 0.0,
+      "scheduled": 10,
+      "scored": 10,
+      "verified": 6,
+      "statuses": {
+        "verified": 6,
+        "failed_acceptance": 4
+      },
+      "regressed_runs": 0,
+      "timed_runs": 10,
+      "visible_pass_but_unverified": 2,
+      "final_scans": 10,
+      "initial_findings_matched": 3,
+      "final_findings": 1,
+      "tokens_per_verified": 1059.5,
+      "repair_s_per_verified": 62.434823131659265,
+      "api_usd_per_verified": 0.0
+    }
+  },
+  "paired_cases": {
+    "both": [
+      "audit-label",
+      "band-count",
+      "optional-reading",
+      "quix-factors",
+      "quix-max-sublist",
+      "receipt-status"
+    ],
+    "B_only": [
+      "single-cutoff"
+    ],
+    "C_only": [],
+    "neither": [
+      "flat-classifier",
+      "public-badge",
+      "rolling-peak"
+    ]
+  },
+  "identical_BC": {
+    "candidate_sha256": [
+      "audit-label",
+      "flat-classifier",
+      "optional-reading",
+      "public-badge",
+      "quix-factors",
+      "quix-max-sublist",
+      "receipt-status"
+    ],
+    "score_sha256": [
+      "audit-label",
+      "band-count",
+      "flat-classifier",
+      "optional-reading",
+      "public-badge",
+      "quix-factors",
+      "quix-max-sublist",
+      "receipt-status",
+      "rolling-peak"
+    ]
+  },
+  "paired_efficiency": {
+    "tokens": {
+      "paired_cases": 10,
+      "mean_C_minus_B": 208.1,
+      "median_C_minus_B": 236.0,
+      "C_greater": 10,
+      "B_greater": 0
+    },
+    "repair_s": {
+      "paired_cases": 10,
+      "mean_C_minus_B": 34.36287857869756,
+      "median_C_minus_B": 36.4017072290153,
+      "C_greater": 10,
+      "B_greater": 0
+    },
+    "active_s": {
+      "paired_cases": 10,
+      "mean_C_minus_B": 25.50602510800236,
+      "median_C_minus_B": 27.7960885620123,
+      "C_greater": 10,
+      "B_greater": 0
+    },
+    "calls": {
+      "paired_cases": 10,
+      "mean_C_minus_B": 0.6,
+      "median_C_minus_B": 1.0,
+      "C_greater": 6,
+      "B_greater": 0
+    },
+    "patches": {
+      "paired_cases": 10,
+      "mean_C_minus_B": 1.1,
+      "median_C_minus_B": 1.5,
+      "C_greater": 6,
+      "B_greater": 0
+    }
+  },
+  "C_minus_B_pp": -10.0,
+  "case_bootstrap_95_pct": {
+    "A": [
+      40.0,
+      100.0
+    ],
+    "B": [
+      40.0,
+      100.0
+    ],
+    "C": [
+      30.0,
+      90.0
+    ],
+    "C_minus_B": [
+      -30.0,
+      0.0
+    ]
+  },
+  "strata": [
+    {
+      "group": "category",
+      "label": "QuixBugs algorithm",
+      "cases": 2,
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    {
+      "group": "category",
+      "label": "defensive security",
+      "cases": 2,
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    {
+      "group": "category",
+      "label": "exception handling",
+      "cases": 2,
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    {
+      "group": "category",
+      "label": "maintainability",
+      "cases": 2,
+      "A": 1,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "group": "category",
+      "label": "original logic",
+      "cases": 2,
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    {
+      "group": "relation",
+      "label": "absent",
+      "cases": 7,
+      "A": 4,
+      "B": 4,
+      "C": 4
+    },
+    {
+      "group": "relation",
+      "label": "direct",
+      "cases": 2,
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    {
+      "group": "relation",
+      "label": "indirect",
+      "cases": 1,
+      "A": 1,
+      "B": 1,
+      "C": 0
+    },
+    {
+      "group": "origin",
+      "label": "Original VeriCode case",
+      "cases": 8,
+      "A": 5,
+      "B": 5,
+      "C": 4
+    },
+    {
+      "group": "origin",
+      "label": "QuixBugs",
+      "cases": 2,
+      "A": 2,
+      "B": 2,
+      "C": 2
+    },
+    {
+      "group": "coverage",
+      "label": "none",
+      "cases": 7,
+      "A": 4,
+      "B": 4,
+      "C": 4
+    },
+    {
+      "group": "coverage",
+      "label": "relevant",
+      "cases": 3,
+      "A": 3,
+      "B": 3,
+      "C": 2
+    }
+  ]
+}

@@ -31,3 +31,7 @@
 **Separate coverage from correctness.** On single-cutoff, S3516 identifies equivalent return branches and indirectly points at duplicate configuration. Count this as indirect and retain the two direct findings separately. A host-side mutation check verifies the actual one-edit policy. No Sonar rule or score determines verified success. Coverage labels were assigned from original source and original findings before any confirmatory generation.
 
 **Pin inputs and analysis settings.** Community Build 26.12.0.136340, SonarScanner CLI 8.0.1.6346, and Python analyzer 5.33 (build 48743) used the built-in Sonar way core profile. The freeze includes a digest of the active settings for its 235 rules. Unique per-run projects isolate analysis history. C exposes normalized findings on each accepted patch; A/B receive zero diagnostic feedback and their final snapshots are measured post hoc.
+
+## Phase 4 · Reporting the frozen campaign
+
+Use all ten scheduled cases for each arm. The offline replay reproduced all 30 final scores. Report one B-only repair alongside the six joint successes and three joint failures. Keep repair-loop timing and end-to-end active timing side by side because the frozen design charges C for live scans and measures A/B final scans after repair. Retain the ten-case milestone for release preparation. [Report](TECHNICAL_REPORT.md) · [Run records](../results/phase4/p0-01)

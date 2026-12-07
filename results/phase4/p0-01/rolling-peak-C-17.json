@@ -1,0 +1,203 @@
+{
+  "case": "rolling-peak",
+  "strategy": "C",
+  "seed": 17,
+  "status": "failed_acceptance",
+  "started_utc": "2026-12-07T17:34:16.173743+00:00",
+  "active_seconds": 42.11213016699185,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Return the maximum sum over windows of exactly width consecutive integer readings. Width is at least one and at most the number of readings.\\n\", \"source\": \"def rolling_peak(readings, width):\\n    best = 0\\n    for start in range(len(readings) - width + 1):\\n        best = max(best, sum(readings[start:start + width]))\\n    return best\\n\", \"static_findings\": []}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef rolling_peak(readings, width):\n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 52,
+          "prompt_tokens": 133,
+          "total_tokens": 185
+        },
+        "seconds": 0.914,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def rolling_peak(readings, width):\n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n",
+      "feedback": {
+        "status": "failed",
+        "passed": 1,
+        "total": 2,
+        "failures": [
+          {
+            "args": [
+              [
+                -5,
+                -2
+              ],
+              1
+            ],
+            "expected": -2,
+            "observed": "0"
+          }
+        ]
+      },
+      "scan": {
+        "source_sha256": "66aeb861592004dfe84ea21461aeb76e547992cb435fc6161fca48e60d224f81",
+        "task_id": "1633eabd-2761-4449-b585-b47b92907bb3",
+        "analysis_id": "7ef5882c-84a5-4086-9b41-e2851fc7aecd",
+        "seconds": 8.639,
+        "findings": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Return the maximum sum over windows of exactly width consecutive integer readings. Width is at least one and at most the number of readings.\\n\", \"source\": \"def rolling_peak(readings, width):\\n    best = 0\\n    for start in range(len(readings) - width + 1):\\n        best = max(best, sum(readings[start:start + width]))\\n    return best\\n\", \"static_findings\": [], \"visible_test_feedback\": {\"status\": \"failed\", \"passed\": 1, \"total\": 2, \"failures\": [{\"args\": [[-5, -2], 1], \"expected\": -2, \"observed\": \"0\"}]}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef rolling_peak(readings, width):\n    if width < 1 or width > len(readings):\n        raise ValueError(\"Width must be between 1 and the number of readings\")\n    \n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 82,
+          "prompt_tokens": 208,
+          "total_tokens": 290
+        },
+        "seconds": 1.717,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def rolling_peak(readings, width):\n    if width < 1 or width > len(readings):\n        raise ValueError(\"Width must be between 1 and the number of readings\")\n    \n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n",
+      "feedback": {
+        "status": "failed",
+        "passed": 1,
+        "total": 2,
+        "failures": [
+          {
+            "args": [
+              [
+                -5,
+                -2
+              ],
+              1
+            ],
+            "expected": -2,
+            "observed": "0"
+          }
+        ]
+      },
+      "scan": {
+        "source_sha256": "e5e33a5921a0b4e9f416d9f7f7d7f382dc45ccadf1f9d52b82e936e6490f8f4a",
+        "task_id": "14838e1a-e8d9-4cbc-8547-781755521652",
+        "analysis_id": "3ee46537-701c-4c91-8866-44a44f3bd627",
+        "seconds": 8.231,
+        "findings": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Return the maximum sum over windows of exactly width consecutive integer readings. Width is at least one and at most the number of readings.\\n\", \"source\": \"def rolling_peak(readings, width):\\n    if width < 1 or width > len(readings):\\n        raise ValueError(\\\"Width must be between 1 and the number of readings\\\")\\n    \\n    best = 0\\n    for start in range(len(readings) - width + 1):\\n        best = max(best, sum(readings[start:start + width]))\\n    return best\\n\", \"static_findings\": [], \"visible_test_feedback\": {\"status\": \"failed\", \"passed\": 1, \"total\": 2, \"failures\": [{\"args\": [[-5, -2], 1], \"expected\": -2, \"observed\": \"0\"}]}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef rolling_peak(readings, width):\n    if width < 1 or width > len(readings):\n        raise ValueError(\"Width must be between 1 and the number of readings\")\n    \n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 82,
+          "prompt_tokens": 243,
+          "total_tokens": 325
+        },
+        "seconds": 2.093,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def rolling_peak(readings, width):\n    if width < 1 or width > len(readings):\n        raise ValueError(\"Width must be between 1 and the number of readings\")\n    \n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n",
+      "feedback": {
+        "status": "failed",
+        "passed": 1,
+        "total": 2,
+        "failures": [
+          {
+            "args": [
+              [
+                -5,
+                -2
+              ],
+              1
+            ],
+            "expected": -2,
+            "observed": "0"
+          }
+        ]
+      },
+      "scan": {
+        "source_sha256": "e5e33a5921a0b4e9f416d9f7f7d7f382dc45ccadf1f9d52b82e936e6490f8f4a",
+        "task_id": "ce4146b9-0c01-440a-84df-6ca7c495181f",
+        "analysis_id": "a25b020b-b88c-443b-958b-012468240c32",
+        "seconds": 7.689,
+        "findings": []
+      }
+    }
+  ],
+  "sonar_project": "vericode-run-d06b2414d62b40db9bcccd09261982f3",
+  "baseline_scan": {
+    "source_sha256": "66aeb861592004dfe84ea21461aeb76e547992cb435fc6161fca48e60d224f81",
+    "task_id": "5461d6e2-904a-44a5-9e35-7ebf9da7f9e1",
+    "analysis_id": "3d5b9fa0-baa1-42fc-a584-ce8656ca4058",
+    "seconds": 8.766,
+    "findings": []
+  },
+  "tokens": {
+    "prompt_tokens": 584,
+    "completion_tokens": 216,
+    "total_tokens": 800
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def rolling_peak(readings, width):\n    if width < 1 or width > len(readings):\n        raise ValueError(\"Width must be between 1 and the number of readings\")\n    \n    best = 0\n    for start in range(len(readings) - width + 1):\n        best = max(best, sum(readings[start:start + width]))\n    return best\n",
+  "lines_added": 3,
+  "lines_removed": 0,
+  "repair_seconds": 40.49899054199341,
+  "scores": {
+    "visible": {
+      "passed": 1,
+      "total": 2,
+      "status": "failed",
+      "outcomes": "10"
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 64,
+      "status": "failed",
+      "outcomes": "0000100010001110100010101110111110001000101011111110111111111111"
+    }
+  },
+  "final_scan": {
+    "source_sha256": "e5e33a5921a0b4e9f416d9f7f7d7f382dc45ccadf1f9d52b82e936e6490f8f4a",
+    "task_id": "ce4146b9-0c01-440a-84df-6ca7c495181f",
+    "analysis_id": "a25b020b-b88c-443b-958b-012468240c32",
+    "seconds": 7.689,
+    "findings": []
+  }
+}

@@ -14,3 +14,5 @@
 | Findings or repeated runs inflate apparent evidence | Pair and resample at case level; annotate sample sizes, maintain scheduled denominators and state limited external validity. |
 
 **Phase 3 update.** All six pilot runs failed acceptance and all four iterative runs chose to finish on visible failure. Only three of ten confirmatory cases have a relevant initial finding, including one indirect match. Keep counts and paired discordances prominent. Hold any expansion decision until the ten-case cohort has been evaluated. Original functional and policy oracles passed qualification under WASI.
+
+**Phase 4 evidence.** All 30 runs completed. The ten-case cohort yielded six or seven verified repairs per strategy, resolving the concern that every task might fail. Only one case separated B and C, and both direct-finding cases passed in both arms. The small, selected cohort, single greedy run and three relevant warnings limit inference about other systems. Timing reflects fresh local scans for each C candidate. [Paired evidence](../results/processed/p0-01/summary.json)

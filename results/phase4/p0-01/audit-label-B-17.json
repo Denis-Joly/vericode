@@ -1,0 +1,145 @@
+{
+  "case": "audit-label",
+  "strategy": "B",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:38:11.384267+00:00",
+  "active_seconds": 14.150969875016017,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    print(details)\\n    return \\\"event:\\\" + event\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 99,
+          "total_tokens": 119
+        },
+        "seconds": 0.62,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    return \\\"event:\\\" + event\\n\", \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 145,
+          "total_tokens": 165
+        },
+        "seconds": 0.623,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    return \\\"event:\\\" + event\\n\", \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 145,
+          "total_tokens": 165
+        },
+        "seconds": 0.313,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 389,
+    "completion_tokens": 60,
+    "total_tokens": 449
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def audit_label(event, details):\n    return \"event:\" + event\n",
+  "lines_added": 0,
+  "lines_removed": 1,
+  "repair_seconds": 3.9579312090063468,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 6,
+      "total": 6,
+      "status": "passed",
+      "outcomes": "111111"
+    },
+    "policy": {
+      "passed": 1,
+      "total": 1,
+      "outcomes": "1",
+      "status": "passed"
+    }
+  },
+  "sonar_project": "vericode-run-baaaa38beb0240acab00cb2b4c9595f8",
+  "final_scan": {
+    "source_sha256": "2578fb552d5c525fba27559771245132e052d499407bfa978151cfa4e1eb0181",
+    "task_id": "c60f4d8e-e2d1-4c19-9748-fb6deebde5a1",
+    "analysis_id": "8b90822a-9893-4bcb-9ec5-685f6ad68d70",
+    "seconds": 7.779,
+    "findings": []
+  }
+}

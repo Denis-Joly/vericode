@@ -1,0 +1,75 @@
+{
+  "case": "band-count",
+  "strategy": "A",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:33:40.308533+00:00",
+  "active_seconds": 10.727607875014655,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Count the integers in values belonging to the half-open band [lo, hi). lo <= hi.\\n\", \"source\": \"def band_count(values, lo, hi):\\n    return sum(lo <= x and hi > hi for x in values)\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef band_count(values, lo, hi):\n    return sum(lo <= x < hi for x in values)\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 27,
+          "prompt_tokens": 95,
+          "total_tokens": 122
+        },
+        "seconds": 0.46,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def band_count(values, lo, hi):\n    return sum(lo <= x < hi for x in values)\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 95,
+    "completion_tokens": 27,
+    "total_tokens": 122
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def band_count(values, lo, hi):\n    return sum(lo <= x < hi for x in values)\n",
+  "lines_added": 1,
+  "lines_removed": 1,
+  "repair_seconds": 1.2413979590055533,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 33,
+      "total": 33,
+      "status": "passed",
+      "outcomes": "111111111111111111111111111111111"
+    }
+  },
+  "sonar_project": "vericode-run-ba287131675e40f7b3681f40947d5bdd",
+  "final_scan": {
+    "source_sha256": "24c961c33dd6f8253a0f70c0cb1b60d412d67d0c65fb6836ec6aa6215e7b5504",
+    "task_id": "56c0fab2-a968-45cd-9212-a7ed3c9d8630",
+    "analysis_id": "570b9c6d-3e9e-4c5d-ba24-5cad6f6e8b25",
+    "seconds": 7.875,
+    "findings": []
+  }
+}

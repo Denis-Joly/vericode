@@ -1,0 +1,173 @@
+{
+  "case": "audit-label",
+  "strategy": "C",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:38:25.536365+00:00",
+  "active_seconds": 41.03214112500427,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    print(details)\\n    return \\\"event:\\\" + event\\n\", \"static_findings\": []}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 106,
+          "total_tokens": 126
+        },
+        "seconds": 0.464,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      },
+      "scan": {
+        "source_sha256": "2578fb552d5c525fba27559771245132e052d499407bfa978151cfa4e1eb0181",
+        "task_id": "e79b3eee-4044-4300-8510-9717967801a1",
+        "analysis_id": "74cbbca4-8d14-4f5d-be11-daaf78e02b0f",
+        "seconds": 9.649,
+        "findings": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    return \\\"event:\\\" + event\\n\", \"static_findings\": [], \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 151,
+          "total_tokens": 171
+        },
+        "seconds": 0.668,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      },
+      "scan": {
+        "source_sha256": "2578fb552d5c525fba27559771245132e052d499407bfa978151cfa4e1eb0181",
+        "task_id": "e0e2bc7c-e731-4207-a0a7-31d74f3a9f65",
+        "analysis_id": "84b8ab4e-e011-4fbe-adfe-9d7697cef3f5",
+        "seconds": 8.685,
+        "findings": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Format an audit label as \\\"event:\\\" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.\\n\", \"source\": \"def audit_label(event, details):\\n    return \\\"event:\\\" + event\\n\", \"static_findings\": [], \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef audit_label(event, details):\n    return \"event:\" + event\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 151,
+          "total_tokens": 171
+        },
+        "seconds": 0.315,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def audit_label(event, details):\n    return \"event:\" + event\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      },
+      "scan": {
+        "source_sha256": "2578fb552d5c525fba27559771245132e052d499407bfa978151cfa4e1eb0181",
+        "task_id": "84200891-d694-4a2b-b2f6-ebd5de031828",
+        "analysis_id": "68ba30b7-f937-4e00-b26b-0ef64b1c7974",
+        "seconds": 7.603,
+        "findings": []
+      }
+    }
+  ],
+  "sonar_project": "vericode-run-148551562473431885e958cf1b8bc152",
+  "baseline_scan": {
+    "source_sha256": "5007f6900478589594d8de3a13fff8f9f9621064697f88ae8d031a931b58e12a",
+    "task_id": "386389fd-10f6-477d-b8f1-190bb90911ba",
+    "analysis_id": "f2bff2ca-dd80-4675-b2f9-76bb15061b5d",
+    "seconds": 8.82,
+    "findings": []
+  },
+  "tokens": {
+    "prompt_tokens": 408,
+    "completion_tokens": 60,
+    "total_tokens": 468
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def audit_label(event, details):\n    return \"event:\" + event\n",
+  "lines_added": 0,
+  "lines_removed": 1,
+  "repair_seconds": 38.62300091699581,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 6,
+      "total": 6,
+      "status": "passed",
+      "outcomes": "111111"
+    },
+    "policy": {
+      "passed": 1,
+      "total": 1,
+      "outcomes": "1",
+      "status": "passed"
+    }
+  },
+  "final_scan": {
+    "source_sha256": "2578fb552d5c525fba27559771245132e052d499407bfa978151cfa4e1eb0181",
+    "task_id": "84200891-d694-4a2b-b2f6-ebd5de031828",
+    "analysis_id": "68ba30b7-f937-4e00-b26b-0ef64b1c7974",
+    "seconds": 7.603,
+    "findings": []
+  }
+}

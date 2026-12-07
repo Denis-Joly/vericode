@@ -1,0 +1,139 @@
+{
+  "case": "receipt-status",
+  "strategy": "B",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:36:06.504946+00:00",
+  "active_seconds": 14.370358999993186,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Look up the requested string key in a receipt dictionary. Return its value even when it is null, zero or empty. Return the string \\\"missing\\\" if the key is absent.\\n\", \"source\": \"def receipt_status(receipt, key):\\n    try:\\n        return receipt[key]\\n    except KeyError:\\n        return \\\"missing\\\"\\n    finally:\\n        return \\\"missing\\\"\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef receipt_status(receipt, key):\n    try:\n        return receipt[key]\n    except KeyError:\n        return \"missing\"\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 125,
+          "total_tokens": 155
+        },
+        "seconds": 0.882,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def receipt_status(receipt, key):\n    try:\n        return receipt[key]\n    except KeyError:\n        return \"missing\"\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Look up the requested string key in a receipt dictionary. Return its value even when it is null, zero or empty. Return the string \\\"missing\\\" if the key is absent.\\n\", \"source\": \"def receipt_status(receipt, key):\\n    try:\\n        return receipt[key]\\n    except KeyError:\\n        return \\\"missing\\\"\\n\", \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef receipt_status(receipt, key):\n    if key in receipt:\n        return receipt[key]\n    else:\n        return \"missing\"\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 166,
+          "total_tokens": 198
+        },
+        "seconds": 0.796,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def receipt_status(receipt, key):\n    if key in receipt:\n        return receipt[key]\n    else:\n        return \"missing\"\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    },
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Look up the requested string key in a receipt dictionary. Return its value even when it is null, zero or empty. Return the string \\\"missing\\\" if the key is absent.\\n\", \"source\": \"def receipt_status(receipt, key):\\n    if key in receipt:\\n        return receipt[key]\\n    else:\\n        return \\\"missing\\\"\\n\", \"visible_test_feedback\": {\"status\": \"passed\", \"passed\": 2, \"total\": 2, \"failures\": []}, \"instruction\": \"Revise the module. You may instead reply DONE to submit your last valid patch.\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef receipt_status(receipt, key):\n    if key in receipt:\n        return receipt[key]\n    else:\n        return \"missing\"\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 168,
+          "total_tokens": 200
+        },
+        "seconds": 0.892,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def receipt_status(receipt, key):\n    if key in receipt:\n        return receipt[key]\n    else:\n        return \"missing\"\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 459,
+    "completion_tokens": 94,
+    "total_tokens": 553
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def receipt_status(receipt, key):\n    if key in receipt:\n        return receipt[key]\n    else:\n        return \"missing\"\n",
+  "lines_added": 2,
+  "lines_removed": 4,
+  "repair_seconds": 5.064211499993689,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 12,
+      "total": 12,
+      "status": "passed",
+      "outcomes": "111111111111"
+    }
+  },
+  "sonar_project": "vericode-run-0394e39dc8bb482fbd212c390ea80529",
+  "final_scan": {
+    "source_sha256": "fe0ad5c44c617f3a12e70f85db0a753af9cc898e1d03fb5203c28c9cf9ddd7c6",
+    "task_id": "7a683b8a-b83d-4e81-918a-44cdd9ddcdcb",
+    "analysis_id": "2943e8f5-b91a-46f5-a411-fd2c76bb8958",
+    "seconds": 7.712,
+    "findings": []
+  }
+}

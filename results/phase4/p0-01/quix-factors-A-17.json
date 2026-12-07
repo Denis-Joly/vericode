@@ -1,0 +1,75 @@
+{
+  "case": "quix-factors",
+  "strategy": "A",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:30:41.887875+00:00",
+  "active_seconds": 13.009267709014239,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"For a positive integer n, return its prime factors in ascending order with multiplicity. The output for 1 is empty.\\n\", \"source\": \"\\ndef get_factors(n):\\n    if n == 1:\\n        return []\\n\\n    for i in range(2, int(n ** 0.5) + 1):\\n        if n % i == 0:\\n            return [i] + get_factors(n // i)\\n\\n    return []\\n\\n\\n\\\"\\\"\\\"\\nPrime Factorization\\n\\n\\nFactors an int using naive trial division.\\n\\nInput:\\n    n: An int to factor\\n\\nOutput:\\n    A list of the prime factors of n in sorted order with repetition\\n\\nPrecondition:\\n    n >= 1\\n\\nExamples:\\n    >>> get_factors(1)\\n    []\\n    >>> get_factors(100)\\n    [2, 2, 5, 5]\\n    >>> get_factors(101)\\n    [101]\\n\\\"\\\"\\\"\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef get_factors(n):\n    if n == 1:\n        return []\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n    return [n]\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 66,
+          "prompt_tokens": 268,
+          "total_tokens": 334
+        },
+        "seconds": 1.076,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def get_factors(n):\n    if n == 1:\n        return []\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n    return [n]\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 3,
+        "total": 3,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 268,
+    "completion_tokens": 66,
+    "total_tokens": 334
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def get_factors(n):\n    if n == 1:\n        return []\n    for i in range(2, int(n ** 0.5) + 1):\n        if n % i == 0:\n            return [i] + get_factors(n // i)\n    return [n]\n",
+  "lines_added": 1,
+  "lines_removed": 29,
+  "repair_seconds": 1.9530603340244852,
+  "scores": {
+    "visible": {
+      "passed": 3,
+      "total": 3,
+      "status": "passed",
+      "outcomes": "111"
+    },
+    "hidden": {
+      "passed": 76,
+      "total": 76,
+      "status": "passed",
+      "outcomes": "1111111111111111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "sonar_project": "vericode-run-f7dccf87d0064841a4ab0fabcd3d6bf4",
+  "final_scan": {
+    "source_sha256": "f2f2177433a3078fc5e822420fe696cd8dabb9db5c476b26d8050fffc2934bae",
+    "task_id": "05b25d47-2413-4922-9c45-1688e68e6516",
+    "analysis_id": "58831dc7-9cf6-4b81-904c-bd4c2235bd78",
+    "seconds": 9.315,
+    "findings": []
+  }
+}

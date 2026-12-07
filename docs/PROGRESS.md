@@ -51,3 +51,17 @@
 **Gate limitations.** Two direct diagnostic matches and one indirect match give sparse coverage strata. Hidden checks and model output establish behavior only on the declared inputs and policy criteria. Prompt or model changes require a separate configuration and fresh qualification before drawing a new comparison.
 
 **Tests.** All 22 framework tests passed locally, including live-record source identity, per-turn B/C information boundaries, scanner failure retention and freeze-drift rejection. Both local services were stopped after the pilot.
+
+## Phase 4 · December 7, 2026
+
+| Step | Evidence |
+|---|---|
+| 16. Launch frozen campaign | All 30 scheduled runs completed in the frozen order. No replacements or exclusions. [Manifest and traces](../results/phase4/p0-01) |
+| 17. Evaluate final candidates | Independent offline WASI replay reproduced every suite score across all 30 candidates. No missing results or infrastructure failures. [Audit and replay script](../scripts/analyze-p0.py) |
+| 18. Compute paired metrics | B verified 7/10 and C verified 6/10. Six both passed, one passed only under B and three failed under both. The paired descriptive 95% interval for C minus B was −30 to 0 percentage points. [Summary](../results/processed/p0-01/summary.json) |
+| 19. Review examples and strata | The duplicated threshold explained the entire difference. Both verified the two cases with a direct finding and four of seven with no finding. [Results and traces](TECHNICAL_REPORT.md) |
+| 20. Render three figures and tables | Exported the success intervals, case outcomes and resource comparison alongside the full run-level table. [Figures](../results/figures/p0-01) · [Measurements](../results/processed/p0-01/run_metrics.csv) · [Plot script](../scripts/plot-p0.py) |
+
+**Validation.** All 24 framework and archive tests passed locally. Replaying final patches reproduced the primary summary and CSV byte for byte. The campaign recorded 57 distinct analyses, 62 model calls, 12,478 tokens and 654.7 seconds of active time. API fees were $0.
+
+**Decision.** GO for Phase 5 release preparation with the frozen ten-case results. Phase 4 has no outstanding technical blocker. The planned human allocation for reviewing the release and application materials is 2–3 hours. The larger 180-run configuration remains outside this campaign.

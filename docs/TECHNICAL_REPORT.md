@@ -1,43 +1,63 @@
-# Can fresh static analysis guide a verifiable repair?
+# Does fresh static analysis improve test-guided repair?
 
-**Phase 1 feasibility report · December 7, 2026**
+**Frozen ten-case comparison · December 7, 2026**
 
-## Question and evidence
+Test-guided repair verified seven of ten cases. Adding SonarQube findings verified six. Six cases passed under both strategies, one passed only under test guidance, and three failed under both. The one additional failure concerned a duplicated threshold that Sonar flagged on every turn. The static-guided run also took more time and used more tokens on every case. [Case outcomes](../results/figures/p0-01/02-case-outcomes.png) · [Run-level measurements](../results/processed/p0-01/run_metrics.csv)
 
-A repair tool should distinguish a warning that disappeared from a defect that was fixed. VeriCode will test whether SonarQube diagnostics improve a test-guided repair loop under matched model, iteration and token budgets. Phase 1 tested whether the diagnostic and behavioral evidence could be collected independently for a real model-generated patch.
+## Experimental design
 
-The pilot used one original Python function that decides whether two closed intervals share an integer. It admits three visible examples. A separate evaluator enumerates every pair of ordered intervals whose endpoints lie from −3 through 3 and checks set intersection. One function, 28 possible intervals and 784 ordered pairs constitute **one experimental case**.
+VeriCode gave each strategy the same defective source and task. Strategy A submitted one patch. B received visible test feedback and could revise its patch or finish within three model calls. C used the same loop with one addition. It received the rule, line and message from a fresh Sonar scan of the original and each accepted candidate, or an empty list when the scan returned no findings. The harness matched every analysis to the submitted source. A and B received final scans after independent scoring. The model was local Qwen2.5-Coder-1.5B-Instruct Q4_K_M with greedy decoding, a 2,048-token context and a 384-token output limit per call. [Frozen protocol](RESEARCH_PROTOCOL.md) · [Campaign manifest](../results/phase4/p0-01/manifest.json)
 
-## System exercised
+The schedule contained one run per strategy per case, with arm order shuffled within each case. The ten cases comprised two public QuixBugs algorithms and eight original tasks across four additional categories. Before generation, all ten originals failed their intended acceptance criteria and all ten references passed. Two excluded pilot cases qualified the harness. The model saw only public task data and its permitted feedback. The host scored the final candidate against visible and held-out behavior and any applicable privacy or maintainability check. Candidate execution used a resource-limited WASI worker. [Qualification](../results/phase3/p0-qualification.json) · [Preassigned diagnostic coverage](../benchmark/manifests/p0-relevance.json)
 
-SonarScanner CLI 8.0.1.6346 submitted the defective file to SonarQube Community Build 26.12.0.136340. Each scan ran in a fresh directory. After the compute task succeeded, VeriCode verified its analysis ID and source digest against the project history and fetched unresolved issues. The Python analyzer was 5.33 (build 48743). The local llama.cpp server received the public task, source, examples and initial findings. Qwen2.5-Coder-1.5B-Instruct Q4_K_M produced a bounded expression patch. The service never received the reference, hidden inputs or their outcomes.
+## Correctness and diagnostic coverage
 
-## Observations
+| Outcome on the ten scheduled cases | A · One-shot | B · Tests | C · Tests + Sonar |
+|---|---:|---:|---:|
+| Verified / scheduled | 7/10 | 7/10 | 6/10 |
+| Failed acceptance | 3 | 3 | 4 |
+| Passed all visible tests but failed independent acceptance | 1 | 1 | 2 |
+| Previously passing checks lost | 0/154 | 0/154 | 0/154 |
+| Initial → final open findings | 3 → 0 | 3 → 0 | 3 → 1 |
 
-| Source | Second comparison | Sonar findings | Visible | Hidden |
-|---|---|---:|---:|---:|
-| Defective | `c <= c` | 1 (S1764, line 2) | 2/3 | 658/784 |
-| Model patch | `c <= d` | 0 | 2/3 | 658/784 |
-| Reference | `c <= b` | 0 | 3/3 | 784/784 |
+All 30 runs finished and produced valid scored candidates, so the completed-run estimate equals the scheduled-run estimate. There were no infrastructure failures, invalid proposals, timeouts or missing scores. B and C produced byte-identical final source on seven cases. Their outcomes on every individual check agreed on nine. The primary paired difference, C minus B, was **−10 percentage points**. The prespecified descriptive 95% percentile interval was −30 to 0 points from 10,000 bootstrap resamples of whole cases (seed 1207). With just one discordant case, that interval depends strongly on how often the case is resampled. [Verified repair figure](../results/figures/p0-01/01-verified-repairs.png) · [Paired counts and intervals](../results/processed/p0-01/summary.json)
 
-For intervals [2, 4] and [6, 9], the model's patch returns true. The comparison `c <= d` holds for every valid second interval. The repair removed the syntactic defect and left the same behavioral error as the original. The reference compares the start of the second interval with the end of the first. All three scans had distinct analysis IDs and source digests. The 126 failing inputs describe this predicate's behavior on a finite domain.
+| Case subset | B verified | C verified |
+|---|---:|---:|
+| Relevant initial finding | 3/3 | 2/3 |
+| Direct initial finding only | 2/2 | 2/2 |
+| No initial finding | 4/7 | 4/7 |
+| Public QuixBugs | 2/2 | 2/2 |
+| Original tasks | 5/8 | 4/8 |
 
-The first complete run took 32.07 seconds with both services already running. Initial analysis took 12.42 seconds, candidate analysis 8.95, reference analysis 8.88 and inference 1.76. The model used 237 prompt and 14 completion tokens. API charges were $0. Downloads, service startup, hardware and electricity are outside that figure. [Original run](../results/pilot/attempt-01.json)
+Within categories, both arms verified both public algorithms and both exception-handling cases. Each verified one of two original logic tasks and one of two privacy tasks. Maintainability accounted for the entire difference, with B at 1/2 and C at 0/2. The direct-finding subset is nested within the relevant-finding group. [All ten case outcomes](../results/figures/p0-01/02-case-outcomes.png)
 
-A replay on a fresh Sonar project returned the same model expression, token counts, diagnostic transition and acceptance scores in 27.66 seconds. The running server reported a 2,048-token context; the active Python quality profile contained 235 rules. The model service and scanner cache were warm. The replay checks reproducibility on this machine and contributes no independent benchmark case. [Replay record](../results/pilot/replay-01.json)
+## What happened on individual cases?
 
-## Interpretation and decision
+The protocol selected the first case in stable ID order within each observed paired outcome.
 
-**GO for the Phase 2 engine.** Community Build can supply fresh programmatic Python diagnostics, and an actual local LLM can consume them without a subscription. The comparison requires a hidden evaluator because the observed patch and the reference received the same clean scan. No strategy effect, repair success rate, statistical interval or cost per successful repair can be estimated from this qualification case. The deliberately diagnostic-positive task and small quantized model restrict what the observation supports.
+- **B only · single-cutoff.** B reduced the function to a single threshold comparison. C submitted the original two identical branches three times, each time after seeing Sonar rule S3516. Both passed all 16 functional checks. Only B passed the independent check that changes the threshold in one place and exercises both channels. [B trace](../results/phase4/p0-01/single-cutoff-B-17.json) · [C trace](../results/phase4/p0-01/single-cutoff-C-17.json)
+- **Both passed · audit-label.** Both removed a print statement that emitted private details. Both passed the hidden behavior and independent privacy check. The baseline scan had no finding. [B trace](../results/phase4/p0-01/audit-label-B-17.json) · [C trace](../results/phase4/p0-01/audit-label-C-17.json)
+- **Both failed · flat-classifier.** Both produced the same implementation, which passed all 14 functional checks. It retained a nested conditional and failed the predeclared maintainability check. Neither strategy repaired public-badge or rolling-peak either. The campaign yielded zero C-only repairs. [B trace](../results/phase4/p0-01/flat-classifier-B-17.json) · [C trace](../results/phase4/p0-01/flat-classifier-C-17.json)
 
-Next, implement matched A/B workflows and a resource-limited worker for general patches. Then run all three strategies on separate pilot cases covering informative and uninformative diagnostics. Freeze a balanced ten-case cohort, manifests, acceptance rules, model and budgets before a confirmatory run. Maintain independent, defect-specific policy/quality checks and report all failures. [Protocol](RESEARCH_PROTOCOL.md) · [Execution plan](PROJECT_PLAN.md)
+## Computational cost
 
-## Phase 2 engineering follow-up
+| Totals over ten cases unless indicated | A | B | C |
+|---|---:|---:|---:|
+| Model calls / patch proposals | 10 / 10 | 23 / 16 | 29 / 27 |
+| Input / output tokens | 1,460 / 385 | 3,707 / 569 | 5,205 / 1,152 |
+| Tokens per verified repair | 264 | 611 | 1,060 |
+| Model inference, seconds | 8.5 | 17.2 | 26.7 |
+| Scans / scanner seconds | 10 / 86.0 | 10 / 87.4 | 37 / 325.6 |
+| Repair-loop seconds | 17.4 | 31.0 | 374.6 |
+| Repair-loop seconds per verified repair | 2.5 | 4.4 | 62.4 |
+| Total active seconds including final evaluation and scans | 123.5 | 138.1 | 393.1 |
+| Final patch lines added / removed | 11 / 66 | 13 / 68 | 16 / 66 |
 
-A shared full-module repair harness exercised both A and B on the same labeled engineering case. A submitted `a <= d and c <= d` after one call. B submitted the same patch, received the counterexample [2, 4] versus [6, 9], then chose to finish. Both scored 2/3 visible and 658/784 hidden. A used 169 total tokens and B used 381. The hidden evaluator ran outside the generated code's WASI guest. A scripted test verified that the B loop can apply a subsequent successful revision. These observations qualify the engine and illustrate the importance of recording stopping actions. The primary B/C comparison awaits Phase 3. [A trace](../results/phase2/smoke-01/interval-contact-A-17.json) · [B trace](../results/phase2/smoke-01/interval-contact-B-17.json)
+C used 48.7% more tokens than B. Its 37 in-loop scans consumed 325.6 seconds, about 87% of its repair time. The repair loop took 12.1 times as long. Including final scoring and post-hoc scans for the comparison arms, C took 2.85 times as long as B. Local API charges totaled $0 for every arm. Hardware, electricity, installation and service startup are outside these figures. [Cost figure](../results/figures/p0-01/03-cost-performance.png) · [Timing and token ledger](../results/processed/p0-01/run_metrics.csv)
 
-## Phase 3 comparative pilot and freeze
+## Interpretation and reproducibility
 
-The qualified P0 cohort covers five categories with two cases each. All ten defective implementations fail a stated criterion; all ten reference implementations pass. The audit-label defect emits private fields to logs, and both maintainability defects preserve the original functional outputs. Their separate policy checks reject them. On original sources, the pinned analyzer supplied two direct findings and one indirect finding. Seven cases had no finding. The two QuixBugs cases came from a single pinned upstream revision and retain the upstream license notice. [Source and oracle hashes](../benchmark/manifests/p0-freeze.json) · [Baseline findings](../results/phase3/p0-coverage.json)
+For this model, cohort and scanning policy, adding fresh diagnostics yielded no additional verified repair. The direct warnings occurred on two cases that the model already repaired using tests alone. The one discordance shows that delivering an accurate warning can leave a maintainability defect unresolved. The runtime overhead was more consistent than the correctness difference. Ten selected small functions, one greedy repetition and three relevant initial findings leave the effect on other models, repositories and diagnostic profiles open. Public cases may have appeared in training, and some original tasks were designed with knowledge of static-analysis patterns.
 
-On the two excluded controls, the one-shot, test-guided and static-guided strategies each verified 0/2 repairs. For interval overlap all returned a redundant second condition and passed 658/784 hidden inputs. For box counting all returned floor division and passed 38/90 hidden inputs. B and C each stopped after a concrete visible failure on both cases. The pilot consumed 1,657 tokens across ten calls and incurred $0 in API fees. Concurrent qualification scans shared the machine, limiting timing interpretation. Zero success on two small cases signals a possible floor effect. The ten-case comparison is frozen and its outcomes remain unmeasured. [Pilot traces](../results/phase3/comparative-01) · [Configuration](../configs/p0.json)
+All 30 final candidates were re-executed offline and reproduced their archived suite scores. The analysis checks the frozen schedule, source hashes, per-turn diagnostics, token usage and scan identities. The resulting tables and figures can be regenerated locally. [Reproduction commands](../README.md#reproduce-the-phase-4-comparison) · [Raw records](../results/phase4/p0-01)

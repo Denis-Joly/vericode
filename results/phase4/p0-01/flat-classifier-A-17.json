@@ -1,0 +1,81 @@
+{
+  "case": "flat-classifier",
+  "strategy": "A",
+  "seed": 17,
+  "status": "failed_acceptance",
+  "started_utc": "2026-12-07T17:40:25.961018+00:00",
+  "active_seconds": 15.155589250003686,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Classify a request with Boolean active and paid fields and integer amount. Return \\\"inactive\\\" when inactive, \\\"unpaid\\\" when active but unpaid, \\\"credit\\\" for a negative active paid amount, and \\\"ok\\\" otherwise. Use flat decision logic: no if statement or conditional expression may contain another in its body, condition or else branch. Sequential guard clauses and helper functions are allowed.\\n\", \"source\": \"def classify(active, paid, amount):\\n    if active:\\n        if paid:\\n            if amount < 0:\\n                return \\\"credit\\\"\\n            return \\\"ok\\\"\\n        return \\\"unpaid\\\"\\n    return \\\"inactive\\\"\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef classify(active, paid, amount):\n    if not active:\n        return \"inactive\"\n    if paid:\n        if amount < 0:\n            return \"credit\"\n        return \"ok\"\n    return \"unpaid\"\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 179,
+          "total_tokens": 229
+        },
+        "seconds": 2.241,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def classify(active, paid, amount):\n    if not active:\n        return \"inactive\"\n    if paid:\n        if amount < 0:\n            return \"credit\"\n        return \"ok\"\n    return \"unpaid\"\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 179,
+    "completion_tokens": 50,
+    "total_tokens": 229
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def classify(active, paid, amount):\n    if not active:\n        return \"inactive\"\n    if paid:\n        if amount < 0:\n            return \"credit\"\n        return \"ok\"\n    return \"unpaid\"\n",
+  "lines_added": 7,
+  "lines_removed": 7,
+  "repair_seconds": 3.7006297500047367,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 12,
+      "total": 12,
+      "status": "passed",
+      "outcomes": "111111111111"
+    },
+    "policy": {
+      "passed": 0,
+      "total": 1,
+      "outcomes": "0",
+      "status": "policy_failed"
+    }
+  },
+  "sonar_project": "vericode-run-6911383822184daeb4af09d38889fedc",
+  "final_scan": {
+    "source_sha256": "86227c49eb43d7e3801bd2017792b7dc6765c1c1fd3f88d05189f421b217949f",
+    "task_id": "29650a78-88e1-4f0f-a956-c8f7f45acbe1",
+    "analysis_id": "cfdc6888-0180-4961-8ee2-55263d1efd97",
+    "seconds": 8.589,
+    "findings": []
+  }
+}

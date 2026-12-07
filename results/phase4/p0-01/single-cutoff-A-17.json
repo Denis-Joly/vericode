@@ -1,0 +1,81 @@
+{
+  "case": "single-cutoff",
+  "strategy": "A",
+  "seed": 17,
+  "status": "verified",
+  "started_utc": "2026-12-07T17:39:31.658352+00:00",
+  "active_seconds": 12.561944583983859,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Return whether units meet the size threshold of 12, for either channel (\\\"desk\\\" or \\\"web\\\"). Keep the policy in one integer literal so changing that single literal updates both channels.\\n\", \"source\": \"def is_large(channel, units):\\n    if channel == \\\"desk\\\":\\n        return units >= 12\\n    return units >= 12\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef is_large(channel, units):\n    return units >= 12\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 122,
+          "total_tokens": 142
+        },
+        "seconds": 0.499,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def is_large(channel, units):\n    return units >= 12\n",
+      "feedback": {
+        "status": "passed",
+        "passed": 2,
+        "total": 2,
+        "failures": []
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 122,
+    "completion_tokens": 20,
+    "total_tokens": 142
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def is_large(channel, units):\n    return units >= 12\n",
+  "lines_added": 0,
+  "lines_removed": 2,
+  "repair_seconds": 1.3259828749869484,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 2,
+      "status": "passed",
+      "outcomes": "11"
+    },
+    "hidden": {
+      "passed": 14,
+      "total": 14,
+      "status": "passed",
+      "outcomes": "11111111111111"
+    },
+    "policy": {
+      "passed": 1,
+      "total": 1,
+      "outcomes": "1",
+      "status": "passed"
+    }
+  },
+  "sonar_project": "vericode-run-f10d99d615c54c24a141e9496206da62",
+  "final_scan": {
+    "source_sha256": "771a2efe6b5e557ced5a38c7795f535aefd50ac0bdf278b1714883e5e3db0205",
+    "task_id": "679c22cc-9dbd-4b9b-8365-8569799b5350",
+    "analysis_id": "c486003c-7d63-4003-9691-7692b916bc62",
+    "seconds": 8.765,
+    "findings": []
+  }
+}
