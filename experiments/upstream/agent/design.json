@@ -1,0 +1,14 @@
+{
+  "networkx": {
+    "range": [97, 104],
+    "scope": "Inside the edge_bfs generator. Other paths yield edges during traversal.",
+    "test": "list(edge_bfs(nx.Graph())) should equal []. Observed RuntimeError: generator raised StopIteration.",
+    "explanation": "When StopIteration escapes from a generator body, Python converts it to RuntimeError. Normal completion of a generator signals exhaustion to its caller."
+  },
+  "cpython": {
+    "range": [137, 147],
+    "scope": "Inside SMTPChannel.__init__. Preserve the existing behavior for valid option combinations.",
+    "test": "SMTPChannel(..., enable_SMTPUTF8=True, decode_data=True) should raise ValueError. Observed AssertionError: ValueError not raised by SMTPChannel.",
+    "explanation": "Constructing an exception creates an ordinary object and execution continues. An exception only propagates when it is raised."
+  }
+}
