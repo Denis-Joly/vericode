@@ -1,21 +1,19 @@
 """Run one engineering smoke test. All provider and analysis traffic stays on loopback."""
 import argparse
 import datetime as dt
-import hashlib
 import json
 import platform
 import runpy
 import time
 import uuid
 from pathlib import Path
-from urllib.request import Request, urlopen
 
 from .fixture import patched, public_context, scores
+from .provider import MODEL_API, completion, model_environment
 from .sonar import get, scan
 
 ROOT = Path(__file__).resolve().parents[2]
 CASE = ROOT / "benchmark/cases/interval-contact"
-MODEL_API = "http://127.0.0.1:19877"
 
 
 def ask(context: dict[str, str], findings: list[dict], config: dict) -> dict:
@@ -30,29 +28,7 @@ def ask(context: dict[str, str], findings: list[dict], config: dict) -> dict:
     ]
     body = {key: config[key] for key in ("model", "temperature", "seed", "max_tokens")}
     body["messages"] = messages
-    request = Request(MODEL_API + "/v1/chat/completions", data=json.dumps(body).encode(),
-                      headers={"Content-Type": "application/json"})
-    start = time.monotonic()
-    with urlopen(request, timeout=90) as response:
-        reply = json.load(response)
-    choice = reply["choices"][0]
-    return {"request": body, "answer": choice["message"]["content"],
-            "finish_reason": choice["finish_reason"], "usage": reply["usage"],
-            "seconds": round(time.monotonic() - start, 3), "model": reply["model"]}
-
-
-def model_environment(config: dict) -> dict:
-    with urlopen(MODEL_API + "/props", timeout=10) as response:
-        info = json.load(response)
-    weights = ROOT / ".local/qwen.gguf"
-    if Path(info["model_path"]).resolve() != weights or info["model_alias"] != config["model"]:
-        raise RuntimeError("Unexpected local model or alias")
-    with weights.open("rb") as handle:
-        if hashlib.file_digest(handle, "sha256").hexdigest() != config["model_sha256"]:
-            raise RuntimeError("Model file checksum differs from configuration")
-    return {"build": info["build_info"], "context": info["default_generation_settings"]["n_ctx"],
-            "slots": info["total_slots"],
-            "chat_template_sha256": hashlib.sha256(info["chat_template"].encode()).hexdigest()}
+    return completion(body)
 
 
 def pilot(record: dict) -> None:

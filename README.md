@@ -14,9 +14,31 @@ A local Qwen model used a Sonar finding to revise an interval-overlap predicate.
 | Model patch | 2/3 | 658/784 | 0 |
 | Reference | 3/3 | 784/784 | 0 |
 
-### Reproduce
+### Phase 2 repair engine
 
-From the checkout root, Python 3.11+ can run the offline acceptance and isolation tests with its standard library. These tests also recompute the behavioral scores and verify source hashes for both archived runs. The live pilot was validated with Python 3.12.
+The one-shot and test-guided strategies now accept full Python modules. On the same engineering fixture, both submitted an incorrect first patch. Strategy B received the failing disjoint-interval example and chose to finish. Both passed 658 of 784 hidden inputs. One case cannot establish which strategy works better. [One-shot trace](results/phase2/smoke-01/interval-contact-A-17.json) · [Test-guided trace](results/phase2/smoke-01/interval-contact-B-17.json)
+
+To reproduce the A/B run, create the checkout virtual environment, download the pinned model and runtime, and start the model in one terminal. The shared download script also caches Sonar for the Phase 1 pilot.
+
+```sh
+python3.12 -m venv .venv
+./scripts/download-pilot.sh
+./scripts/setup-worker.sh
+./scripts/start-model.sh
+```
+
+In a second terminal, run the full test suite and start a campaign in a new directory. Reusing the directory resumes it. The generated module runs inside a separate Wasmtime process. Only the Python standard library is mounted read-only. The host scores returned values against visible and hidden expectations. The worker supports synchronous functions with JSON inputs and outputs.
+
+```sh
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v
+PYTHONPATH=src .venv/bin/python -m vericode.campaign --output results/phase2/my-run
+```
+
+The campaign checks the model weights and build, hashes the code and benchmark, and writes each provider response before executing its patch. A completed campaign can be reopened with the model server stopped. The archived manifest records the measured environment. [Configuration](configs/phase2.json) · [Smoke manifest](results/phase2/smoke-01/manifest.json)
+
+### Reproduce the Phase 1 pilot
+
+From the checkout root, Python 3.11+ can run the Phase 1 tests with its standard library. Phase 2 worker tests also require the setup step above. These tests also recompute the behavioral scores and verify source hashes for both archived runs. The live pilot was validated with Python 3.12.
 
 ```sh
 python3 -m venv .venv
@@ -47,4 +69,4 @@ Each invocation creates a unique local Sonar project and a new JSON result under
 
 ### Design and status
 
-The provider receives the task, defective function, visible examples and normalized findings. Its only edit is a bounded return expression. SonarScanner submits each source revision to Community Build; the harness waits for completion and checks source identity before consuming findings. A separate evaluator uses a set-intersection oracle. The official MCP server was reviewed; the implemented integration uses SonarScanner CLI and the Web API. [Protocol](docs/RESEARCH_PROTOCOL.md) · [Architecture decisions](docs/DECISION_LOG.md) · [Five-day plan](docs/PROJECT_PLAN.md) · [Progress](docs/PROGRESS.md) · [Job alignment](docs/SONAR_JOB_ALIGNMENT.md)
+In the Phase 1 diagnostic pilot, the provider receives the task, defective function, visible examples and normalized findings. Its only edit is a bounded return expression. SonarScanner submits each source revision to Community Build; the harness waits for completion and checks source identity before consuming findings. A separate evaluator uses a set-intersection oracle. The official MCP server was reviewed; the implemented integration uses SonarScanner CLI and the Web API. [Protocol](docs/RESEARCH_PROTOCOL.md) · [Architecture decisions](docs/DECISION_LOG.md) · [Five-day plan](docs/PROJECT_PLAN.md) · [Progress](docs/PROGRESS.md) · [Job alignment](docs/SONAR_JOB_ALIGNMENT.md)

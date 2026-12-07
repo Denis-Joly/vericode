@@ -1,0 +1,62 @@
+{
+  "inputs": {
+    "stdlib_sha256": "d0934486e8987807e8aaa1eb0b4ee994ccc3a93b7e77cf557ffbdf528bc28bd6",
+    "kind": "engine_smoke",
+    "config": {
+      "cases": {
+        "interval-contact": "touches"
+      },
+      "strategies": [
+        "A",
+        "B"
+      ],
+      "seeds": [
+        17
+      ],
+      "model": "qwen2.5-coder-1.5b-q4km",
+      "model_revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+      "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+      "temperature": 0,
+      "max_tokens": 384,
+      "context_tokens": 2048,
+      "max_spend_usd": 0,
+      "worker": {
+        "memory_bytes": 67108864,
+        "output_bytes": 65536,
+        "wall_seconds": 10,
+        "fuel": 6000000000
+      }
+    },
+    "python": "3.12.12",
+    "platform": [
+      "Darwin",
+      "arm64"
+    ],
+    "wasmtime": "51.0.0",
+    "guest": "CPython 3.15.2 WASI",
+    "guest_sha256": "dd076791fb6d1286a5dfe105852dfb3367e10562de68ca0a618e615625cdf636",
+    "files": {
+      "benchmark/cases/interval-contact/evaluation/hidden.py": "aa153a24f657a2969ad7b441fc25959964e0319d7a38538609e25fdf60ed86cc",
+      "benchmark/cases/interval-contact/evaluation/metadata.json": "60c7759a99bf11403f631c071544e18822d15438fc506de8db39a67c10df2f17",
+      "benchmark/cases/interval-contact/evaluation/reference.py": "b382ffe7174fe86f536c40776544a3a9bd818653fec21cd6b3a6791e6f08b2f9",
+      "benchmark/cases/interval-contact/public/solution.py": "558e2660ae8ef885909f3c2babc5c05f2329d23d39c33969690ffa4e7f5e0a8c",
+      "benchmark/cases/interval-contact/public/task.txt": "5c7dd3f44f6b0b44e30e17f3cd2212fa58df0889b93cb39aa5b56599ffd61042",
+      "benchmark/cases/interval-contact/public/visible.json": "1f7cf5a09b5d32b5fac16b4fb798950487157ce142a8dd7e9dda0603346c1504",
+      "src/vericode/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/vericode/campaign.py": "19bdd163dcf88c865f08e7c22c5c150f70c7502ff8f9540928666764f13ac774",
+      "src/vericode/engine.py": "0910ffedf8621d4ea7b8c8c5fc8a790af82df8c8cc30d9a1861fe43a833af5ab",
+      "src/vericode/execution.py": "85406a37bcdf71a61f292a3333fedf0d93b43b3f7b8e8e1f213c41007f090cb7",
+      "src/vericode/fixture.py": "9eefd8e825bc928d08310c68f22a1c56b706b55891ca8ea46eed69cc92a4596a",
+      "src/vericode/pilot.py": "5346f4c5e36c0609c445a5bbaf4dccbe5f45b7e59fc2855e7ec08af92285083c",
+      "src/vericode/provider.py": "5ba955d25eca112b2bf9d057cdde317c8a3c092675f0ca152ff1981b631a4bee",
+      "src/vericode/sonar.py": "2a5277123cfeb5d4af0d026ad0b79e16cd43855e1cf131808a8437fbba830237",
+      "src/vericode/wasi_worker.py": "4dd7c8d9d4956069d3d80b3b6f49da01e05aacb2efc3a21c38b5856327ef9861"
+    }
+  },
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  }
+}

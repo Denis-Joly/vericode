@@ -62,7 +62,7 @@ class PilotTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fixture.public_context(root)
 
-    @patch("vericode.pilot.urlopen")
+    @patch("vericode.provider.urlopen")
     def test_exact_payload_boundary(self, open_request):
         config = json.loads((pilot.ROOT / "configs/pilot.json").read_text())
         response = {"choices": [{"message": {"content": "a<b"}, "finish_reason": "stop"}],
@@ -77,7 +77,7 @@ class PilotTest(unittest.TestCase):
                          "source": self.source, "task": self.context["task.txt"], "findings": []})
         self.assertEqual(request.full_url, pilot.MODEL_API + "/v1/chat/completions")
 
-    @patch("vericode.pilot.urlopen")
+    @patch("vericode.provider.urlopen")
     def test_spending_guard_precedes_request(self, open_request):
         with self.assertRaises(ValueError):
             pilot.ask(self.context, [], {"max_spend_usd": 1})

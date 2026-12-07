@@ -1,4 +1,4 @@
-name: Offline pilot verification
+name: Repair engine verification
 on: [push, pull_request]
 jobs:
   verify:
@@ -10,6 +10,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest discover -s tests -v
+      - run: python -m venv .venv
+      - run: ./scripts/setup-worker.sh
+      - run: .venv/bin/python -m unittest discover -s tests -v
         env:
           PYTHONPATH: src
