@@ -79,3 +79,7 @@
 **Follow-up.** Froze three new cases and four review conditions at commit `64b91a2`. All twelve one-turn calls finished with 2,835 tokens and zero API fees. Each final candidate reproduced its archived score in the clean clone. A correct diagnostic changed the parcel-rate outcome under explicit review. Plain review solved all three cases either way. Both local services were stopped. [Follow-up evidence](../experiments/self-check/RESULTS.md)
 
 The clean-clone verification covered installation of the worker and plotting packages, deterministic replay and figure generation on macOS. The live P0 measurements come from Phase 4. Public release and application submission await the applicant’s explicit approval.
+
+## Upstream qualification · December 7, 2026
+
+NetworkX’s empty edge traversal and CPython’s conflicting SMTP options each reproduced a real upstream regression on the parent revision. The same upstream test passed on the maintainer revision using CPython 3.8.20. Full-module Sonar scans identified the changed statements, and the target warnings cleared with the fixes. The WASI inputs preserved the two behavioral failures and the corresponding diagnostics. These are historical, warning-selected qualification cases with separate provenance from P0. [Case cards and replay instructions](../experiments/upstream/README.md)

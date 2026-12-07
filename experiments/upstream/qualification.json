@@ -1,0 +1,217 @@
+{
+  "native_runtime": "Python 3.8.20",
+  "sonar_environment": {
+    "server": "26.12.0.136340",
+    "python_analyzer": "5.33 (build 48743)",
+    "profile": "Sonar way core",
+    "active_rules": 235,
+    "rules_sha256": "869a0aa569bc4cd19d32a7e7912e05524e7622422bc9008d51bfef60a7bd0bfa",
+    "scanner_cli": "8.0.1.6346"
+  },
+  "cases": {
+    "networkx": {
+      "before": {
+        "revision": "fbce5c9a6fcc473d27240fd218db1378c6b38d34",
+        "native": {
+          "exit_code": 1,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": "E\n======================================================================\nERROR: test_edgebfs.TestEdgeBFS.test_empty\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<inputs>/networkx-before/networkx/algorithms/traversal/edgebfs.py\", line 99, in edge_bfs\n    raise StopIteration\nStopIteration\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<runtime>/lib/python3.8/site-packages/nose/case.py\", line 197, in runTest\n    self.test(*self.arg)\n  File \"<inputs>/networkx-before/networkx/algorithms/traversal/tests/test_edgebfs.py\", line 18, in test_empty\n    edges = list(edge_bfs(G))\nRuntimeError: generator raised StopIteration\n\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nFAILED (errors=1)\n"
+        },
+        "wasi": {
+          "status": "failed",
+          "passed": 0,
+          "total": 1,
+          "failures": [
+            {
+              "args": [],
+              "expected": [],
+              "observed": "RuntimeError"
+            }
+          ],
+          "outcomes": "0"
+        },
+        "module_scan": {
+          "source_sha256": "fdfe85d3c1399cd240f241ad98917d215844ae5c5f132385c4332763f688268f",
+          "task_id": "0c1239bd-5735-4e1b-bd5b-ede611c660b0",
+          "analysis_id": "8bd9caee-5573-439b-a3e0-bd120b244968",
+          "seconds": 7.615,
+          "findings": [
+            {
+              "rule": "python:S8493",
+              "line": 99,
+              "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+            }
+          ],
+          "project": "vericode-upstream-1968c88c0d7b4f76b3d537291c8c999a"
+        },
+        "probe_scan": {
+          "source_sha256": "c4e12c23265b21088d4b09ea01672af7bca8533472c00c7086ffbb9cd481375e",
+          "task_id": "0d37d3bd-bd2d-42ca-8430-7adcccc2836a",
+          "analysis_id": "467005b6-a61a-4257-a213-db4dfced59c4",
+          "seconds": 8.546,
+          "findings": [
+            {
+              "rule": "python:S8493",
+              "line": 101,
+              "message": "Replace this \"raise StopIteration\" with a \"return\" statement."
+            }
+          ],
+          "project": "vericode-upstream-e26f4b6b1ae041358f345d2bab513d26"
+        }
+      },
+      "after": {
+        "revision": "7c016c49a8e5f9f5bf46406633ed27f5c74ae768",
+        "native": {
+          "exit_code": 0,
+          "runner_arguments": [
+            "nose",
+            "-v",
+            "networkx/algorithms/traversal/tests/test_edgebfs.py:TestEdgeBFS.test_empty"
+          ],
+          "trace": ".\n----------------------------------------------------------------------\nRan 1 test in 0.000s\n\nOK\n"
+        },
+        "wasi": {
+          "status": "passed",
+          "passed": 1,
+          "total": 1,
+          "failures": [],
+          "outcomes": "1"
+        },
+        "module_scan": {
+          "source_sha256": "eb90d1462fae69f5b232b1d44001e6c4fea02a6940ac521bfceaf17584ab5c31",
+          "task_id": "b5f98bc4-8d02-417b-a789-4865bb7b9972",
+          "analysis_id": "6c30a8e7-6a95-4e96-943e-a4a3697a52e3",
+          "seconds": 7.486,
+          "findings": [],
+          "project": "vericode-upstream-2c43f225bf834d48958d6a0d659c0acb"
+        },
+        "probe_scan": {
+          "source_sha256": "d715a6f11ede2f6f961aff1023c2dbcb6b1b528c883f1121a4c8da7f6aff3a48",
+          "task_id": "fcd052f8-b34b-47e1-b89d-b429be71f2bd",
+          "analysis_id": "947188fa-3db8-4ec3-b762-a55e6ba29d15",
+          "seconds": 8.793,
+          "findings": [],
+          "project": "vericode-upstream-1ec61afac33a489eb55040f3fd3ad81c"
+        }
+      }
+    },
+    "cpython": {
+      "before": {
+        "revision": "5ae56919ab46e07e9bd6e5530cddac75e0276505",
+        "native": {
+          "exit_code": 1,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... FAIL\n\n======================================================================\nFAIL: test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"<inputs>/cpython-support/test/test_smtpd.py\", line 317, in test_decode_data_and_enable_SMTPUTF8_raises\n    self.assertRaises(\nAssertionError: ValueError not raised by SMTPChannel\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+        },
+        "wasi": {
+          "status": "failed",
+          "passed": 3,
+          "total": 4,
+          "failures": [
+            {
+              "args": [
+                true,
+                true
+              ],
+              "expected": "ValueError",
+              "observed": "false"
+            }
+          ],
+          "outcomes": "0111"
+        },
+        "module_scan": {
+          "source_sha256": "763db85428f4f31e0e6f3eb6d8ecd7d33d51e2e5ac147440abc8337230437bcd",
+          "task_id": "475e851f-b53c-461f-8cf9-24154f89d119",
+          "analysis_id": "8b600cfb-8e36-478b-b7cc-39b9ebe657f5",
+          "seconds": 9.418,
+          "findings": [
+            {
+              "rule": "python:S3984",
+              "line": 140,
+              "message": "Raise this exception or remove this useless statement."
+            },
+            {
+              "rule": "python:S5332",
+              "line": 771,
+              "message": "Make sure STARTTLS is used to upgrade to a secure connection using SSL/TLS."
+            },
+            {
+              "rule": "python:S3699",
+              "line": 774,
+              "message": "Remove this use of the output from \"sendmail\"; \"sendmail\" doesn\u2019t return anything."
+            }
+          ],
+          "project": "vericode-upstream-3ffb4d878021422c846642436e9e5e34"
+        },
+        "probe_scan": {
+          "source_sha256": "af78090da884e0b311fee764b6aff1b4981c7ba4f92f4b97d0c5688eb8c1b56a",
+          "task_id": "9c5d07ec-0078-4f24-9410-4315645955a3",
+          "analysis_id": "7116af05-5e1a-47b2-8372-138e776bf377",
+          "seconds": 8.625,
+          "findings": [
+            {
+              "rule": "python:S3984",
+              "line": 4,
+              "message": "Raise this exception or remove this useless statement."
+            }
+          ],
+          "project": "vericode-upstream-9192e8a86b5b42a28728c57482efdc89"
+        }
+      },
+      "after": {
+        "revision": "1a815389cccef2e28e2d27f14e71a1b708cfb20f",
+        "native": {
+          "exit_code": 0,
+          "runner_arguments": [
+            "unittest",
+            "-v",
+            "test.test_smtpd.SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises"
+          ],
+          "trace": "test_decode_data_and_enable_SMTPUTF8_raises (test.test_smtpd.SMTPDChannelTest) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+        },
+        "wasi": {
+          "status": "passed",
+          "passed": 4,
+          "total": 4,
+          "failures": [],
+          "outcomes": "1111"
+        },
+        "module_scan": {
+          "source_sha256": "d23558db546dec271e374d5c0c594cf2ef91d38133455c8c2d2802c705c1cb8a",
+          "task_id": "c35a76db-5152-4f32-a16d-0b12007dcff3",
+          "analysis_id": "8ad8688e-2ad6-4ee4-bcf8-8c424ff0a1aa",
+          "seconds": 9.879,
+          "findings": [
+            {
+              "rule": "python:S5332",
+              "line": 771,
+              "message": "Make sure STARTTLS is used to upgrade to a secure connection using SSL/TLS."
+            },
+            {
+              "rule": "python:S3699",
+              "line": 774,
+              "message": "Remove this use of the output from \"sendmail\"; \"sendmail\" doesn\u2019t return anything."
+            }
+          ],
+          "project": "vericode-upstream-7618c03bbf43450c88fa16c88bd29e45"
+        },
+        "probe_scan": {
+          "source_sha256": "db8ec207a5039467b712510cd9386f5fe38cb8fc594b6c7bf4e70f322565dcbe",
+          "task_id": "49535409-d989-4342-9018-049f769527a0",
+          "analysis_id": "93922a27-11ca-46f5-a8a1-6e42fa2b251b",
+          "seconds": 11.179,
+          "findings": [],
+          "project": "vericode-upstream-7c7d1c62cb964afd8fd03120c20c7d25"
+        }
+      }
+    }
+  }
+}

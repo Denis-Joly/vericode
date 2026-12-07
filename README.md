@@ -69,5 +69,6 @@ The wrapper issues a temporary token for the dedicated local SonarQube instance 
 - [Success intervals](results/figures/p0-01/01-verified-repairs.png), [ten-case breakdown](results/figures/p0-01/02-case-outcomes.png), and [computational cost](results/figures/p0-01/03-cost-performance.png)
 - [Research protocol](docs/RESEARCH_PROTOCOL.md), [architecture decisions](docs/DECISION_LOG.md), and [engineering pilots](docs/PROGRESS.md)
 - [Exploratory follow-up on the review instruction](experiments/self-check/RESULTS.md)
+- [Two upstream bug qualifications with maintainer fixes, original tests, and Sonar findings](experiments/upstream/README.md)
 
 Original project code and fixtures use the [MIT license](LICENSE). The two adapted QuixBugs cases retain their [upstream notice](benchmark/licenses/QuixBugs-MIT.txt) and identify their source revision in the case metadata. Model weights, third-party runtimes and Sonar distributions are downloaded separately.

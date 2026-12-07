@@ -1,0 +1,38 @@
+{
+  "networkx": {
+    "repository": "networkx/networkx",
+    "path": "networkx/algorithms/traversal/edgebfs.py",
+    "test_path": "networkx/algorithms/traversal/tests/test_edgebfs.py",
+    "test": "TestEdgeBFS.test_empty",
+    "test_sha256": "da12de937022c39a0e42929eb6912e28bc67f9f2cd2e365d9c3796d5228effeb",
+    "rule": "python:S8493",
+    "line": 99,
+    "failure": "RuntimeError: generator raised StopIteration",
+    "before": {
+      "revision": "fbce5c9a6fcc473d27240fd218db1378c6b38d34",
+      "source_sha256": "fdfe85d3c1399cd240f241ad98917d215844ae5c5f132385c4332763f688268f"
+    },
+    "after": {
+      "revision": "7c016c49a8e5f9f5bf46406633ed27f5c74ae768",
+      "source_sha256": "eb90d1462fae69f5b232b1d44001e6c4fea02a6940ac521bfceaf17584ab5c31"
+    }
+  },
+  "cpython": {
+    "repository": "python/cpython",
+    "path": "Lib/smtpd.py",
+    "test_path": "Lib/test/test_smtpd.py",
+    "test": "SMTPDChannelTest.test_decode_data_and_enable_SMTPUTF8_raises",
+    "test_sha256": "c4e2916c2fae588bf9d3e680661282d04cc9948b64f3a84c644e1306900ddb04",
+    "rule": "python:S3984",
+    "line": 140,
+    "failure": "AssertionError: ValueError not raised by SMTPChannel",
+    "before": {
+      "revision": "5ae56919ab46e07e9bd6e5530cddac75e0276505",
+      "source_sha256": "763db85428f4f31e0e6f3eb6d8ecd7d33d51e2e5ac147440abc8337230437bcd"
+    },
+    "after": {
+      "revision": "1a815389cccef2e28e2d27f14e71a1b708cfb20f",
+      "source_sha256": "d23558db546dec271e374d5c0c594cf2ef91d38133455c8c2d2802c705c1cb8a"
+    }
+  }
+}
