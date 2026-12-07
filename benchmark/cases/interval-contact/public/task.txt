@@ -1,0 +1,1 @@
+Implement touches(a, b, c, d) for two closed integer intervals [a, b] and [c, d]. Each start is at most its end. Return a boolean indicating whether the intervals share at least one integer, including a shared endpoint.

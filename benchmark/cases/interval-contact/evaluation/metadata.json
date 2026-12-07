@@ -1,0 +1,9 @@
+{
+  "id": "interval-contact",
+  "category": "original logical bug",
+  "origin": "Independently constructed for VeriCode, 2026-12-07",
+  "license": "MIT",
+  "defect": "The second comparison compares the second interval start to itself.",
+  "acceptance": "Boolean output matches every visible example and the independent integer-set oracle for all pairs of ordered intervals over [-3,3].",
+  "sampling": "Purposively selected diagnostic positive control. Exclude from confirmatory results."
+}

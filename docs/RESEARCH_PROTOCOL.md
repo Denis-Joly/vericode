@@ -1,0 +1,29 @@
+# Research protocol and benchmark specification
+
+**Draft, December 7, 2026.** Does adding fresh static diagnostics to a test-guided repair loop change independently verified correctness, regressions and resource use? The primary estimand is the average within-case change in verified success probability, C minus B, over the frozen cases and configured model. A is a secondary one-attempt reference.
+
+## Unit, assignment and information
+
+Use the case as the independent unit. Cross each case with all strategies and repetition seeds. Randomize strategy order within each case/seed block with a recorded scheduling seed. A sees the specification and initial source and proposes one patch. B and C start with the same public task and source and receive identical visible-test access. Only C can see initial and updated static diagnostics. No cross-run memory. Reinitialize the candidate and conversation each run. Freeze model revision, quantization, chat template, sampler, environment, feedback serialization, per-turn and cumulative context/output caps, timeout and CPU/memory allocation before the campaign. Use identical truncation policy and count diagnostics against the shared input allowance.
+
+B and C may propose up to three patches. After each, return visible test outcomes, plus fresh findings in C. Give both the same explicit finish action and maximum turns. Hidden tests never decide when to stop. Persist the last submitted candidate even if a later turn is invalid and record that event; predefine final candidate selection before freeze. Predeclare which time interval includes scans. Collect post-hoc diagnostics in A and B outside agent-visible time to score all final patches comparably.
+
+## Case selection
+
+For P0 preselect ten cases, two per category, before inspecting individual findings. For P1 use 10 QuixBugs algorithms and five each in original logic, resource/exception handling, defensive security and maintainability. Record source revisions, licenses, provenance, input domain, visible tests, hidden checks, acceptance criteria and initial defect metadata per case. Pin QuixBugs upstream and retain its MIT notice when copying. QuixBugs contains 40 compact algorithms with known faults and corrected versions. Public familiarity can inflate success. Report public and original subsets separately. Keep a dated manifest of exclusions with reasons. [Benchmark](https://github.com/jkoppel/QuixBugs) · [License](https://github.com/jkoppel/QuixBugs/blob/master/LICENSE)
+
+Label baseline findings relevant, incidental, or absent against each frozen defect description before model runs. Freeze reviewer rationale and rule/location, then stratify by presence of a relevant finding. Preserve zero-finding cases. The Phase 1 positive control and comparative pilot cases used for tuning are ineligible for confirmatory estimates. Category and provenance may be confounded in this design, so report descriptive strata. At two cases per category a ranking would be unstable.
+
+Every defective case must fail an intended check and every reference pass. For resource handling, an evaluator-owned instrument can count successful acquisitions/releases on exception paths. For defensive security use benign fixtures and an independent policy such as absence of private fields in emitted logs. For maintainability define a narrow observable criterion in advance, e.g. one canonical implementation of a specified duplicated mapping plus equivalent behavior. Check valid alternative implementations and avoid reusing Sonar's rule as the oracle.
+
+## Outcomes and analysis
+
+Verified success requires passing visible and hidden behavior and applicable independent acceptance checks. Track initially passing checks that become failing on the final candidate, both per-run incidence and counts. Record disaggregated statuses for incorrect repairs, invalid outputs, timeout, provider/scanner/runtime failure and incomplete scheduled runs. Retain all records. Present verified / scheduled, completion coverage and a completed-run sensitivity analysis with explicit denominators. Summarize finding counts and new/resolved rule-location observations separately from correctness.
+
+Average repetitions within case, then average cases with equal weight; report C−B in percentage points, the paired outcome table, per-case outcomes and stratum sizes. At small N emphasize raw paired counts and discordances. With enough cases bootstrap complete cases with all strategies and repetitions attached, using a frozen RNG seed; show interval method and limits. Avoid treating repetitions as additional cases. Choose examples by a prespecified rule (one C-only, B-only, both-fail and both-pass in stable ID order if available).
+
+Measure attempts, model input/output tokens, timeout/failure rates, patch added/deleted lines, elapsed and scanner/inference time. Record provider prices and date if applicable. Sum costs across all attempted runs divided by verified successes per arm; undefined when none succeed. Local inference incurs zero API fees, so compare compute time as well. Hardware and electricity are excluded unless separately measured. Before any paid request reserve worst-case input/output cost against an approved cumulative limit, including retries; reconcile usage after each call. Paid adapters and the campaign ledger are Phase 2 work.
+
+## Phase 1 qualification
+
+The interval fixture tests both the externally reported diagnostic and a separate oracle. The hidden oracle enumerates 784 ordered pairs of closed intervals over seven integers and computes intersection by enumerating points. Prompt construction admits three explicit public files and diagnostic fields only. The pilot permits just one bounded boolean comparison expression, without calls or host capabilities. General Python edits require a separate isolated execution worker and boundary tests before Phase 2 can pass.

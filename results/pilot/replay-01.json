@@ -1,0 +1,120 @@
+{
+  "kind": "engineering_pilot",
+  "case": "interval-contact",
+  "config": {
+    "model": "qwen2.5-coder-1.5b-q4km",
+    "model_revision": "f86cb2c1fa58255f8052cc32aeede1b7482d4361",
+    "model_sha256": "cc324af070c2ecbfd324a30884d2f951a7ff756aba85cb811a6ec436933bb046",
+    "temperature": 0,
+    "seed": 17,
+    "max_tokens": 128,
+    "max_spend_usd": 0
+  },
+  "python": "3.12.12",
+  "started": "2026-12-07T13:23:39.878644+00:00",
+  "api_cost_usd": 0,
+  "fixture": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 3
+      },
+      "hidden": {
+        "passed": 658,
+        "total": 784
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 3,
+        "total": 3
+      },
+      "hidden": {
+        "passed": 784,
+        "total": 784
+      }
+    }
+  },
+  "server": "26.12.0.136340",
+  "python_analyzer": "5.33 (build 48743)",
+  "project": "vericode-pilot-7238b032190c4f32aab1fcb599ad0c9e",
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  },
+  "before": {
+    "source_sha256": "558e2660ae8ef885909f3c2babc5c05f2329d23d39c33969690ffa4e7f5e0a8c",
+    "task_id": "0c3e38f6-2566-4aaa-b3ff-90780670bc7c",
+    "analysis_id": "50474489-102d-491f-99ee-d19e7329ba36",
+    "seconds": 9.665,
+    "findings": [
+      {
+        "rule": "python:S1764",
+        "line": 2,
+        "message": "Correct one of the identical sub-expressions on both sides of operator \"<=\"."
+      }
+    ]
+  },
+  "python_profile": {
+    "name": "Sonar way core",
+    "activeRuleCount": 235,
+    "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+  },
+  "completion": {
+    "request": {
+      "model": "qwen2.5-coder-1.5b-q4km",
+      "temperature": 0,
+      "seed": 17,
+      "max_tokens": 128,
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the single return expression. Respond with just one Python expression using the arguments, comparisons, and boolean operators."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Implement touches(a, b, c, d) for two closed integer intervals [a, b] and [c, d]. Each start is at most its end. Return a boolean indicating whether the intervals share at least one integer, including a shared endpoint.\\n\", \"source\": \"def touches(a: int, b: int, c: int, d: int) -> bool:\\n    return a <= d and c <= c\\n\", \"examples\": [{\"args\": [1, 3, 3, 5], \"expected\": true}, {\"args\": [2, 4, 6, 9], \"expected\": false}, {\"args\": [5, 7, 1, 2], \"expected\": false}], \"findings\": [{\"rule\": \"python:S1764\", \"line\": 2, \"message\": \"Correct one of the identical sub-expressions on both sides of operator \\\"<=\\\".\"}]}"
+        }
+      ]
+    },
+    "answer": "```python\nreturn a <= d and c <= d\n```",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 14,
+      "prompt_tokens": 237,
+      "total_tokens": 251
+    },
+    "seconds": 0.276,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  },
+  "candidate_source": "def touches(a: int, b: int, c: int, d: int) -> bool:\n    return a <= d and c <= d\n",
+  "candidate_scores": {
+    "visible": {
+      "passed": 2,
+      "total": 3
+    },
+    "hidden": {
+      "passed": 658,
+      "total": 784
+    }
+  },
+  "candidate_status": "failed_acceptance",
+  "candidate_scan": {
+    "source_sha256": "97cd5cc9d62f667014a23bf2b90091f119a59f59d97940a5ac32019ed8d70f87",
+    "task_id": "8815bf3c-d5d5-4ce7-92e4-b7a9b1df784e",
+    "analysis_id": "6415d03c-65a4-4485-a372-93dc7b66c85d",
+    "seconds": 8.831,
+    "findings": []
+  },
+  "reference_scan": {
+    "source_sha256": "b382ffe7174fe86f536c40776544a3a9bd818653fec21cd6b3a6791e6f08b2f9",
+    "task_id": "793be641-c5a2-490f-8e97-3b6ea66dd328",
+    "analysis_id": "f9e54d81-19cf-430b-8383-21290827637f",
+    "seconds": 8.315,
+    "findings": []
+  },
+  "status": "completed",
+  "elapsed_seconds": 27.658
+}
