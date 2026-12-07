@@ -43,3 +43,5 @@ These cases were deliberately screened for a warning on the changed behavior. Fo
 The subsequent six-run agent comparison used these same two cases. Only the raw-warning condition passed both surrounding test groups. [Agent patches, maintainer comparisons and replay](agent/RESULTS.md)
 
 The replication added more-itertools and PyPDF2. Raw and explained warnings each passed two of the four complete test groups across cohorts. [Four-project study, figures and replay](extension/README.md)
+
+The third cohort added rules for return types, public exports and exceptions. Across seven projects, raw warnings passed four complete groups after code extraction and three under strict formatting. [Updated report, figures and independent format scores](rules/README.md)

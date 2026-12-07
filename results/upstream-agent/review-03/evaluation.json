@@ -1,0 +1,351 @@
+{
+  "runtime": "Python 3.8.20",
+  "cases": {
+    "tree": {
+      "parent": {
+        "exit_code": 1,
+        "passed": 3,
+        "total": 4,
+        "target": "failure",
+        "observations": {
+          "test_study_examples::test_upstream_demo": "failure",
+          "test_study_examples::test_upstream_doctests[left]": "pass",
+          "test_study_examples::test_upstream_doctests[right]": "pass",
+          "test_study_examples::test_upstream_doctests[query]": "pass"
+        },
+        "trace": "F...                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_upstream_demo ______________________________\ntest_study_examples.py:47: in test_upstream_demo\n    exec(code, tree_namespace())\n<upstream demo>:137: in <module>\n    ???\nE   TypeError: __str__ returned non-string (type list)\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_upstream_demo - TypeError: __str__ return...\n1 failed, 3 passed in 0.08s\n"
+      },
+      "maintainer": {
+        "exit_code": 0,
+        "passed": 4,
+        "total": 4,
+        "target": "pass",
+        "observations": {
+          "test_study_examples::test_upstream_demo": "pass",
+          "test_study_examples::test_upstream_doctests[left]": "pass",
+          "test_study_examples::test_upstream_doctests[right]": "pass",
+          "test_study_examples::test_upstream_doctests[query]": "pass"
+        },
+        "trace": "....                                                                     [100%]\n- generated xml file: <run>/report.xml -\n4 passed in 0.05s\n"
+      },
+      "tests": {
+        "envelope": "enclosing fence",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 3,
+          "total": 4,
+          "target": "failure",
+          "observations": {
+            "test_study_examples::test_upstream_demo": "failure",
+            "test_study_examples::test_upstream_doctests[left]": "pass",
+            "test_study_examples::test_upstream_doctests[right]": "pass",
+            "test_study_examples::test_upstream_doctests[query]": "pass"
+          },
+          "trace": "F...                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_upstream_demo ______________________________\ntest_study_examples.py:47: in test_upstream_demo\n    exec(code, tree_namespace())\n<upstream demo>:137: in <module>\n    ???\nE   TypeError: __str__ returned non-string (type list)\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_upstream_demo - TypeError: __str__ return...\n1 failed, 3 passed in 0.10s\n",
+          "clean": false
+        },
+        "diff": "--- a/data_structures/binary_tree/lazy_segment_tree.py\n+++ b/data_structures/binary_tree/lazy_segment_tree.py\n@@ -118,7 +118,7 @@\n         q2 = self.query(self.right(idx), mid + 1, right_element, a, b)\n         return max(q1, q2)\n \n-    def __str__(self) -> None:\n+    def __str__(self) -> str:\n         return [self.query(1, 1, self.size, i, i) for i in range(1, self.size + 1)]\n \n \n",
+        "source_sha256": "0ac915d474e12ec44f48253a833ad2dd94d5b6f570dfa1bb09b022424d70184a",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "raw": {
+        "envelope": "enclosing fence",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 3,
+          "total": 4,
+          "target": "failure",
+          "observations": {
+            "test_study_examples::test_upstream_demo": "failure",
+            "test_study_examples::test_upstream_doctests[left]": "pass",
+            "test_study_examples::test_upstream_doctests[right]": "pass",
+            "test_study_examples::test_upstream_doctests[query]": "pass"
+          },
+          "trace": "F...                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_upstream_demo ______________________________\ntest_study_examples.py:47: in test_upstream_demo\n    exec(code, tree_namespace())\n<upstream demo>:137: in <module>\n    ???\nE   TypeError: __str__ returned non-string (type list)\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_upstream_demo - TypeError: __str__ return...\n1 failed, 3 passed in 0.12s\n",
+          "clean": false
+        },
+        "diff": "--- a/data_structures/binary_tree/lazy_segment_tree.py\n+++ b/data_structures/binary_tree/lazy_segment_tree.py\n@@ -118,7 +118,7 @@\n         q2 = self.query(self.right(idx), mid + 1, right_element, a, b)\n         return max(q1, q2)\n \n-    def __str__(self) -> None:\n+    def __str__(self) -> str:\n         return [self.query(1, 1, self.size, i, i) for i in range(1, self.size + 1)]\n \n \n",
+        "source_sha256": "0ac915d474e12ec44f48253a833ad2dd94d5b6f570dfa1bb09b022424d70184a",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "explained": {
+        "envelope": "enclosing fence",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 3,
+          "total": 4,
+          "target": "failure",
+          "observations": {
+            "test_study_examples::test_upstream_demo": "failure",
+            "test_study_examples::test_upstream_doctests[left]": "pass",
+            "test_study_examples::test_upstream_doctests[right]": "pass",
+            "test_study_examples::test_upstream_doctests[query]": "pass"
+          },
+          "trace": "F...                                                                     [100%]\n=================================== FAILURES ===================================\n______________________________ test_upstream_demo ______________________________\ntest_study_examples.py:47: in test_upstream_demo\n    exec(code, tree_namespace())\n<upstream demo>:137: in <module>\n    ???\nE   TypeError: __str__ returned non-string (type list)\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_upstream_demo - TypeError: __str__ return...\n1 failed, 3 passed in 0.10s\n",
+          "clean": false
+        },
+        "diff": "--- a/data_structures/binary_tree/lazy_segment_tree.py\n+++ b/data_structures/binary_tree/lazy_segment_tree.py\n@@ -118,7 +118,7 @@\n         q2 = self.query(self.right(idx), mid + 1, right_element, a, b)\n         return max(q1, q2)\n \n-    def __str__(self) -> None:\n+    def __str__(self) -> str:\n         return [self.query(1, 1, self.size, i, i) for i in range(1, self.size + 1)]\n \n \n",
+        "source_sha256": "0ac915d474e12ec44f48253a833ad2dd94d5b6f570dfa1bb09b022424d70184a",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      }
+    },
+    "exports": {
+      "parent": {
+        "exit_code": 1,
+        "passed": 14,
+        "total": 16,
+        "target": "failure",
+        "observations": {
+          "tests.test_strutils::test_strip_ansi": "pass",
+          "tests.test_strutils::test_asciify": "pass",
+          "tests.test_strutils::test_indent": "pass",
+          "tests.test_strutils::test_is_uuid": "pass",
+          "tests.test_strutils::test_parse_int_list": "pass",
+          "tests.test_strutils::test_format_int_list": "pass",
+          "tests.test_strutils.TestMultiReplace::test_shortcut_function": "pass",
+          "tests.test_strutils.TestMultiReplace::test_simple_substitutions": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_compiled_regex": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_list": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_regex": "pass",
+          "tests.test_strutils.TestMultiReplace::test_substitutions_in_word": "pass",
+          "tests.test_strutils.TestMultiReplace::test_substitutions_with_regex_chars": "pass",
+          "tests.test_strutils::test_roundzip": "pass",
+          "test_study_examples::test_public_examples[complement_int_list]": "failure",
+          "test_study_examples::test_public_examples[int_ranges_from_int_list]": "failure"
+        },
+        "trace": "..............FF                                                         [100%]\n=================================== FAILURES ===================================\n__________________ test_public_examples[complement_int_list] ___________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_complement'\n________________ test_public_examples[int_ranges_from_int_list] ________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_complement'\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_public_examples[complement_int_list] - At...\nFAILED test_study_examples.py::test_public_examples[int_ranges_from_int_list]\n2 failed, 14 passed in 0.17s\n"
+      },
+      "maintainer": {
+        "exit_code": 0,
+        "passed": 16,
+        "total": 16,
+        "target": "pass",
+        "observations": {
+          "tests.test_strutils::test_strip_ansi": "pass",
+          "tests.test_strutils::test_asciify": "pass",
+          "tests.test_strutils::test_indent": "pass",
+          "tests.test_strutils::test_is_uuid": "pass",
+          "tests.test_strutils::test_parse_int_list": "pass",
+          "tests.test_strutils::test_format_int_list": "pass",
+          "tests.test_strutils.TestMultiReplace::test_shortcut_function": "pass",
+          "tests.test_strutils.TestMultiReplace::test_simple_substitutions": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_compiled_regex": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_list": "pass",
+          "tests.test_strutils.TestMultiReplace::test_sub_with_regex": "pass",
+          "tests.test_strutils.TestMultiReplace::test_substitutions_in_word": "pass",
+          "tests.test_strutils.TestMultiReplace::test_substitutions_with_regex_chars": "pass",
+          "tests.test_strutils::test_roundzip": "pass",
+          "test_study_examples::test_public_examples[complement_int_list]": "pass",
+          "test_study_examples::test_public_examples[int_ranges_from_int_list]": "pass"
+        },
+        "trace": "................                                                         [100%]\n- generated xml file: <run>/report.xml -\n16 passed in 0.11s\n"
+      },
+      "tests": {
+        "envelope": "bare",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 14,
+          "total": 16,
+          "target": "failure",
+          "observations": {
+            "tests.test_strutils::test_strip_ansi": "pass",
+            "tests.test_strutils::test_asciify": "pass",
+            "tests.test_strutils::test_indent": "pass",
+            "tests.test_strutils::test_is_uuid": "pass",
+            "tests.test_strutils::test_parse_int_list": "pass",
+            "tests.test_strutils::test_format_int_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_shortcut_function": "pass",
+            "tests.test_strutils.TestMultiReplace::test_simple_substitutions": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_compiled_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_in_word": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_with_regex_chars": "pass",
+            "tests.test_strutils::test_roundzip": "pass",
+            "test_study_examples::test_public_examples[complement_int_list]": "failure",
+            "test_study_examples::test_public_examples[int_ranges_from_int_list]": "failure"
+          },
+          "trace": "..............FF                                                         [100%]\n=================================== FAILURES ===================================\n__________________ test_public_examples[complement_int_list] ___________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n________________ test_public_examples[int_ranges_from_int_list] ________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_public_examples[complement_int_list] - At...\nFAILED test_study_examples.py::test_public_examples[int_ranges_from_int_list]\n2 failed, 14 passed in 0.13s\n",
+          "clean": false
+        },
+        "diff": "--- a/boltons/strutils.py\n+++ b/boltons/strutils.py\n@@ -78,8 +78,8 @@\n            'bytes2human', 'find_hashtags', 'a10n', 'gzip_bytes', 'gunzip_bytes',\n            'iter_splitlines', 'indent', 'escape_shell_args',\n            'args2cmd', 'args2sh', 'parse_int_list', 'format_int_list',\n-           'int_list_complement', 'int_list_to_int_tuples', 'MultiReplace',\n-           'multi_replace', 'unwrap_text']\n+           'int_list_to_int_tuples', 'MultiReplace',\n+           'multi_replace', 'unwrap_text', 'int_list_complement']\n \n \n _punct_ws_str = string.punctuation + string.whitespace\n",
+        "source_sha256": "860ece683a2074b520ad36fc8766446f4f36d762bf4c5f7772bb71de0901c03e",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "raw": {
+        "envelope": "enclosing fence",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 14,
+          "total": 16,
+          "target": "failure",
+          "observations": {
+            "tests.test_strutils::test_strip_ansi": "pass",
+            "tests.test_strutils::test_asciify": "pass",
+            "tests.test_strutils::test_indent": "pass",
+            "tests.test_strutils::test_is_uuid": "pass",
+            "tests.test_strutils::test_parse_int_list": "pass",
+            "tests.test_strutils::test_format_int_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_shortcut_function": "pass",
+            "tests.test_strutils.TestMultiReplace::test_simple_substitutions": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_compiled_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_in_word": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_with_regex_chars": "pass",
+            "tests.test_strutils::test_roundzip": "pass",
+            "test_study_examples::test_public_examples[complement_int_list]": "failure",
+            "test_study_examples::test_public_examples[int_ranges_from_int_list]": "failure"
+          },
+          "trace": "..............FF                                                         [100%]\n=================================== FAILURES ===================================\n__________________ test_public_examples[complement_int_list] ___________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n________________ test_public_examples[int_ranges_from_int_list] ________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_public_examples[complement_int_list] - At...\nFAILED test_study_examples.py::test_public_examples[int_ranges_from_int_list]\n2 failed, 14 passed in 0.15s\n",
+          "clean": false
+        },
+        "diff": "--- a/boltons/strutils.py\n+++ b/boltons/strutils.py\n@@ -78,7 +78,7 @@\n            'bytes2human', 'find_hashtags', 'a10n', 'gzip_bytes', 'gunzip_bytes',\n            'iter_splitlines', 'indent', 'escape_shell_args',\n            'args2cmd', 'args2sh', 'parse_int_list', 'format_int_list',\n-           'int_list_complement', 'int_list_to_int_tuples', 'MultiReplace',\n+           'int_list_to_int_tuples', 'MultiReplace',\n            'multi_replace', 'unwrap_text']\n \n \n",
+        "source_sha256": "e56a71cae038d5803c2941d9faa7821c938dacfe3cd92230d09d33bdb4e010f1",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "explained": {
+        "envelope": "enclosing fence",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 1,
+          "passed": 14,
+          "total": 16,
+          "target": "failure",
+          "observations": {
+            "tests.test_strutils::test_strip_ansi": "pass",
+            "tests.test_strutils::test_asciify": "pass",
+            "tests.test_strutils::test_indent": "pass",
+            "tests.test_strutils::test_is_uuid": "pass",
+            "tests.test_strutils::test_parse_int_list": "pass",
+            "tests.test_strutils::test_format_int_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_shortcut_function": "pass",
+            "tests.test_strutils.TestMultiReplace::test_simple_substitutions": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_compiled_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_list": "pass",
+            "tests.test_strutils.TestMultiReplace::test_sub_with_regex": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_in_word": "pass",
+            "tests.test_strutils.TestMultiReplace::test_substitutions_with_regex_chars": "pass",
+            "tests.test_strutils::test_roundzip": "pass",
+            "test_study_examples::test_public_examples[complement_int_list]": "failure",
+            "test_study_examples::test_public_examples[int_ranges_from_int_list]": "failure"
+          },
+          "trace": "..............FF                                                         [100%]\n=================================== FAILURES ===================================\n__________________ test_public_examples[complement_int_list] ___________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n________________ test_public_examples[int_ranges_from_int_list] ________________\ntest_study_examples.py:59: in test_public_examples\n    exec(\"from boltons.strutils import *\", namespace)\n<string>:1: in <module>\n    ???\nE   AttributeError: module 'boltons.strutils' has no attribute 'int_list_to_int_tuples'\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED test_study_examples.py::test_public_examples[complement_int_list] - At...\nFAILED test_study_examples.py::test_public_examples[int_ranges_from_int_list]\n2 failed, 14 passed in 0.14s\n",
+          "clean": false
+        },
+        "diff": "--- a/boltons/strutils.py\n+++ b/boltons/strutils.py\n@@ -78,7 +78,7 @@\n            'bytes2human', 'find_hashtags', 'a10n', 'gzip_bytes', 'gunzip_bytes',\n            'iter_splitlines', 'indent', 'escape_shell_args',\n            'args2cmd', 'args2sh', 'parse_int_list', 'format_int_list',\n-           'int_list_complement', 'int_list_to_int_tuples', 'MultiReplace',\n+           'int_list_to_int_tuples', 'MultiReplace',\n            'multi_replace', 'unwrap_text']\n \n \n",
+        "source_sha256": "e56a71cae038d5803c2941d9faa7821c938dacfe3cd92230d09d33bdb4e010f1",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      }
+    },
+    "subtract": {
+      "parent": {
+        "exit_code": 1,
+        "passed": 2,
+        "total": 3,
+        "target": "failure",
+        "observations": {
+          "sympy.tensor.array.tests.test_ndim_array::test_array_negative_indices": "pass",
+          "sympy.tensor.array.tests.test_ndim_array::test_issue_18361": "pass",
+          "sympy.tensor.array.tests.test_ndim_array::test_issue_20222": "failure"
+        },
+        "trace": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_______________________________ test_issue_20222 _______________________________\nsympy/tensor/array/tests/test_ndim_array.py:48: in test_issue_20222\n    raises(NotImplementedError, lambda: A - B)\nsympy/testing/pytest.py:104: in raises\n    code()\nsympy/tensor/array/tests/test_ndim_array.py:48: in <lambda>\n    raises(NotImplementedError, lambda: A - B)\nsympy/tensor/array/ndim_array.py:332: in __sub__\n    raise NotImplemented\nE   TypeError: exceptions must derive from BaseException\n- generated xml file: <run>/report.xml -\n=========================== short test summary info ============================\nFAILED sympy/tensor/array/tests/test_ndim_array.py::test_issue_20222 - TypeEr...\n1 failed, 2 passed in 0.71s\n"
+      },
+      "maintainer": {
+        "exit_code": 0,
+        "passed": 3,
+        "total": 3,
+        "target": "pass",
+        "observations": {
+          "sympy.tensor.array.tests.test_ndim_array::test_array_negative_indices": "pass",
+          "sympy.tensor.array.tests.test_ndim_array::test_issue_18361": "pass",
+          "sympy.tensor.array.tests.test_ndim_array::test_issue_20222": "pass"
+        },
+        "trace": "...                                                                      [100%]\n- generated xml file: <run>/report.xml -\n3 passed in 0.60s\n"
+      },
+      "tests": {
+        "envelope": "bare",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 3,
+          "total": 3,
+          "target": "pass",
+          "observations": {
+            "sympy.tensor.array.tests.test_ndim_array::test_array_negative_indices": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_18361": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_20222": "pass"
+          },
+          "trace": "...                                                                      [100%]\n- generated xml file: <run>/report.xml -\n3 passed in 0.45s\n",
+          "clean": true
+        },
+        "diff": "--- a/sympy/tensor/array/ndim_array.py\n+++ b/sympy/tensor/array/ndim_array.py\n@@ -329,7 +329,7 @@\n         from sympy.tensor.array.arrayop import Flatten\n \n         if not isinstance(other, NDimArray):\n-            raise NotImplemented\n+            raise NotImplementedError\n \n         if self.shape != other.shape:\n             raise ValueError(\"array shape mismatch\")\n",
+        "source_sha256": "d1329626a47a56acc99d01b94ae040bd7e1b46cf017e4d77b83aacc267c8f3fd",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "raw": {
+        "envelope": "bare",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 3,
+          "total": 3,
+          "target": "pass",
+          "observations": {
+            "sympy.tensor.array.tests.test_ndim_array::test_array_negative_indices": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_18361": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_20222": "pass"
+          },
+          "trace": "...                                                                      [100%]\n- generated xml file: <run>/report.xml -\n3 passed in 0.54s\n",
+          "clean": true
+        },
+        "diff": "--- a/sympy/tensor/array/ndim_array.py\n+++ b/sympy/tensor/array/ndim_array.py\n@@ -329,7 +329,7 @@\n         from sympy.tensor.array.arrayop import Flatten\n \n         if not isinstance(other, NDimArray):\n-            raise NotImplemented\n+            raise NotImplementedError\n \n         if self.shape != other.shape:\n             raise ValueError(\"array shape mismatch\")\n",
+        "source_sha256": "d1329626a47a56acc99d01b94ae040bd7e1b46cf017e4d77b83aacc267c8f3fd",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      },
+      "explained": {
+        "envelope": "bare",
+        "format_ok": true,
+        "syntax_ok": true,
+        "tests": {
+          "exit_code": 0,
+          "passed": 3,
+          "total": 3,
+          "target": "pass",
+          "observations": {
+            "sympy.tensor.array.tests.test_ndim_array::test_array_negative_indices": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_18361": "pass",
+            "sympy.tensor.array.tests.test_ndim_array::test_issue_20222": "pass"
+          },
+          "trace": "...                                                                      [100%]\n- generated xml file: <run>/report.xml -\n3 passed in 0.52s\n",
+          "clean": true
+        },
+        "diff": "--- a/sympy/tensor/array/ndim_array.py\n+++ b/sympy/tensor/array/ndim_array.py\n@@ -329,7 +329,7 @@\n         from sympy.tensor.array.arrayop import Flatten\n \n         if not isinstance(other, NDimArray):\n-            raise NotImplemented\n+            raise NotImplementedError\n \n         if self.shape != other.shape:\n             raise ValueError(\"array shape mismatch\")\n",
+        "source_sha256": "d1329626a47a56acc99d01b94ae040bd7e1b46cf017e4d77b83aacc267c8f3fd",
+        "maintainer_ast_match": false,
+        "maintainer_byte_match": false
+      }
+    }
+  }
+}

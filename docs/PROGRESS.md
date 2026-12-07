@@ -91,3 +91,7 @@ Froze three feedback conditions before generation and collected six local model 
 ## Upstream replication · December 7, 2026
 
 Six frozen-condition responses added more-itertools and PyPDF2. The raw condition passed neither complete group, while the explained condition passed PyPDF2. One rejected raw response contained code identical to the passing explained patch. A separate extraction replay passed all three tests. The two warning conditions each passed two of four projects cumulatively. [Research report, brief, figures and native evidence](../experiments/upstream/extension/README.md)
+
+## Additional Sonar rules and independent formatting scores
+
+Froze three new cases, then completed nine paired-condition requests on TheAlgorithms/Python, boltons and SymPy. Every reply met the format contract and ran. Each condition passed only the SymPy group. Four distinct candidate modules were rescanned. The cumulative report compares 21 replies across seven projects and five rules, including the earlier PyPDF2 code recovery. [Research report, scans and test traces](../experiments/upstream/rules/README.md)

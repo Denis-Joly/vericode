@@ -1,6 +1,6 @@
 # Raw Sonar warnings across four upstream projects
 
-**The lead did not replicate.** In the new pair, tests alone passed 0/2 complete upstream test groups, raw warnings passed 0/2, and explained warnings passed 1/2. Across both cohorts the corresponding results were 1/4, 2/4 and 2/4. Each project carries equal weight. [Three-page research report](../../../output/pdf/upstream-repair-study.pdf) · [One-page research brief](../../../output/pdf/upstream-repair-brief.pdf)
+**The lead did not replicate.** In the new pair, tests alone passed 0/2 complete upstream test groups, raw warnings passed 0/2, and explained warnings passed 1/2. Across both cohorts the corresponding results were 1/4, 2/4 and 2/4. Each project carries equal weight. [Updated seven-project report and brief](../rules/README.md)
 
 | New project | Parent | Tests alone | Tests + raw | Tests + explained | Maintainer |
 |---|---:|---:|---:|---:|---:|
@@ -33,7 +33,7 @@ To generate new responses, start the project's pinned loopback model and use `ru
 
 ## Rebuild the reports
 
-The figures use Matplotlib 3.10.8. The reports use Typst 0.15, STIX Two Text and Helvetica Neue. Run from the repository root, with Matplotlib available to the selected Python interpreter. The generated vector artwork and printed documents are included. Source excerpts in the response archives retain their upstream licenses. [more-itertools license](licenses/more-itertools.txt) · [PyPDF2 license](licenses/pypdf.txt)
+The figures use Matplotlib 3.10.8. The current reports incorporate the third cohort. Build the current charts using the instructions in the [seven-project study](../rules/README.md#reproduce) before compiling the report sources. The reports use Typst 0.15, STIX Two Text and Helvetica Neue. Run from the repository root, with Matplotlib available to the selected Python interpreter. The generated vector artwork and printed documents are included. Source excerpts in the response archives retain their upstream licenses. [more-itertools license](licenses/more-itertools.txt) · [PyPDF2 license](licenses/pypdf.txt)
 
 ```sh
 python experiments/upstream/extension/figures.py

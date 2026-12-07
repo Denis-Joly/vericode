@@ -1,0 +1,56 @@
+{
+  "schedule": [
+    [
+      "exports",
+      "tests"
+    ],
+    [
+      "exports",
+      "raw"
+    ],
+    [
+      "exports",
+      "explained"
+    ],
+    [
+      "subtract",
+      "raw"
+    ],
+    [
+      "tree",
+      "raw"
+    ],
+    [
+      "tree",
+      "explained"
+    ],
+    [
+      "subtract",
+      "tests"
+    ],
+    [
+      "subtract",
+      "explained"
+    ],
+    [
+      "tree",
+      "tests"
+    ]
+  ],
+  "inputs": {
+    "experiments/upstream/rules/design.json": "99d94e995545f6dbcea9843d3bfb9d0d62bf37c19e7e48f05ecab830f72789ed",
+    "experiments/upstream/rules/scans.json": "08588ad6630ef16e528abbc0d8408eaea96afc3f9c1255e209aec3e2abd96355",
+    "experiments/upstream/rules/PROTOCOL.md": "b1c91fcf29897591a9508dec871639b6dea4da6c9e16051bd6e0fbcacdf0be23",
+    "experiments/upstream/rules/native_examples.py": "ca601d44fff0c952905d9c4b2b35b1948e7a47eb257f95b3f362d73223a76415",
+    "experiments/upstream/rules/run.py": "4a6ee1cb0173c013b4d1db76f12e2e29097d9fecc672d421b40ac7b88873db48",
+    "experiments/upstream/agent/generate.py": "4bf63e983434118894f635623f5002ffbf1733c00b511d7a6d769adb350b6e59",
+    "src/vericode/provider.py": "5ba955d25eca112b2bf9d057cdde317c8a3c092675f0ca152ff1981b631a4bee",
+    "configs/p0.json": "3cebf4ef2f2effdea95943a5dcea620dee7ffc030403bb8545376cc166e601cc"
+  },
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  }
+}

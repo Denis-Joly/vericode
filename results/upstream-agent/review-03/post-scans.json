@@ -1,0 +1,72 @@
+{
+  "environment": {
+    "server": "26.12.0.136340",
+    "python_analyzer": "5.33 (build 48743)",
+    "profile": "Sonar way core",
+    "active_rules": 235,
+    "rules_sha256": "869a0aa569bc4cd19d32a7e7912e05524e7622422bc9008d51bfef60a7bd0bfa",
+    "scanner_cli": "8.0.1.6346"
+  },
+  "scans_by_sha256": {
+    "0ac915d474e12ec44f48253a833ad2dd94d5b6f570dfa1bb09b022424d70184a": {
+      "source_sha256": "0ac915d474e12ec44f48253a833ad2dd94d5b6f570dfa1bb09b022424d70184a",
+      "task_id": "7f08b751-860c-4a19-9ee5-8e93205a6411",
+      "analysis_id": "4b9d5e23-566e-4886-9cc8-620b4b3877c6",
+      "seconds": 21.435,
+      "findings": [
+        {
+          "rule": "python:S3516",
+          "line": 52,
+          "message": "Refactor this method to not always return the same value."
+        },
+        {
+          "rule": "python:S935",
+          "line": 122,
+          "message": "Return a value of type `str` here."
+        }
+      ],
+      "project": "vericode-repair-rule-d51a95ddb1e44559b5ae6f686a483f29"
+    },
+    "860ece683a2074b520ad36fc8766446f4f36d762bf4c5f7772bb71de0901c03e": {
+      "source_sha256": "860ece683a2074b520ad36fc8766446f4f36d762bf4c5f7772bb71de0901c03e",
+      "task_id": "f69f5955-a68d-4252-b57c-7ea3b4845232",
+      "analysis_id": "1ee68cdf-6495-45ca-9c40-4708176fb6fb",
+      "seconds": 23.092,
+      "findings": [
+        {
+          "rule": "python:S5807",
+          "line": 81,
+          "message": "Change or remove this string; \"int_list_to_int_tuples\" is not defined."
+        },
+        {
+          "rule": "python:S5807",
+          "line": 82,
+          "message": "Change or remove this string; \"int_list_complement\" is not defined."
+        }
+      ],
+      "project": "vericode-repair-rule-d0c27e8ea75f4968b2f9be483aa11dd2"
+    },
+    "e56a71cae038d5803c2941d9faa7821c938dacfe3cd92230d09d33bdb4e010f1": {
+      "source_sha256": "e56a71cae038d5803c2941d9faa7821c938dacfe3cd92230d09d33bdb4e010f1",
+      "task_id": "3b87f5da-9d90-4a2e-8ec0-f2f77a75c724",
+      "analysis_id": "bdf6c3b6-ad12-49cf-9d22-d5038a97e39f",
+      "seconds": 18.975,
+      "findings": [
+        {
+          "rule": "python:S5807",
+          "line": 81,
+          "message": "Change or remove this string; \"int_list_to_int_tuples\" is not defined."
+        }
+      ],
+      "project": "vericode-repair-rule-377b0a14d09d4a9fadeed364733d0660"
+    },
+    "d1329626a47a56acc99d01b94ae040bd7e1b46cf017e4d77b83aacc267c8f3fd": {
+      "source_sha256": "d1329626a47a56acc99d01b94ae040bd7e1b46cf017e4d77b83aacc267c8f3fd",
+      "task_id": "05aabf36-cc8b-4a1b-a7f3-96b8aa68f4ce",
+      "analysis_id": "e01467ec-c808-4e43-b579-bb8e262e9b4c",
+      "seconds": 18.52,
+      "findings": [],
+      "project": "vericode-repair-rule-0bdf291be22244fc91cc3c8dc6fab6a9"
+    }
+  }
+}

@@ -65,3 +65,7 @@ All 30 final candidates were re-executed offline and reproduced their archived s
 ## Exploratory follow-up
 
 A separate review experiment froze three fresh drafts and crossed two instructions (plain revision or explicit self-check) with two feedback conditions (visible tests alone or tests plus Sonar). Each condition had one review turn. With the self-check, adding findings changed one failed parcel-rate review into a verified repair. Plain revision verified all three cases with or without findings. On the parcel case, the self-check without findings kept a return in a finally block that overrode the correct missing-zone value. The other three conditions all produced the same passing patch. The follow-up supplies one example of a warning changing the result under matched review. An explicit self-check added zero verified repairs when findings were already available. [Frozen design and all twelve results](../experiments/self-check/RESULTS.md)
+
+## Upstream follow-up
+
+The separate seven-project study added historical maintainer controls and independent patch-format and native-test scores. Raw warnings yielded 4/7 complete repairs after extraction, versus 2/7 for tests alone. Both gains arose on S8493. All three conditions passed 1/3 complete groups in the new rule-diversity cohort. [Full report, figures and limitations](../experiments/upstream/rules/README.md)

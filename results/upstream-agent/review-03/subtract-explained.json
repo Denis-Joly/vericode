@@ -1,0 +1,26 @@
+{
+  "case": "subtract",
+  "arm": "explained",
+  "state": "received",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Repair the buggy Python block with the smallest necessary edit. Return only the complete replacement block, preserving its relative indentation. The surrounding function is already present."
+    },
+    {
+      "role": "user",
+      "content": "Inside NDimArray.__sub__(self, other), which implements array subtraction.\n\nFailing test: Subtracting a Matrix from an Array of the same shape should raise NotImplementedError. Observed TypeError: exceptions must derive from BaseException.\n\nBuggy block, original lines 329-338:\nfrom sympy.tensor.array.arrayop import Flatten\n\nif not isinstance(other, NDimArray):\n    raise NotImplemented\n\nif self.shape != other.shape:\n    raise ValueError(\"array shape mismatch\")\nresult_list = [i-j for i,j in zip(Flatten(self), Flatten(other))]\n\nreturn type(self)(result_list, self.shape)\n\n\nSonar finding: {\"rule\": \"python:S5632\", \"line\": 332, \"message\": \"Change this code so that it raises an object deriving from BaseException.\"}\n\nRule explanation: A raise statement requires an exception instance or class. NotImplemented is a sentinel used by binary operators for dispatch."
+    }
+  ],
+  "completion": {
+    "answer": "from sympy.tensor.array.arrayop import Flatten\n\nif not isinstance(other, NDimArray):\n    raise NotImplementedError\n\nif self.shape != other.shape:\n    raise ValueError(\"array shape mismatch\")\nresult_list = [i-j for i,j in zip(Flatten(self), Flatten(other))]\n\nreturn type(self)(result_list, self.shape)",
+    "finish_reason": "stop",
+    "usage": {
+      "completion_tokens": 68,
+      "prompt_tokens": 237,
+      "total_tokens": 305
+    },
+    "seconds": 4.944,
+    "model": "qwen2.5-coder-1.5b-q4km"
+  }
+}

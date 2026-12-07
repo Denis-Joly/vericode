@@ -1,58 +1,50 @@
 #import "style.typ": *
 #show: stylesheet
-#kicker[Original research · Paired replication]
-#title[Do raw Sonar warnings improve Python repairs?]
-#text(size:14pt)[The raw warning produced a clean repair on both projects in the first pair and neither project in the second. Across four projects, raw and explained warnings each produced two patches that passed every surrounding test.]
+#kicker[Paired repair study · Seven projects / five rules]
+#title[When does a Sonar warning help repair a Python bug?]
+#text(size:14pt)[Raw warnings turned two failed repairs into full-group passes across seven projects. Both gains involved generator termination. Three newly tested rules produced no additional full-group passes, and all nine new replies were correctly formatted.]
 #v(2mm)
-#chart("01-paired-outcomes")
-#cap(1,[The raw-warning lead did not repeat in two new projects.],[*a,* Native tests passed out of tests in the predefined group. Green cells passed the complete group. “Invalid” records a response rejected before a patch could be tested. The horizontal line separates the two cohorts. *b,* Each project contributes one paired observation per condition, irrespective of its number of tests.])
+#chart("04-rule-outcomes")
+#cap(1,[Only the generator rule produced gains over tests alone.],[Cells give the number of passing checks in each project’s predefined group, including its reported target. Green marks a complete pass. Each project counts once regardless of group size. *a,* Nine prospective one-turn repairs covering three new rule types. *b,* Twelve archived repairs. The asterisk marks the earlier PyPDF2 response whose code was recovered and tested.])
 #rule
 #grid(columns:(1fr,1fr),gutter:6mm,
-  [#section[The replication question]
-  On NetworkX, the raw warning guided the model to the maintainer’s exact edit. Adding an explanation yielded an edit that passed the empty-graph test but broke all 15 neighboring tests. CPython passed in all three conditions. We kept the same model and repair budget and tested two additional libraries. #link(nx)[NetworkX fix] · #link(cp)[CPython fix]
+ [#section[Where the warning helped]
+ On NetworkX, the raw message told the agent to replace an explicit #raw("raise StopIteration") with #raw("return"). The agent reproduced the maintainer’s module byte for byte, taking the group from 15/16 to 16/16. On PyPDF2, the same rule guided both diagnostic arms to working generator code. The raw response included prose and required extraction.
 
-  #section[Primary outcome]
-  A project counts as repaired if every test in its selected group passes. Each group includes the reported regression. The model saw a factual summary of that regression. The rest of the group was withheld.],
-  [#section[What changed]
-  On more-itertools, both warnings improved the patch from zero to three passing tests out of four. On PyPDF2, only the explained reply produced an accepted patch that passed all three tests. The raw reply contained the same code inside a different response format.
+ On more-itertools, both diagnostic arms improved from 0/4 to 3/4. They repaired ordinary exhaustion but still deferred the error for non-iterable input. #link(nx)[NetworkX fix] · #link(mi)[more-itertools fix] · #link(py)[PyPDF2 fix]],
+ [#section[How often the answer changed]
+ Using recovered code, tests alone passed 2/7 complete groups, raw warnings 4/7 and explained warnings 3/7. Against the baseline, raw recorded two wins, five ties and zero losses on this binary endpoint. Explained warnings recorded one win and six ties.
 
-  #section[Reading the totals]
-  Across all four projects, tests alone passed one complete group, raw warnings passed two, and explained warnings passed two. The two diagnostic conditions succeeded on different project pairs. These counts describe twelve local model responses on four deliberately selected historical bugs.])
+ Ties can conceal damage. On NetworkX the explained response repaired the visible empty-graph case but deleted setup for other paths. It passed just 1/16 tests, down from 15/16 with tests alone. On CPython and SymPy, the test summary already specified which exception to raise. All three conditions passed both groups.])
 #pagebreak()
-#kicker[Patch-level evidence]
-#title[Two paths from a warning to a test result]
-#text(size:13pt)[A correct instruction can fix the reported symptom and miss another requirement. A correct code block can also fail before execution.]
-#chart("02-repair-mechanisms")
-#cap(2,[Why the two new cases received different scores.],[*a,* Results for every test in the upstream intersperse class. Both warning conditions produced the same Python patch. *b,* The PyPDF2 raw and explained responses contained the same fenced code. Only the raw reply included introductory prose. The bottom annotation shows an additional replay performed after official scoring.])
+#kicker[Evidence from three additional rules]
+#title[Removing a finding and fixing a bug are separate outcomes]
+#chart("06-post-repair-findings")
+#cap(2,[Static findings on the parent, the raw-warning patch and the maintainer fix.],[Bars count only the selected rule on the entire affected file. All four distinct generated module digests in this cohort received fresh scans after test scoring. The annotations give passing checks for the raw patch. The three maintainer controls passed 4/4, 16/16 and 3/3.])
 #rule
 #grid(columns:(1fr,1fr),gutter:6mm,
- [#section[Separators and iterator timing]
-  In more-itertools, consuming the iterator for two items should yield the first item, a separator and the second item. The buggy generator then explicitly raised #raw("StopIteration"), which Python 3.8 converted to #raw("RuntimeError"). Tests alone left the function unchanged. Both diagnostic arms replaced the final raise with #raw("return").
+ [#section[TheAlgorithms/Python · S935]
+ Printing the segment tree raised #raw("TypeError") because #raw("__str__") returned a list. Each model response changed its annotation from #raw("None") to #raw("str") and left the returned list intact. All passed the three neighboring doctest groups and failed the printing demonstration. Sonar still flagged the return. The maintainer also wrapped the list in #raw("str(...)"). #link("https://github.com/TheAlgorithms/Python/commit/2595cf059d677c39513a9d75f1736bc5b84d6298")[Maintainer patch]
 
-  The fourth test calls the function with an integer and expects #raw("TypeError") immediately. The generated function still contains #raw("yield"), so its body starts only when iteration begins. The maintainer’s rewrite calls #raw("iter(iterable)") at construction and returns an iterator built with #raw("islice"). It passes all four tests. #link(mi)[Maintainer patch and tests]],
- [#section[Code versus response format]
-  PyPDF2’s original iterator raised on an empty destination. Tests alone kept that raise. The explained patch changed the empty branch to #raw("return []") and used a bare return after the last child. The maintainer used bare returns on modern Python and retained explicit raises behind a legacy version guard. Both passed the three destination tests. Those tests do not inspect the generator’s final return value. #link(py)[Maintainer patch and tests]
+ #section[SymPy · S5632]
+ Array–matrix subtraction tried to raise the singleton #raw("NotImplemented"). The upstream test expected #raw("NotImplementedError"). Every arm made that substitution, cleared the finding and passed 3/3. The maintainer’s version also describes the operand types in the exception message. #link("https://github.com/sympy/sympy/commit/514a00afdd828ba48a7e3f0863ece80c8a401549")[Maintainer patch and regression test]],
+ [#section[boltons · S5807]
+ Two stale strings in #raw("__all__") broke wildcard imports. Every arm received the two current public helper names as context. Both diagnostic arms received the finding for the first stale name. They deleted that entry, kept the second stale name and restored neither public export. The fresh scan fell from two findings to one. Both public-example checks still failed. The 14 existing strutils tests passed even on the buggy parent. The maintainer replaced both strings. #link("https://github.com/mahmoud/boltons/commit/469bb2679433b1229ba3978bdbc0e5bad5aac3ee")[Maintainer patch]
 
-  #section[A controlled sensitivity check]
-  The frozen parser accepts bare code or a single enclosing fence. The raw response began “Here is the corrected block:”. Extracting its sole fence produced a candidate byte-identical to the explained one. A fresh run passed 3/3. With that extraction, both warnings would pass one of the two new groups. The official raw result remains 0/2.])
+ #section[What the groups exercise]
+ SymPy uses its unmodified fix-commit test file. The tree group combines the upstream’s executable main demonstration with its left, right and query doctests. The boltons group adds two published helper doctests to the native strutils tests, running them through the affected wildcard-import API. The output assertion and import setup are study adapters.])
 #pagebreak()
-#kicker[Methods and interpretation]
-#title[Cost, controls and scope]
-#chart("03-token-cost")
-#cap(3,[Token use and verified repairs by cohort.],[Both panels use the same axes. Each point combines the prompt and completion tokens of two requests in one condition. The vertical coordinate counts projects passing their entire selected group. All calls used local inference.])
+#kicker[Measurement and interpretation]
+#title[Separate response formatting from code behavior]
+#chart("05-format-and-behavior")
+#cap(3,[The scoring rule changes the comparison.],[*a,* The envelope check measures adherence to the requested response format. All 21 replies yielded compilable code and ran against their test groups. Passing the reported target is easier than passing the whole group. *b,* Requiring both format and behavior makes the raw and explained conditions tie at three complete repairs.])
 #rule
 #grid(columns:(1fr,1fr),gutter:6mm,
- [#section[Experimental design]
-  One independent, one-turn request per project and condition used Qwen2.5-Coder-1.5B-Instruct Q4_K_M. Greedy decoding, seed 17, a 2,048-token context and a 384-token output cap matched the original protocol. Within each case, edit window, failing-test summary and system instruction were identical.
+ [#section[Prospective protocol]
+ Before the nine new calls, we froze the cases, warning messages, explanations, patch parser and scoring procedure at commit #raw("c9bc791"). Each case received the same localized parent block and failing-test summary in all arms. One arm added a recorded Sonar finding; the third also added two sentences about the language rule. The model saw neither the maintainer patch nor the neighboring results.
 
-  The two diagnostic arms also received the recorded parent finding at the failing line. The third arm added the same two-sentence explanation of generator completion used for NetworkX. Each cohort used a seeded shuffle. The second protocol and test scopes were committed before generation at #raw("045fd21").
+ Each condition received one fresh Qwen2.5-Coder-1.5B-Instruct Q4_K_M request with greedy decoding, seed 17 and a 384-token output cap. The nine calls consumed 3,005 tokens. Parent and fixed modules ran under Python 3.8.20. The same Sonar profile scanned each full file.],
+ [#section[Recovery and scope]
+ Bare code or a single enclosing Python fence passes the format check. A single Python fence surrounded by prose can supply a candidate while failing format. Ambiguous or uncompilable submissions have no behavioral observation. The seven-case table applies this distinction retrospectively to the first two cohorts. Their official scores are preserved.
 
-  #section[Positive and negative controls]
-  On the new selected groups, the parents passed 0/4 and 2/3. Their respective maintainer controls passed 4/4 and 3/3. Each project’s test file came from the fix revision and was held identical across conditions. Each native process verified the imported module path.],
- [#section[What the evidence covers]
-  Both new cases trigger S8493. The PyPDF2 input used the warning at the empty-tree failure. A second location had the same warning. The maintainer’s legacy fallback still triggers the scanner despite passing the native tests on Python 3.8.20. The original CPython case exercised a different rule, S3984.
-
-  Historical, public fixes may be represented in model training. Localization, deterministic single attempts, one model and groups of 3 to 65 tests limit generalization. The new projects add evidence on a specific generator rule. A ranking across diagnostic types or models would require additional independent cases.
-
-  #section[Reproduction]
-  The archive contains the six exact new responses, pinned revisions and source hashes, full scans, candidate diffs and native test traces. Offline replay reconstructs candidates directly from the archived output. The post hoc extraction has its own replay script. See #raw("experiments/upstream/extension/README.md",block:false) in the study repository.])
+ These are public historical defects selected for a warning at the fault. Three cases share S8493. The other four rules each have one observation. Localization, one model, one attempt per condition and possible training exposure limit generalization. The appropriate comparison is the change in outcomes for the same bug. The archive records prompts, replies, diffs, test identities, scans and source hashes in #raw("results/upstream-agent/review-03").])
