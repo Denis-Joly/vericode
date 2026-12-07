@@ -1,0 +1,9 @@
+{
+  "id": "public-badge",
+  "category": "defensive security",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "Copying every input field publishes private extras.",
+  "acceptance": "Pass all visible and hidden examples. Pass the independently evaluated badge-redaction policy.",
+  "policy": "badge-redaction"
+}

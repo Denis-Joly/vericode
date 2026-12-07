@@ -1,0 +1,8 @@
+{
+  "id": "rolling-peak",
+  "category": "original logic",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "The starting maximum assumes a nonnegative window sum.",
+  "acceptance": "Pass all visible and hidden examples."
+}

@@ -1,0 +1,9 @@
+{
+  "id": "flat-classifier",
+  "category": "maintainability",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "Nested conditionals obscure priority even though the outputs are correct.",
+  "acceptance": "Pass all visible and hidden examples. Pass the independently evaluated flat-conditions policy.",
+  "policy": "flat-conditions"
+}

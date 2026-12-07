@@ -1,0 +1,23 @@
+[
+  {
+    "args": [
+      {
+        "name": "A"
+      }
+    ],
+    "expected": {
+      "name": "A"
+    }
+  },
+  {
+    "args": [
+      {
+        "name": "B",
+        "note": "draft"
+      }
+    ],
+    "expected": {
+      "name": "B"
+    }
+  }
+]

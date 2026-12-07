@@ -1,0 +1,8 @@
+{
+  "id": "receipt-status",
+  "category": "exception handling",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "A return in finally masks the result of the lookup.",
+  "acceptance": "Pass all visible and hidden examples."
+}

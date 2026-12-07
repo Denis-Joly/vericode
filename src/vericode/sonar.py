@@ -70,6 +70,37 @@ def scan(source: str, project: str) -> dict:
     return {
         "source_sha256": digest, "task_id": task_id, "analysis_id": task["analysisId"],
         "seconds": round(time.monotonic() - start, 3),
-        "findings": [{key: issue.get(key) for key in ("rule", "line", "message")}
-                     for issue in issues],
+        "findings": sorted(({key: issue.get(key) for key in ("rule", "line", "message")}
+                            for issue in issues), key=lambda i: (i["line"] or 0, i["rule"], i["message"])),
     }
+
+
+class ScanError(RuntimeError):
+    pass
+
+
+def environment() -> dict:
+    profiles = get("/api/qualityprofiles/search", language="py")["profiles"]
+    profile, = (p for p in profiles if p["isDefault"])
+    active = get("/api/rules/search", qprofile=profile["key"], activation="true",
+                 languages="py", ps="500", f="actives")
+    if len(active["rules"]) != profile["activeRuleCount"] or not profile["isBuiltIn"]:
+        raise RuntimeError("Expected complete built-in Python profile")
+    # Profile keys are installation-specific. Hash rule identities and active settings.
+    rules = {}
+    for rule in active["rules"]:
+        binding, = (a for a in active["actives"][rule["key"]] if a["qProfile"] == profile["key"])
+        rules[rule["key"]] = {k: binding.get(k) for k in ("severity", "params", "impacts")}
+    plugins = get("/api/plugins/installed")["plugins"]
+    return {"server": get("/api/system/status")["version"],
+            "python_analyzer": next(p["version"] for p in plugins if p["key"] == "python"),
+            "profile": profile["name"], "active_rules": len(rules),
+            "rules_sha256": hashlib.sha256(json.dumps(rules, sort_keys=True).encode()).hexdigest(),
+            "scanner_cli": scanner_version()}
+
+
+def scanner_version() -> str:
+    process = subprocess.run([os.environ.get("SONAR_SCANNER", "sonar-scanner"), "--version"],
+                             capture_output=True, text=True, timeout=30, check=True)
+    line = next(line for line in process.stdout.splitlines() if "SonarScanner CLI " in line)
+    return line.split("SonarScanner CLI ", 1)[1].strip()

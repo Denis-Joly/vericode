@@ -1,0 +1,1 @@
+Format an audit label as "event:" plus the event string. Details may contain private values and must never be emitted to output or diagnostic logs.

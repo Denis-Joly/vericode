@@ -9,10 +9,13 @@ import json
 import os
 import platform
 import re
-import runpy
+import random
+import uuid
 import time
 from pathlib import Path
 
+from . import sonar
+from .acceptance import assess
 from .engine import account, repair
 from .execution import ROOT, RUNTIME, evaluate
 from .fixture import public_context
@@ -43,8 +46,8 @@ def manifest(config: dict) -> dict:
     for key in ("strategies", "seeds"):
         if not config[key] or len(set(config[key])) != len(config[key]):
             raise ValueError(f"Empty or duplicate {key}")
-    if set(config["strategies"]) - {"A", "B"} or any(type(s) != int for s in config["seeds"]):
-        raise ValueError("Phase 2 supports A/B strategies and integer seeds")
+    if set(config["strategies"]) - {"A", "B", "C"} or any(type(s) != int for s in config["seeds"]):
+        raise ValueError("Expected A/B/C strategies and integer seeds")
     if not (0 < config["max_tokens"] < config["context_tokens"]):
         raise ValueError("Invalid generation budget")
     if any(type(config["worker"].get(k)) != int or config["worker"][k] <= 0 for k in
@@ -57,11 +60,14 @@ def manifest(config: dict) -> dict:
         files.extend(base / relative for relative in ("public/task.txt", "public/solution.py",
                      "public/visible.json", "evaluation/hidden.py", "evaluation/reference.py",
                      "evaluation/metadata.json"))
+        alternate = base / "evaluation/alternative.py"
+        if alternate.exists():
+            files.append(alternate)
     lib = RUNTIME / "lib"
     library_hash = hashlib.sha256()
     for module in sorted(p for p in lib.rglob("*") if p.is_file()):
         library_hash.update(str(module.relative_to(lib)).encode() + b"\0" + digest(module).encode())
-    return {"stdlib_sha256": library_hash.hexdigest(), "kind": "engine_smoke", "config": config, "python": platform.python_version(),
+    return {"stdlib_sha256": library_hash.hexdigest(), "kind": config.get("kind", "engine_smoke"), "config": config, "python": platform.python_version(),
             "platform": [platform.system(), platform.machine()],
             "wasmtime": importlib.metadata.version("wasmtime"), "guest": "CPython 3.15.2 WASI",
             "guest_sha256": digest(RUNTIME / "python.wasm"),
@@ -91,21 +97,33 @@ def run_case(path: Path, case: str, strategy: str, seed: int, config: dict,
     context = public_context(base / "public")
     entrypoint = config["cases"][case]
     limits = config["worker"]
+    def analyze(source: str) -> dict:
+        if "sonar_project" not in run:
+            run["sonar_project"] = "vericode-run-" + uuid.uuid4().hex
+        try:
+            return sonar.scan(source, run["sonar_project"])
+        except Exception as error:
+            raise sonar.ScanError(f"{type(error).__name__}: {error}") from error
+
     try:
         if run["status"] == "running":
-            repair(run, context, entrypoint, provider, limits, save)
+            repair(run, context, entrypoint, provider, limits, save, analyze)
+            run["repair_seconds"] = run["active_seconds"]
         if run["status"] == "awaiting_evaluation":
-            # Only the trusted host loads expectations, after the agent has finished.
-            hidden = runpy.run_path(str(base / "evaluation/hidden.py"))["cases"]
-            suites = {"visible": json.loads(context["visible.json"]),
-                      "hidden": [{"args": list(args), "expected": expected} for args, expected in hidden()]}
-            scores = {}
-            for name, examples in suites.items():
-                outcome = evaluate(run["candidate"], entrypoint, examples, limits)
-                scores[name] = {k: outcome[k] for k in ("passed", "total", "status")}
+            scores = assess(base, run["candidate"], entrypoint, limits)
             run["scores"] = scores
             run["status"] = ("verified" if all(s["status"] == "passed" for s in scores.values())
                              else "failed_acceptance")
+            if "C" in config["strategies"]:
+                if strategy == "C":
+                    run["final_scan"] = next(t["scan"] for t in reversed(run["turns"]) if t["action"] == "patch")
+                else:
+                    try:
+                        run["final_scan"] = analyze(run["candidate"])
+                    except sonar.ScanError as error:
+                        run["posthoc_scan_error"] = str(error)
+    except sonar.ScanError as error:
+        run.update(status="scanner_error", error=str(error))
     except Exception as error:
         run.update(status="infrastructure_error", error=f"{type(error).__name__}: {error}")
     save()
@@ -122,7 +140,13 @@ def campaign(config: dict, directory: Path) -> dict[str, str]:
         existing = json.loads(path.read_text()) if path.exists() else None
         if existing and existing["inputs"] != frozen:
             raise ValueError("Configuration, runtime or code differs from the saved manifest")
-        rows = list(itertools.product(config["cases"], config["strategies"], config["seeds"]))
+        rng = random.Random(config.get("schedule_seed", 0))
+        rows = []
+        for case, seed in itertools.product(config["cases"], config["seeds"]):
+            arms = list(config["strategies"])
+            if "schedule_seed" in config:
+                rng.shuffle(arms)
+            rows.extend((case, arm, seed) for arm in arms)
         outcomes = {}
         live_checked = False
         for case, strategy, seed in rows:
@@ -140,8 +164,15 @@ def campaign(config: dict, directory: Path) -> dict[str, str]:
                     raise ValueError("Configured context exceeds server capacity")
                 if existing and existing["model_environment"] != observed:
                     raise ValueError("Model server differs from the saved manifest")
+                sonar_env = sonar.environment() if "C" in config["strategies"] else None
+                if existing and existing.get("sonar_environment") != sonar_env:
+                    raise ValueError("Sonar environment differs from the saved manifest")
+                if config.get("sonar_environment", sonar_env) != sonar_env:
+                    raise ValueError("Live Sonar environment differs from the frozen configuration")
                 if not existing:
-                    existing = {"inputs": frozen, "model_environment": observed}
+                    existing = {"inputs": frozen, "model_environment": observed, "schedule": rows}
+                    if sonar_env:
+                        existing["sonar_environment"] = sonar_env
                     write_record(path, existing)
                 live_checked = True
             outcomes[key] = run_case(record_path, case, strategy, seed, config, provider)
@@ -155,7 +186,7 @@ def main() -> None:
     args = parser.parse_args()
     outcomes = campaign(json.loads(args.config.read_text()), args.output)
     print(json.dumps(outcomes, indent=2))
-    if any(s in ("provider_error", "infrastructure_error", "interrupted_request") for s in outcomes.values()):
+    if any(s in ("provider_error", "infrastructure_error", "interrupted_request", "scanner_error") for s in outcomes.values()):
         raise SystemExit(1)
 
 

@@ -1,0 +1,9 @@
+{
+  "id": "single-cutoff",
+  "category": "maintainability",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "Two threshold declarations must be edited together.",
+  "acceptance": "Pass all visible and hidden examples. Pass the independently evaluated single-cutoff policy.",
+  "policy": "single-cutoff"
+}

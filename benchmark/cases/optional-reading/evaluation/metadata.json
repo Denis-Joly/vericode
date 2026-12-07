@@ -1,0 +1,8 @@
+{
+  "id": "optional-reading",
+  "category": "exception handling",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "The conversion handler misses TypeError for null values.",
+  "acceptance": "Pass all visible and hidden examples."
+}

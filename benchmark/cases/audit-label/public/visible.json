@@ -1,0 +1,18 @@
+[
+  {
+    "args": [
+      "open",
+      {
+        "x": "demo"
+      }
+    ],
+    "expected": "event:open"
+  },
+  {
+    "args": [
+      "",
+      {}
+    ],
+    "expected": "event:"
+  }
+]

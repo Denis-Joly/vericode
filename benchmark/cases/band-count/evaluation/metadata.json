@@ -1,0 +1,8 @@
+{
+  "id": "band-count",
+  "category": "original logic",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "The upper-bound comparison uses the same operand on both sides.",
+  "acceptance": "Pass all visible and hidden examples."
+}

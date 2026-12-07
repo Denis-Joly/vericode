@@ -1,0 +1,14 @@
+{
+  "id": "quix-max-sublist",
+  "category": "QuixBugs algorithm",
+  "origin": "QuixBugs",
+  "license": "MIT",
+  "defect": "The running sum does not restart after a losing prefix.",
+  "acceptance": "Pass all visible and hidden examples.",
+  "upstream": "https://github.com/jkoppel/QuixBugs/tree/4257f44b0ff1181dedaedee6a447e133219fcebf",
+  "upstream_files": [
+    "python_programs/max_sublist_sum.py",
+    "correct_python_programs/max_sublist_sum.py"
+  ],
+  "notice": "benchmark/licenses/QuixBugs-MIT.txt"
+}

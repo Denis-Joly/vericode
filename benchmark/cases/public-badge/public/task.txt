@@ -1,0 +1,1 @@
+Export a public badge from a dictionary containing name and arbitrary private fields. Return only {"name": <name>} and never emit private values to output or logs.

@@ -11,8 +11,11 @@ SYSTEM = ("Repair the Python module to satisfy the task. Return only the complet
           "module as Python source. Preserve the public function signature.")
 
 
-def prompt(context: dict[str, str], source: str, feedback: dict | None) -> Messages:
+def prompt(context: dict[str, str], source: str, feedback: dict | None,
+           findings: list[dict] | None = None) -> Messages:
     task = {"task": context["task.txt"], "source": source}
+    if findings is not None:
+        task["static_findings"] = findings
     if feedback is not None:
         task["visible_test_feedback"] = feedback
         task["instruction"] = ("Revise the module. You may instead reply DONE to submit "
@@ -35,7 +38,7 @@ def parse_patch(answer: str, entrypoint: str) -> str:
 
 
 def repair(run: dict, context: dict[str, str], entrypoint: str, model: Provider,
-           limits: dict, save: Callable[[], None]) -> None:
+           limits: dict, save: Callable[[], None], analyze: Callable[[str], dict] | None = None) -> None:
     turns = run["turns"]
     max_turns = 1 if run["strategy"] == "A" else 3
     visible = json.loads(context["visible.json"])
@@ -43,9 +46,17 @@ def repair(run: dict, context: dict[str, str], entrypoint: str, model: Provider,
     source = original
     feedback = None
     has_candidate = False
+    snapshot = None
+    if run["strategy"] == "C":
+        if analyze is None:
+            raise RuntimeError("Strategy C requires live static analysis")
+        if "baseline_scan" not in run:
+            run["baseline_scan"] = analyze(original)
+            save()
+        snapshot = run["baseline_scan"]
     for index in range(max_turns):
         if index == len(turns):
-            messages = prompt(context, source, feedback)
+            messages = prompt(context, source, feedback, snapshot["findings"] if snapshot else None)
             turn = {"state": "requesting", "messages": messages}
             turns.append(turn)
             save()  # If interrupted here, the request might have reached the provider.
@@ -83,12 +94,15 @@ def repair(run: dict, context: dict[str, str], entrypoint: str, model: Provider,
                 else:
                     turn.update(action="patch", source=candidate,
                                 feedback=evaluate(candidate, entrypoint, visible, limits))
+            if run["strategy"] == "C" and turn["action"] == "patch":
+                turn["scan"] = analyze(turn["source"])
             turn["state"] = "evaluated"
             save()
         if turn["action"] == "finish":
             break
         if turn["action"] == "patch":
             source = turn["source"]
+            snapshot = turn.get("scan")
             has_candidate = True
         feedback = turn["feedback"]
     if has_candidate:

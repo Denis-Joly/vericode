@@ -1,0 +1,1 @@
+Return whether units meet the size threshold of 12, for either channel ("desk" or "web"). Keep the policy in one integer literal so changing that single literal updates both channels.

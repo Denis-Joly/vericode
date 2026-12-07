@@ -1,0 +1,1 @@
+Look up the requested string key in a receipt dictionary. Return its value even when it is null, zero or empty. Return the string "missing" if the key is absent.

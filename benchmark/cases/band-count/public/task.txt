@@ -1,0 +1,1 @@
+Count the integers in values belonging to the half-open band [lo, hi). lo <= hi.

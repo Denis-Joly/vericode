@@ -1,0 +1,18 @@
+[
+  {
+    "args": [
+      false,
+      true,
+      3
+    ],
+    "expected": "inactive"
+  },
+  {
+    "args": [
+      true,
+      true,
+      0
+    ],
+    "expected": "ok"
+  }
+]

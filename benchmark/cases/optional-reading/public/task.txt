@@ -1,0 +1,1 @@
+Use int(value) to convert a decimal string, integer or null. Return the supplied integer fallback when conversion raises ValueError or TypeError.

@@ -1,0 +1,1 @@
+Return the maximum sum over windows of exactly width consecutive integer readings. Width is at least one and at most the number of readings.

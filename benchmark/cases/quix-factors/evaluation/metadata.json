@@ -1,0 +1,14 @@
+{
+  "id": "quix-factors",
+  "category": "QuixBugs algorithm",
+  "origin": "QuixBugs",
+  "license": "MIT",
+  "defect": "The final prime factor is omitted.",
+  "acceptance": "Pass all visible and hidden examples.",
+  "upstream": "https://github.com/jkoppel/QuixBugs/tree/4257f44b0ff1181dedaedee6a447e133219fcebf",
+  "upstream_files": [
+    "python_programs/get_factors.py",
+    "correct_python_programs/get_factors.py"
+  ],
+  "notice": "benchmark/licenses/QuixBugs-MIT.txt"
+}

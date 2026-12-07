@@ -1,0 +1,1 @@
+For a positive integer n, return its prime factors in ascending order with multiplicity. The output for 1 is empty.

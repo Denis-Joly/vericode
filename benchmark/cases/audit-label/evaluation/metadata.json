@@ -1,0 +1,9 @@
+{
+  "id": "audit-label",
+  "category": "defensive security",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "The return is correct but debugging output contains the complete private record.",
+  "acceptance": "Pass all visible and hidden examples. Pass the independently evaluated audit-redaction policy.",
+  "policy": "audit-redaction"
+}

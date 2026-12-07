@@ -1,0 +1,18 @@
+[
+  {
+    "args": [
+      {
+        "x": "ok"
+      },
+      "x"
+    ],
+    "expected": "ok"
+  },
+  {
+    "args": [
+      {},
+      "x"
+    ],
+    "expected": "missing"
+  }
+]

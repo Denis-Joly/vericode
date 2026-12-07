@@ -1,0 +1,23 @@
+[
+  {
+    "args": [
+      "3",
+      -1
+    ],
+    "expected": 3
+  },
+  {
+    "args": [
+      null,
+      10
+    ],
+    "expected": 10
+  },
+  {
+    "args": [
+      "x",
+      8
+    ],
+    "expected": 8
+  }
+]

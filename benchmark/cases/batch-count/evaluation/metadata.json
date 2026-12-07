@@ -1,0 +1,8 @@
+{
+  "id": "batch-count",
+  "category": "original logic",
+  "origin": "Original VeriCode case",
+  "license": "MIT",
+  "defect": "Floor division drops the final partial box.",
+  "acceptance": "Pass all visible and hidden examples."
+}
