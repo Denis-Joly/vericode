@@ -1,0 +1,1 @@
+Return the increase from the earlier integer reading to the later one. A reset or unchanged reading contributes zero.

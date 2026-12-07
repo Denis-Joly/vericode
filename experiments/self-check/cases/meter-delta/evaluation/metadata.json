@@ -1,0 +1,5 @@
+{
+  "entrypoint": "meter_delta",
+  "origin": "Original VeriCode case",
+  "license": "MIT"
+}

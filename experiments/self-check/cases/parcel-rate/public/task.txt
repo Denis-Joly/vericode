@@ -1,0 +1,1 @@
+Return the integer price in the rates dictionary for the zone. Return -1 when the zone is missing. A listed zero price is valid.

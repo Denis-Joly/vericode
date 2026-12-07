@@ -1,0 +1,1 @@
+Return a list of readings from start inclusive to stop exclusive, keeping order and duplicates. The inputs contain integers and start is at most stop.

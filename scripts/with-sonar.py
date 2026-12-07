@@ -11,7 +11,7 @@ from pilot_token import LOCAL, admin_password, post
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("module", choices=["campaign", "benchmark", "pilot"])
+    parser.add_argument("module", choices=["campaign", "benchmark", "pilot", "selfcheck"])
     parser.add_argument("arguments", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     password = admin_password()
