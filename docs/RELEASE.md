@@ -19,3 +19,5 @@ The highest-value research extension is an independently selected set of harder 
 ## Release decision
 
 GO for applicant review. Before a public release, the applicant should review the first-person application wording and the author name and email in Git history. The current package includes the project’s MIT license and the pinned QuixBugs attribution. Runtime downloads, local service credentials and model weights are outside the tracked tree. Public release and application submission are separate decisions for the applicant.
+
+**Clean-clone verification.** All 24 framework tests passed. The P0 replay reproduced all 30 final scores, both result tables and the three PNGs byte for byte on the validation machine. The separately frozen follow-up reproduced all twelve review scores. The checks used a fresh Python environment and the checksum-verified cached WASI download. [Phase record](PROGRESS.md)

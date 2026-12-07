@@ -65,3 +65,17 @@
 **Validation.** All 24 framework and archive tests passed locally. Replaying final patches reproduced the primary summary and CSV byte for byte. The campaign recorded 57 distinct analyses, 62 model calls, 12,478 tokens and 654.7 seconds of active time. API fees were $0.
 
 **Decision.** GO for Phase 5 release preparation with the frozen ten-case results. Phase 4 has no outstanding technical blocker. The planned human allocation for reviewing the release and application materials is 2–3 hours. The larger 180-run configuration remains outside this campaign.
+
+## Phase 5 · December 7, 2026
+
+| Step | Deliverable and verification |
+|---|---|
+| 21. Validate reproduction | Used a separate clean Git clone, new Python 3.12 environment, checksum-verified cached WASI archive, and fresh installation of the pinned Wasmtime and Matplotlib packages. All 24 tests passed. Offline replay reproduced every P0 suite score. The CSV, JSON summary and all three PNGs matched the committed artifacts byte for byte. [Commands](../README.md#reproduce-the-phase-4-comparison) |
+| 22. Finish report | Reviewed the Markdown report and all three rendered A4 pages. The README and print version show both single-cutoff patches with the exact diagnostic. [Report](TECHNICAL_REPORT.md) · [PDF](../output/pdf/vericode-report.pdf) |
+| 23. Prepare local candidate | Set package metadata to 0.1.0rc1. Checked the QuixBugs notice against the upstream copy and inspected tracked history for common credential patterns and personal home paths. Local credentials, runtimes and weights are ignored. The release record identifies the author metadata for applicant review. [Candidate review](RELEASE.md) |
+| 24. Prepare application materials | Drafted the repository description, a 100-word summary, three CV bullets, five interview questions with evidence-linked answers and the competency mapping. [Application package](APPLICATION.md) · [Role mapping](SONAR_JOB_ALIGNMENT.md) |
+| 25. Assess release | Internal review scored the candidate 86/100. GO for applicant review. Estimate 30–60 minutes for wording, author metadata and publication decisions. [Evidence for each score](RELEASE.md) |
+
+**Follow-up.** Froze three new cases and four review conditions at commit `64b91a2`. All twelve one-turn calls finished with 2,835 tokens and zero API fees. Each final candidate reproduced its archived score in the clean clone. A correct diagnostic changed the parcel-rate outcome under explicit review. Plain review solved all three cases either way. Both local services were stopped. [Follow-up evidence](../experiments/self-check/RESULTS.md)
+
+The clean-clone verification covered installation of the worker and plotting packages, deterministic replay and figure generation on macOS. The live P0 measurements come from Phase 4. Public release and application submission await the applicant’s explicit approval.
