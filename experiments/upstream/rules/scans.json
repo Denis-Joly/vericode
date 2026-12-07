@@ -1,0 +1,102 @@
+{
+  "tree": {
+    "before": {
+      "source_sha256": "fb0be87c139960094d2b52b87b836cc8409a607bc2176a561c0c0aff2724005e",
+      "task_id": "b7b76dc5-b801-49d1-aeca-c32b74a1a455",
+      "analysis_id": "3894ff84-394b-42a6-967b-4e772fe27486",
+      "seconds": 8.611,
+      "findings": [
+        {
+          "rule": "python:S3516",
+          "line": 52,
+          "message": "Refactor this method to not always return the same value."
+        },
+        {
+          "rule": "python:S935",
+          "line": 122,
+          "message": "Return a value of type `str` here."
+        }
+      ],
+      "revision": "97b6ca2b19a3ef92016e586569aa514e53f01067",
+      "path": "data_structures/binary_tree/lazy_segment_tree.py",
+      "project": "vericode-rules-70605f5c73734998940521e7884ffbcc"
+    },
+    "after": {
+      "source_sha256": "d5f3495d57540eb3e7600c6a0eee19e032cabde31f75ac12ce4a029a12a54edc",
+      "task_id": "9c3b1248-fd04-4e7b-9a68-02c3c77bb0c8",
+      "analysis_id": "018b6e3b-a2a2-4c49-97fe-e7af9bb55b4b",
+      "seconds": 9.604,
+      "findings": [
+        {
+          "rule": "python:S3516",
+          "line": 53,
+          "message": "Refactor this method to not always return the same value."
+        }
+      ],
+      "revision": "2595cf059d677c39513a9d75f1736bc5b84d6298",
+      "path": "data_structures/binary_tree/lazy_segment_tree.py",
+      "project": "vericode-rules-9c0780c00474469e9f04e1598f451696"
+    }
+  },
+  "exports": {
+    "before": {
+      "source_sha256": "7a5c767f196c8dfae5513abe3d5e7099aafba2a07e8d693db31d20a1f93e34b3",
+      "task_id": "519cbc0a-d9d7-41dc-ab00-4fea64734198",
+      "analysis_id": "1263e4f8-6f17-458a-b411-041ac8e82c2c",
+      "seconds": 9.46,
+      "findings": [
+        {
+          "rule": "python:S5807",
+          "line": 81,
+          "message": "Change or remove this string; \"int_list_complement\" is not defined."
+        },
+        {
+          "rule": "python:S5807",
+          "line": 81,
+          "message": "Change or remove this string; \"int_list_to_int_tuples\" is not defined."
+        }
+      ],
+      "revision": "6cac49ce4eba506a3582e8089bcc347c6b2fa70f",
+      "path": "boltons/strutils.py",
+      "project": "vericode-rules-de3ffaa465d84c2683cd62b4664003e7"
+    },
+    "after": {
+      "source_sha256": "daaf2c8a9968c210c3a57bd9bedd28f3b4a486ac323dc676c58bee2e1edef5ff",
+      "task_id": "0e59d3ac-32e4-41fc-a7fe-468c7cda7cb1",
+      "analysis_id": "ccb6352d-ae29-476a-a9f6-5f03fa8fa652",
+      "seconds": 9.007,
+      "findings": [],
+      "revision": "469bb2679433b1229ba3978bdbc0e5bad5aac3ee",
+      "path": "boltons/strutils.py",
+      "project": "vericode-rules-659e6137c6fb4ccdb15e86f9697f88f0"
+    }
+  },
+  "subtract": {
+    "before": {
+      "source_sha256": "5a6397ee3df11670d78a99d52895a3231fa3155b0332944412a5a46ae74852ab",
+      "task_id": "01500233-63b6-4003-896e-90848afcc467",
+      "analysis_id": "f8a943c6-9fac-40f9-96f7-0f4350048689",
+      "seconds": 9.049,
+      "findings": [
+        {
+          "rule": "python:S5632",
+          "line": 332,
+          "message": "Change this code so that it raises an object deriving from BaseException."
+        }
+      ],
+      "revision": "c56acef1e0ff7f40dfa2d5aaf082a03460ca2506",
+      "path": "sympy/tensor/array/ndim_array.py",
+      "project": "vericode-rules-721b2f48192746feb1b03d903250aa48"
+    },
+    "after": {
+      "source_sha256": "976a80eb1654def63a650a05227de0cc473375e30462ac7aedd3a02e9e6d88eb",
+      "task_id": "080915d3-66b9-4efc-8b9b-6535732c73ac",
+      "analysis_id": "39294800-6e08-46c4-93d1-eb785e99f3df",
+      "seconds": 9.552,
+      "findings": [],
+      "revision": "514a00afdd828ba48a7e3f0863ece80c8a401549",
+      "path": "sympy/tensor/array/ndim_array.py",
+      "project": "vericode-rules-1f468bcaf9264c5e8536c56ba81f0bba"
+    }
+  }
+}
