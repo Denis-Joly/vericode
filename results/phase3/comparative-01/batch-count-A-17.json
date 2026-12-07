@@ -1,0 +1,84 @@
+{
+  "case": "batch-count",
+  "strategy": "A",
+  "seed": 17,
+  "status": "failed_acceptance",
+  "started_utc": "2026-12-07T15:19:26.889069+00:00",
+  "active_seconds": 14.713150666997535,
+  "turns": [
+    {
+      "state": "evaluated",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Repair the Python module to satisfy the task. Return only the complete replacement module as Python source. Preserve the public function signature."
+        },
+        {
+          "role": "user",
+          "content": "{\"task\": \"Return the minimum number of fixed-capacity boxes required for n items. n is nonnegative and capacity is positive. Empty orders use zero boxes.\\n\", \"source\": \"def batch_count(n, capacity):\\n    return n // capacity\\n\"}"
+        }
+      ],
+      "completion": {
+        "answer": "```python\ndef batch_count(n, capacity):\n    return n // capacity\n```",
+        "finish_reason": "stop",
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 92,
+          "total_tokens": 110
+        },
+        "seconds": 0.536,
+        "model": "qwen2.5-coder-1.5b-q4km"
+      },
+      "action": "patch",
+      "source": "def batch_count(n, capacity):\n    return n // capacity\n",
+      "feedback": {
+        "status": "failed",
+        "passed": 2,
+        "total": 3,
+        "failures": [
+          {
+            "args": [
+              5,
+              3
+            ],
+            "expected": 2,
+            "observed": "1"
+          }
+        ]
+      }
+    }
+  ],
+  "tokens": {
+    "prompt_tokens": 92,
+    "completion_tokens": 18,
+    "total_tokens": 110
+  },
+  "unknown_usage_calls": 0,
+  "api_cost_usd": 0,
+  "candidate": "def batch_count(n, capacity):\n    return n // capacity\n",
+  "lines_added": 0,
+  "lines_removed": 0,
+  "repair_seconds": 2.2513754579995293,
+  "scores": {
+    "visible": {
+      "passed": 2,
+      "total": 3,
+      "status": "failed",
+      "outcomes": "110"
+    },
+    "hidden": {
+      "passed": 38,
+      "total": 90,
+      "status": "failed",
+      "outcomes": "110010100000111101100000110000101010110100100000111001100000110110101000110000100000111101"
+    }
+  },
+  "sonar_project": "vericode-run-c3acbc3540134d9082f2eb41afb39674",
+  "final_scan": {
+    "source_sha256": "cb54fd571645764cff1c858b6d8a7875f6fbb721f1db335627561bbd45834b80",
+    "task_id": "dfdae328-ddec-4a16-9945-390c8b2709f1",
+    "analysis_id": "ea6a42b1-a22c-4754-842f-38c6c41ee27d",
+    "seconds": 9.466,
+    "findings": []
+  }
+}

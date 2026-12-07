@@ -23,3 +23,11 @@
 **Keep provider and evaluator independent.** A and B share the same local model integration, first prompt and output format. A saved reply is durable before executing untrusted code. A process lock prevents competing writers to the same campaign. Hashes guard the identity of the cases, engine, guest module and standard library on resume. A fixed zero-dollar limit matches the loopback-only provider.
 
 **Retain early submission on visible failure.** The Qwen model chose to submit after receiving a failing example. Keep the event in the data. Treat choices about mandatory retries or stricter stop rules as separate experimental interventions. Freeze the same stopping rule for B and C before comparing them.
+
+## Phase 3 · December 7, 2026
+
+**Freeze P0 after an unsuccessful comparative pilot.** All six runs completed with independent evaluation and eight distinct live analyses. Greedy Qwen submitted one incorrect patch per arm/case; both B and C chose to finish after visible failure. Two purposively chosen controls provide little evidence about performance on the ten-case cohort. Keep the model and stopping rule fixed to obtain a transparent small-model result. Defer a larger campaign or model change until the ten paired outcomes have been reviewed.
+
+**Separate coverage from correctness.** On single-cutoff, S3516 identifies equivalent return branches and indirectly points at duplicate configuration. Count this as indirect and retain the two direct findings separately. A host-side mutation check verifies the actual one-edit policy. No Sonar rule or score determines verified success. Coverage labels were assigned from original source and original findings before any confirmatory generation.
+
+**Pin inputs and analysis settings.** Community Build 26.12.0.136340, SonarScanner CLI 8.0.1.6346, and Python analyzer 5.33 (build 48743) used the built-in Sonar way core profile. The freeze includes a digest of the active settings for its 235 rules. Unique per-run projects isolate analysis history. C exposes normalized findings on each accepted patch; A/B receive zero diagnostic feedback and their final snapshots are measured post hoc.

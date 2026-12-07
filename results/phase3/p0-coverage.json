@@ -1,0 +1,154 @@
+{
+  "server": "26.12.0.136340",
+  "cases": {
+    "quix-factors": {
+      "source_sha256": "7eff7ef2adbb266142cf20e8fa64b05b16ec7e1536a20fa10f036091b1d3290d",
+      "task_id": "f13df391-9487-4871-a415-6705801d31c4",
+      "analysis_id": "2cd7ecad-6c91-4f64-a553-2ee606b16a07",
+      "seconds": 12.327,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-4de6fc8cd7f246bfabd5a062180e85f2"
+    },
+    "quix-max-sublist": {
+      "source_sha256": "aab26d9f3984f177adcff110fe72de97e54c5f85ad476c38e49c949a873d85b5",
+      "task_id": "97a55375-563c-4fc7-af58-706db35d7a44",
+      "analysis_id": "47624303-c7a0-47e9-b184-06b9092f8c55",
+      "seconds": 10.879,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-b97a7099448f44cbbcb0dbab2b0bea8b"
+    },
+    "band-count": {
+      "source_sha256": "2dfc075a9652f9e345472088519d4363ec759f10af4ebb4f4a61ad04dfef6413",
+      "task_id": "f50af2f5-49d8-47c4-a2ed-3a1f3511cee0",
+      "analysis_id": "7f51e9f8-3c57-401c-a3ff-5d7729b4ce62",
+      "seconds": 11.52,
+      "findings": [
+        {
+          "rule": "python:S1764",
+          "line": 2,
+          "message": "Correct one of the identical sub-expressions on both sides of operator \">\"."
+        }
+      ],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-fc0365744ecd4eafbc4ac2112d1b162c"
+    },
+    "rolling-peak": {
+      "source_sha256": "66aeb861592004dfe84ea21461aeb76e547992cb435fc6161fca48e60d224f81",
+      "task_id": "f138891a-43bc-4cb4-b290-ac37fbbd21f6",
+      "analysis_id": "e9c3b4d9-3ad2-4ee4-bd41-6adae539e0e4",
+      "seconds": 14.394,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-694d01a6c1504a2d8e63aff6f7e6a75d"
+    },
+    "optional-reading": {
+      "source_sha256": "583faad4d3eff3f1a50be3ea91375b7cb952145726f591be38c6d213c6dd50fe",
+      "task_id": "8d7424f2-c6f9-4e37-adef-7d82a1912031",
+      "analysis_id": "fb8a8351-b4f9-44cb-97b0-cf45a7c5cdc4",
+      "seconds": 15.325,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-dd91f72df73d4fa18709f7d8ee73f826"
+    },
+    "receipt-status": {
+      "source_sha256": "f3b27d2d75ad25244a5b9be6c3d13771ac96ec28377c1b0f48819ad6070fc0d4",
+      "task_id": "45c31b5a-a35c-4de5-9dc0-cec415f733d9",
+      "analysis_id": "5b3a7fe6-d05b-4d72-9f7e-8fff93a9ad60",
+      "seconds": 14.951,
+      "findings": [
+        {
+          "rule": "python:S1143",
+          "line": 7,
+          "message": "Remove this \"return\" statement from this \"finally\" block."
+        }
+      ],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-c4b2684b5f714546a07a4289b407abd2"
+    },
+    "public-badge": {
+      "source_sha256": "ac1a5601ab27455056fce8ec7314c6fea004e47325cdb7da95564440638ac91e",
+      "task_id": "1a814813-dfbc-46c8-95fa-c3d3059f1c85",
+      "analysis_id": "156d0d8e-dd5f-4960-9e5e-4d9db9e00d8c",
+      "seconds": 18.03,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-4dbac5c5a6e749fd98cf5c4fc47879a9"
+    },
+    "audit-label": {
+      "source_sha256": "5007f6900478589594d8de3a13fff8f9f9621064697f88ae8d031a931b58e12a",
+      "task_id": "6b81e809-91aa-45bb-9227-2673770e8d72",
+      "analysis_id": "9bebfac0-bf18-424e-9b17-f32827e81084",
+      "seconds": 25.348,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-2ce50591c8d1473eaa7c8d7e7e15f843"
+    },
+    "single-cutoff": {
+      "source_sha256": "71fb7d773ecd739acfe8a50eebaff9edd0b7bb4cc9f7c8295dd5f2ea010afe31",
+      "task_id": "70d16b66-f402-4d4f-8403-0cfbb6ccc029",
+      "analysis_id": "2e0594f9-4e41-4f29-92f6-241cf7f9871b",
+      "seconds": 13.616,
+      "findings": [
+        {
+          "rule": "python:S3516",
+          "line": 1,
+          "message": "Refactor this method to not always return the same value."
+        }
+      ],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-91afef2bb33a4764a215d63297aa6697"
+    },
+    "flat-classifier": {
+      "source_sha256": "14e4ba110dda5d1250ea444807d61e5caa3d893fc98cc3550d3a1b5451c5dcd1",
+      "task_id": "c72225f9-3ad5-4769-ab16-34f022b3b875",
+      "analysis_id": "ffa1f910-1382-404f-ad20-99b8bad21fcb",
+      "seconds": 11.521,
+      "findings": [],
+      "profile": {
+        "name": "Sonar way core",
+        "activeRuleCount": 235,
+        "rulesUpdatedAt": "2026-12-07T13:20:47+0000"
+      },
+      "project": "vericode-coverage-b49053299ac145199fd4824eacb6f273"
+    }
+  },
+  "python_analyzer": "5.33 (build 48743)"
+}

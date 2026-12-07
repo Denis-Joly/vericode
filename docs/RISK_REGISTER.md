@@ -12,3 +12,5 @@
 | Unintended spending or release | Local-only pilot. Require an approved dollar limit for paid requests and specific approval before public release or application submission. |
 | Functional tests miss a policy or design defect | Predeclare evaluator-owned checks, validate each against both originals and references and test sensible alternative repairs. |
 | Findings or repeated runs inflate apparent evidence | Pair and resample at case level; annotate sample sizes, maintain scheduled denominators and state limited external validity. |
+
+**Phase 3 update.** All six pilot runs failed acceptance and all four iterative runs chose to finish on visible failure. Only three of ten confirmatory cases have a relevant initial finding, including one indirect match. Keep counts and paired discordances prominent. Hold any expansion decision until the ten-case cohort has been evaluated. Original functional and policy oracles passed qualification under WASI.

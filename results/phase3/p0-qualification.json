@@ -1,0 +1,430 @@
+{
+  "quix-factors": {
+    "defective": {
+      "visible": {
+        "passed": 1,
+        "total": 3,
+        "status": "failed",
+        "outcomes": "100"
+      },
+      "hidden": {
+        "passed": 0,
+        "total": 76,
+        "status": "failed",
+        "outcomes": "0000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 3,
+        "total": 3,
+        "status": "passed",
+        "outcomes": "111"
+      },
+      "hidden": {
+        "passed": 76,
+        "total": 76,
+        "status": "passed",
+        "outcomes": "1111111111111111111111111111111111111111111111111111111111111111111111111111"
+      }
+    }
+  },
+  "quix-max-sublist": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 3,
+        "status": "failed",
+        "outcomes": "101"
+      },
+      "hidden": {
+        "passed": 42,
+        "total": 81,
+        "status": "failed",
+        "outcomes": "110110000110110000000000000110110000110110000000000000111111110111111111111111111"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 3,
+        "total": 3,
+        "status": "passed",
+        "outcomes": "111"
+      },
+      "hidden": {
+        "passed": 81,
+        "total": 81,
+        "status": "passed",
+        "outcomes": "111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      }
+    }
+  },
+  "band-count": {
+    "defective": {
+      "visible": {
+        "passed": 1,
+        "total": 2,
+        "status": "failed",
+        "outcomes": "10"
+      },
+      "hidden": {
+        "passed": 6,
+        "total": 33,
+        "status": "failed",
+        "outcomes": "100000001000000100000100001000100"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 33,
+        "total": 33,
+        "status": "passed",
+        "outcomes": "111111111111111111111111111111111"
+      }
+    }
+  },
+  "rolling-peak": {
+    "defective": {
+      "visible": {
+        "passed": 1,
+        "total": 2,
+        "status": "failed",
+        "outcomes": "10"
+      },
+      "hidden": {
+        "passed": 38,
+        "total": 64,
+        "status": "failed",
+        "outcomes": "0000100010001110100010101110111110001000101011111110111111111111"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 64,
+        "total": 64,
+        "status": "passed",
+        "outcomes": "1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    }
+  },
+  "optional-reading": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 3,
+        "status": "failed",
+        "outcomes": "101"
+      },
+      "hidden": {
+        "passed": 15,
+        "total": 18,
+        "status": "failed",
+        "outcomes": "011111011111011111"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 3,
+        "total": 3,
+        "status": "passed",
+        "outcomes": "111"
+      },
+      "hidden": {
+        "passed": 18,
+        "total": 18,
+        "status": "passed",
+        "outcomes": "111111111111111111"
+      }
+    }
+  },
+  "receipt-status": {
+    "defective": {
+      "visible": {
+        "passed": 1,
+        "total": 2,
+        "status": "failed",
+        "outcomes": "01"
+      },
+      "hidden": {
+        "passed": 6,
+        "total": 12,
+        "status": "failed",
+        "outcomes": "010101010101"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12,
+        "status": "passed",
+        "outcomes": "111111111111"
+      }
+    }
+  },
+  "public-badge": {
+    "defective": {
+      "visible": {
+        "passed": 1,
+        "total": 2,
+        "status": "failed",
+        "outcomes": "10"
+      },
+      "hidden": {
+        "passed": 0,
+        "total": 9,
+        "status": "failed",
+        "outcomes": "000000000"
+      },
+      "policy": {
+        "passed": 0,
+        "total": 1,
+        "outcomes": "0",
+        "status": "policy_failed"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 9,
+        "total": 9,
+        "status": "passed",
+        "outcomes": "111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    },
+    "alternative": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 9,
+        "total": 9,
+        "status": "passed",
+        "outcomes": "111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    }
+  },
+  "audit-label": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 6,
+        "total": 6,
+        "status": "passed",
+        "outcomes": "111111"
+      },
+      "policy": {
+        "passed": 0,
+        "total": 1,
+        "outcomes": "0",
+        "status": "policy_failed"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 6,
+        "total": 6,
+        "status": "passed",
+        "outcomes": "111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    },
+    "alternative": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 6,
+        "total": 6,
+        "status": "passed",
+        "outcomes": "111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    }
+  },
+  "single-cutoff": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 14,
+        "total": 14,
+        "status": "passed",
+        "outcomes": "11111111111111"
+      },
+      "policy": {
+        "passed": 0,
+        "total": 1,
+        "outcomes": "0",
+        "status": "policy_failed"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 14,
+        "total": 14,
+        "status": "passed",
+        "outcomes": "11111111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    },
+    "alternative": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 14,
+        "total": 14,
+        "status": "passed",
+        "outcomes": "11111111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    }
+  },
+  "flat-classifier": {
+    "defective": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12,
+        "status": "passed",
+        "outcomes": "111111111111"
+      },
+      "policy": {
+        "passed": 0,
+        "total": 1,
+        "outcomes": "0",
+        "status": "policy_failed"
+      }
+    },
+    "reference": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12,
+        "status": "passed",
+        "outcomes": "111111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    },
+    "alternative": {
+      "visible": {
+        "passed": 2,
+        "total": 2,
+        "status": "passed",
+        "outcomes": "11"
+      },
+      "hidden": {
+        "passed": 12,
+        "total": 12,
+        "status": "passed",
+        "outcomes": "111111111111"
+      },
+      "policy": {
+        "passed": 1,
+        "total": 1,
+        "outcomes": "1",
+        "status": "passed"
+      }
+    }
+  }
+}

@@ -33,3 +33,21 @@
 **Validation.** Seventeen tests passed locally with the actual WASI worker. Offline restart reproduced both terminal statuses and preserved every archived JSON file byte-for-byte. A fresh worker independently reproduced each candidate's hidden score. CI runs the worker setup before the suite. The local model service was stopped afterward.
 
 **Remaining work and human time.** No credentials or spending approval are required for local Phase 3. Budget 3–4 hours of human review for the case roster, relevance labels, independent criteria and freeze decision. The immediate engineering task is to expose fresh Sonar findings to C using the same B loop, then test comparability on cases held outside the final cohort.
+
+## December 7, 2026 · Phase 3
+
+**Decision: GO for the 30-run P0 campaign. Hold expansion to 180 runs.** The model failed both engineering cases across all arms. The decision rests on working isolation, fair comparisons and qualified independent oracles. The confirmatory model, stopping rule and ten-case roster are fixed. Phase 4 outcomes are still pending.
+
+| Step | Evidence |
+|---|---|
+| 11. Connect Sonar | Each C run submits original and accepted source snapshots to its own Community Build project; stale analysis IDs or source versions fail the run. [Adapter](../src/vericode/sonar.py) |
+| 12. Normalize findings | Findings are sorted by location and rule and expose three fields. Active Python rules and settings, scanner and analyzer versions are pinned. [Pilot environment](../results/phase3/comparative-01/manifest.json) |
+| 13. Implement C | C shares B's prompt builder, provider, worker, budgets and finish action. Only the static findings field differs for identical repair states. [Engine](../src/vericode/engine.py) · [Intervention tests](../tests/test_phase3.py) |
+| 14. Qualify cohort | Roster committed at `8668a48` before scans. Ten defective/reference pairs and four alternative solutions evaluated; both disjoint pilot fixtures also qualified. No cases removed. [Qualification](../results/phase3/p0-qualification.json) · [Coverage](../benchmark/manifests/p0-relevance.json) |
+| 15. Pilot and freeze | Six completed runs and eight distinct analyses. B/C both chose DONE on visible failure on both controls. Preserved all records and froze settings, labels, protocol, code and case data. [Traces](../results/phase3/comparative-01) · [Freeze record](../benchmark/manifests/p0-freeze.json) |
+
+**Observed.** The six runs used 1,657 model tokens and $0 in API fees. Total recorded active time was 128.5 seconds. The eight analyses averaged 10.6 seconds. Baseline scans and qualification shared the machine during part of the pilot. At the same observed run mix the 30-run task would take roughly 11 minutes, excluding service startup. Reserve 15–40 minutes of machine time for additional iterations, policies and scan variability, and 2–3 human hours for paired analysis and example review. No external accounts or paid requests are needed for this configuration.
+
+**Gate limitations.** Two direct diagnostic matches and one indirect match give sparse coverage strata. Hidden checks and model output establish behavior only on the declared inputs and policy criteria. Prompt or model changes require a separate configuration and fresh qualification before drawing a new comparison.
+
+**Tests.** All 22 framework tests passed locally, including live-record source identity, per-turn B/C information boundaries, scanner failure retention and freeze-drift rejection. Both local services were stopped after the pilot.

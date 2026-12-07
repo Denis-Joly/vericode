@@ -1,0 +1,87 @@
+{
+  "quix-factors": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "7eff7ef2adbb266142cf20e8fa64b05b16ec7e1536a20fa10f036091b1d3290d"
+  },
+  "quix-max-sublist": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "aab26d9f3984f177adcff110fe72de97e54c5f85ad476c38e49c949a873d85b5"
+  },
+  "band-count": {
+    "relevant": true,
+    "relation": "direct",
+    "reason": "The self-comparison is exactly the broken upper bound.",
+    "findings": [
+      {
+        "rule": "python:S1764",
+        "line": 2
+      }
+    ],
+    "source_sha256": "2dfc075a9652f9e345472088519d4363ec759f10af4ebb4f4a61ad04dfef6413"
+  },
+  "rolling-peak": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "66aeb861592004dfe84ea21461aeb76e547992cb435fc6161fca48e60d224f81"
+  },
+  "optional-reading": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "583faad4d3eff3f1a50be3ea91375b7cb952145726f591be38c6d213c6dd50fe"
+  },
+  "receipt-status": {
+    "relevant": true,
+    "relation": "direct",
+    "reason": "The finding identifies the finally return that masks both lookup outcomes.",
+    "findings": [
+      {
+        "rule": "python:S1143",
+        "line": 7
+      }
+    ],
+    "source_sha256": "f3b27d2d75ad25244a5b9be6c3d13771ac96ec28377c1b0f48819ad6070fc0d4"
+  },
+  "public-badge": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "ac1a5601ab27455056fce8ec7314c6fea004e47325cdb7da95564440638ac91e"
+  },
+  "audit-label": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "5007f6900478589594d8de3a13fff8f9f9621064697f88ae8d031a931b58e12a"
+  },
+  "single-cutoff": {
+    "relevant": true,
+    "relation": "indirect",
+    "reason": "The rule identifies equivalent returns across the two channels. Consolidating them removes the duplicated cutoff; the rule does not test single-edit behavior.",
+    "findings": [
+      {
+        "rule": "python:S3516",
+        "line": 1
+      }
+    ],
+    "source_sha256": "71fb7d773ecd739acfe8a50eebaff9edd0b7bb4cc9f7c8295dd5f2ea010afe31"
+  },
+  "flat-classifier": {
+    "relevant": false,
+    "relation": "absent",
+    "reason": "No unresolved finding on the defective source.",
+    "findings": [],
+    "source_sha256": "14e4ba110dda5d1250ea444807d61e5caa3d893fc98cc3550d3a1b5451c5dcd1"
+  }
+}

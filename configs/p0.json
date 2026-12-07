@@ -33,5 +33,20 @@
     "fuel": 6000000000
   },
   "schedule_seed": 1207,
-  "kind": "confirmatory"
+  "kind": "confirmatory",
+  "sonar_environment": {
+    "server": "26.12.0.136340",
+    "python_analyzer": "5.33 (build 48743)",
+    "profile": "Sonar way core",
+    "active_rules": 235,
+    "rules_sha256": "869a0aa569bc4cd19d32a7e7912e05524e7622422bc9008d51bfef60a7bd0bfa",
+    "scanner_cli": "8.0.1.6346"
+  },
+  "model_environment": {
+    "build": "b7400-0759b09c9",
+    "context": 2048,
+    "slots": 4,
+    "chat_template_sha256": "d5495a1e5db0611132a97e46a65dbb64a642a499421228b9c8b93229097fa9a4"
+  },
+  "freeze": "benchmark/manifests/p0-freeze.json"
 }

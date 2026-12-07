@@ -2,11 +2,17 @@
 
 **Static Analysis-Guided Agentic Code Repair**
 
-Can a repair agent use SonarQube findings to produce more correct patches at a reasonable cost? VeriCode measures correctness with evaluator-owned checks. The proposed experiment compares test-guided repair with the same workflow plus fresh static diagnostics. A one-shot repair is the secondary baseline.
+Can a repair agent use SonarQube findings to produce more correct patches at a reasonable cost? VeriCode measures correctness with evaluator-owned checks. The experiment compares test-guided repair with the same workflow plus fresh static diagnostics. A one-shot repair is the secondary baseline.
+
+### Phase 3 status
+
+All three strategies ran on two engineering cases excluded from the final cohort. Each arm verified **0 of 2 repairs**. On interval overlap, Sonar correctly flagged a self-comparison and then accepted an incorrect revision without findings. On box counting, it reported no findings on either snapshot. Both iterative arms finished after the first patch despite a failing visible example. This pilot supports a matched experiment and exposes a risk that the small model may solve too few tasks to distinguish the strategies. [Six pilot records](results/phase3/comparative-01) · [Protocol](docs/RESEARCH_PROTOCOL.md)
+
+The frozen cohort contains ten qualified cases, including two public QuixBugs algorithms and eight original tasks. Three originals pass their functional examples while failing an independent privacy or maintainability criterion. Three cases have a relevant initial finding; seven have none. The local 30-run confirmatory campaign is ready for Phase 4. [Qualification](results/phase3/p0-qualification.json) · [Coverage labels](benchmark/manifests/p0-relevance.json) · [Freeze](benchmark/manifests/p0-freeze.json)
 
 ### What the first pilot found
 
-A local Qwen model used a Sonar finding to revise an interval-overlap predicate. SonarQube reported zero findings on the patch. The patch still failed 126 of 784 held-out input pairs, exactly as many as the original. The hand-written reference passed all 784. The model changed a self-comparison to a condition guaranteed by the input contract. This one positive-control case establishes a working measurement loop. The strategy comparison is pending. [Run record](results/pilot/attempt-01.json) · [Feasibility report](docs/TECHNICAL_REPORT.md)
+A local Qwen model used a Sonar finding to revise an interval-overlap predicate. SonarQube reported zero findings on the patch. The patch still failed 126 of 784 held-out input pairs, exactly as many as the original. The hand-written reference passed all 784. The model changed a self-comparison to a condition guaranteed by the input contract. This one positive-control case establishes a working measurement loop. The ten-case confirmatory comparison is frozen. [Run record](results/pilot/attempt-01.json) · [Feasibility report](docs/TECHNICAL_REPORT.md)
 
 | Source | Visible examples passed | Hidden input pairs passed | Open findings |
 |---|---:|---:|---:|
@@ -70,3 +76,15 @@ Each invocation creates a unique local Sonar project and a new JSON result under
 ### Design and status
 
 In the Phase 1 diagnostic pilot, the provider receives the task, defective function, visible examples and normalized findings. Its only edit is a bounded return expression. SonarScanner submits each source revision to Community Build; the harness waits for completion and checks source identity before consuming findings. A separate evaluator uses a set-intersection oracle. The official MCP server was reviewed; the implemented integration uses SonarScanner CLI and the Web API. [Protocol](docs/RESEARCH_PROTOCOL.md) · [Architecture decisions](docs/DECISION_LOG.md) · [Five-day plan](docs/PROJECT_PLAN.md) · [Progress](docs/PROGRESS.md) · [Job alignment](docs/SONAR_JOB_ALIGNMENT.md)
+
+### Reproduce Phase 3
+
+After downloading the model, scanner and WASI worker as above, start the model and private SonarQube in their respective terminals. In a third terminal with `JAVA_HOME` set to JDK 21, run the pilot in a new directory. The credential wrapper issues and revokes a temporary token. Source code submitted to Sonar stays on loopback.
+
+```sh
+mkdir -p .local/reproduction
+PYTHONPATH=src .venv/bin/python -m vericode.benchmark qualify --config configs/p0.json --output .local/reproduction/qualification.json
+.venv/bin/python scripts/with-sonar.py campaign --config configs/phase3-pilot.json --output .local/reproduction/comparative
+```
+
+Use `configs/p0.json` for the separate confirmatory campaign. Its startup checks the frozen cases, engine, runtime, model, Sonar profile, protocol and qualification evidence. Historical result manifests describe the code used at the time. Use commit `da73e9e` for the original Phase 3 pilot engine and `49174d5` for Phase 2.

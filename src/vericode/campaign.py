@@ -1,4 +1,4 @@
-"""Run or resume the Phase 2 engineering smoke campaign from the checkout root."""
+"""Run or resume a configured repair campaign from the checkout root."""
 import argparse
 import datetime as dt
 import fcntl
@@ -63,6 +63,9 @@ def manifest(config: dict) -> dict:
         alternate = base / "evaluation/alternative.py"
         if alternate.exists():
             files.append(alternate)
+    if config.get("freeze"):
+        runtime_modules = {"campaign", "engine", "execution", "wasi_worker", "provider", "fixture", "acceptance", "sonar", "__init__"}
+        files = [p for p in files if p.parent != Path(__file__).parent or p.stem in runtime_modules]
     lib = RUNTIME / "lib"
     library_hash = hashlib.sha256()
     for module in sorted(p for p in lib.rglob("*") if p.is_file()):
@@ -93,10 +96,13 @@ def run_case(path: Path, case: str, strategy: str, seed: int, config: dict,
         account(run)
         write_record(path, run)
 
+    if run["status"] == "awaiting_evaluation":
+        run.setdefault("repair_seconds", run["active_seconds"])
     base = ROOT / "benchmark/cases" / case
     context = public_context(base / "public")
     entrypoint = config["cases"][case]
     limits = config["worker"]
+
     def analyze(source: str) -> dict:
         if "sonar_project" not in run:
             run["sonar_project"] = "vericode-run-" + uuid.uuid4().hex
@@ -130,12 +136,30 @@ def run_case(path: Path, case: str, strategy: str, seed: int, config: dict,
     return run["status"]
 
 
+def frozen_settings(inputs: dict) -> dict:
+    # Record the host OS and Python patch version per run; pin the guest and evaluated code.
+    return {k: v for k, v in inputs.items() if k not in ("python", "platform")}
+
+
+def check_freeze(inputs: dict) -> None:
+    path = inputs["config"].get("freeze")
+    if inputs["config"].get("kind") == "confirmatory" and not path:
+        raise ValueError("Confirmatory campaigns require a freeze record")
+    if path:
+        lock = json.loads((ROOT / path).read_text())
+        if frozen_settings(inputs) != lock["settings"]:
+            raise ValueError("Inputs differ from the frozen benchmark")
+        if any(digest(ROOT / name) != expected for name, expected in lock["evidence"].items()):
+            raise ValueError("Protocol or qualification evidence differs from the freeze record")
+
+
 def campaign(config: dict, directory: Path) -> dict[str, str]:
     provider = LocalProvider(config)
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         frozen = manifest(config)
+        check_freeze(frozen)
         path = directory / "manifest.json"
         existing = json.loads(path.read_text()) if path.exists() else None
         if existing and existing["inputs"] != frozen:
@@ -160,6 +184,8 @@ def campaign(config: dict, directory: Path) -> dict[str, str]:
             needs_model = saved.get("status", "running") == "running" and not uncertain_request
             if needs_model and not live_checked:
                 observed = model_environment(config)
+                if config.get("model_environment", observed) != observed:
+                    raise ValueError("Model environment differs from the frozen configuration")
                 if observed["context"] < config["context_tokens"]:
                     raise ValueError("Configured context exceeds server capacity")
                 if existing and existing["model_environment"] != observed:
