@@ -2,18 +2,18 @@
 
 **When does a SonarQube warning help an LLM repair Python code?**
 
-**[Read the one-page research brief](output/pdf/upstream-repair-brief.pdf)** · [Inspect a NetworkX patch](results/upstream-agent/review-01/networkx-raw.json) · [See its upstream test results](experiments/upstream/agent/RESULTS.md#networkx)
+**[Read the one-page research brief](output/pdf/upstream-repair-brief.pdf)** · [Full seven-project study (PDF)](output/pdf/upstream-repair-study.pdf) · [Inspect a NetworkX patch](results/upstream-agent/review-01/networkx-raw.json) · [See its upstream test results](experiments/upstream/agent/RESULTS.md#networkx)
 
 | Experiment | What counted as a repair? | Result |
 |---|---|---|
-| **Single attempt** on seven historical bugs from seven projects, selected for a relevant warning | Extracted code passed the entire selected upstream test group | Tests alone **2/7**, tests + raw warning **4/7**, tests + explained warning **3/7**. Both raw-warning gains came from the same generator-termination rule. Requiring a correctly formatted response as well gave **2/7, 3/7, 3/7**. [Case results](experiments/upstream/rules/README.md) |
-| **Iterative repair** on ten benchmark cases, with up to three model calls and fresh scans in the Sonar arm | The patch met the case’s independent acceptance checks, including privacy or maintainability where applicable | Tests alone **7/10**, tests + live Sonar **6/10**. One case accounted for the difference. [Pilot report](docs/TECHNICAL_REPORT.md) |
+| **Single attempt** on seven historical bugs from seven projects, selected for a relevant warning. Each model prompt included a source excerpt and a failing-test summary. | Extracted code passed the entire selected upstream test group | Failing-test summary alone **2/7**, with a raw warning **4/7**, with an explained warning **3/7**. Both raw-warning gains came from the same generator-termination rule. Requiring a correctly formatted response as well gave **2/7, 3/7, 3/7**. [Case results](experiments/upstream/rules/README.md) |
+| **Iterative repair** on ten benchmark cases. The model received the task and source, then visible-test results after each patch to guide revisions, with up to three calls. | The patch met the case’s independent acceptance checks, including privacy or maintainability where applicable | Visible-test feedback alone **7/10**, with fresh Sonar findings **6/10**. One case accounted for the difference. [Pilot report](docs/TECHNICAL_REPORT.md) |
 
 On NetworkX, the raw warning identified a one-line fix that matched the maintainer’s module and passed all 16 traversal tests. Adding an explanation also fixed the empty-graph symptom, but the patch deleted setup used by every other test. Only 1/16 passed. [Maintainer’s change](https://github.com/networkx/networkx/commit/7c016c49a8e5f9f5bf46406633ed27f5c74ae768) · [Patch diffs and native test traces](results/upstream-agent/review-01/evaluation.json)
 
 ## Iterative repair pilot
 
-**Test-guided repair (B) verified 7 of 10 cases. Adding fresh SonarQube findings (C) verified 6 of 10.** Both repaired six cases and both failed three. On the remaining case, B consolidated a duplicated threshold. C kept the duplication through three warnings. All 30 scheduled runs completed, including the one-shot baseline (A), which verified 7/10. Independent replay reproduced every final score.
+**Test-guided repair (B) verified 7 of 10 cases. Adding fresh SonarQube findings (C) verified 6 of 10.** Both repaired six cases and both failed three. On the remaining case, B consolidated a duplicated threshold. C kept the duplication after seeing the same warning on all three turns. All 30 scheduled runs completed, including the one-shot baseline (A), which verified 7/10. Independent replay reproduced every final score.
 
 | Across the same ten cases | B · Tests | C · Tests + Sonar |
 |---|---:|---:|
@@ -33,7 +33,7 @@ Both final patches for `single-cutoff` passed all 16 functional checks. The task
 | `def is_large(channel, units):`<br>　`return units >= 12` | `def is_large(channel, units):`<br>　`if channel == "desk":`<br>　　　`return units >= 12`<br>　`return units >= 12` |
 | One threshold. Changing 12 to 15 updates both channels. | Two thresholds. C submitted the same source on all three turns. |
 
-Sonar reported `python:S3516` on line 1 each time. Its message was “Refactor this method to not always return the same value.” In this function the two branches compute the same comparison. The boolean result itself varies with the input. The independent evaluator counted threshold declarations and, for a single declaration, changed the threshold and exercised both channels. Both strategies verified the other two cases with direct warnings, `band-count` and `receipt-status`. [B transcript](results/phase4/p0-01/single-cutoff-B-17.json) · [C transcript](results/phase4/p0-01/single-cutoff-C-17.json) · [Acceptance code](src/vericode/acceptance.py)
+Sonar reported `python:S3516` on line 1 each time. Its message was “Refactor this method to not always return the same value.” S3516 flagged equivalent branch returns, an indirect clue to the duplicated threshold. The boolean result still varies with the input. The independent evaluator required one integer literal for the cutoff, changed it from 12 to 15 and checked both channels. Both strategies verified the two cases with direct warnings, `band-count` and `receipt-status`. [B transcript](results/phase4/p0-01/single-cutoff-B-17.json) · [C transcript](results/phase4/p0-01/single-cutoff-C-17.json) · [Acceptance code](src/vericode/acceptance.py)
 
 ## Reproduce the Phase 4 comparison
 
