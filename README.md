@@ -1,10 +1,17 @@
 # VeriCode
 
-**Static Analysis-Guided Agentic Code Repair**
+**When does a SonarQube warning help an LLM repair Python code?**
 
-Can fresh static analysis help an agent repair code? VeriCode gives a local language model up to three turns to fix a Python function. It compares test feedback with the same workflow plus SonarQube findings. A separate evaluator checks behavior and, where applicable, privacy or maintainability.
+**[Read the one-page research brief](output/pdf/upstream-repair-brief.pdf)** · [Inspect a NetworkX patch](results/upstream-agent/review-01/networkx-raw.json) · [See its upstream test results](experiments/upstream/agent/RESULTS.md#networkx)
 
-## What the experiment found
+| Experiment | What counted as a repair? | Result |
+|---|---|---|
+| **Single attempt** on seven historical bugs from seven projects, selected for a relevant warning | Extracted code passed the entire selected upstream test group | Tests alone **2/7**, tests + raw warning **4/7**, tests + explained warning **3/7**. Both raw-warning gains came from the same generator-termination rule. Requiring a correctly formatted response as well gave **2/7, 3/7, 3/7**. [Case results](experiments/upstream/rules/README.md) |
+| **Iterative repair** on ten benchmark cases, with up to three model calls and fresh scans in the Sonar arm | The patch met the case’s independent acceptance checks, including privacy or maintainability where applicable | Tests alone **7/10**, tests + live Sonar **6/10**. One case accounted for the difference. [Pilot report](docs/TECHNICAL_REPORT.md) |
+
+On NetworkX, the raw warning identified a one-line fix that matched the maintainer’s module and passed all 16 traversal tests. Adding an explanation also fixed the empty-graph symptom, but the patch deleted setup used by every other test. Only 1/16 passed. [Maintainer’s change](https://github.com/networkx/networkx/commit/7c016c49a8e5f9f5bf46406633ed27f5c74ae768) · [Patch diffs and native test traces](results/upstream-agent/review-01/evaluation.json)
+
+## Iterative repair pilot
 
 **Test-guided repair (B) verified 7 of 10 cases. Adding fresh SonarQube findings (C) verified 6 of 10.** Both repaired six cases and both failed three. On the remaining case, B consolidated a duplicated threshold. C kept the duplication through three warnings. All 30 scheduled runs completed, including the one-shot baseline (A), which verified 7/10. Independent replay reproduced every final score.
 
@@ -72,5 +79,3 @@ The wrapper issues a temporary token for the dedicated local SonarQube instance 
 - [Two upstream bug qualifications with maintainer fixes, original tests, and Sonar findings](experiments/upstream/README.md)
 
 Original project code and fixtures use the [MIT license](LICENSE). The two adapted QuixBugs cases retain their [upstream notice](benchmark/licenses/QuixBugs-MIT.txt) and identify their source revision in the case metadata. Model weights, third-party runtimes and Sonar distributions are downloaded separately.
-
-The seven-project upstream repair study scores patch formatting separately from tested code. Raw warnings produced four complete repairs after extraction, explained warnings three, and tests alone two. The two raw-warning gains arose on generator termination. Three new rules yielded the same behavioral result under each condition. [Research report, brief and reproducible figures](experiments/upstream/rules/README.md)
