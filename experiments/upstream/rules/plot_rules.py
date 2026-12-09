@@ -6,12 +6,11 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent/"extension"))
-from figures import ARM_COLORS, GREY, INK, ORANGE, TEAL, frame, save
+from figures import GREY, ORANGE, TEAL, save
 
 ROOT = HERE.parents[2]
 RECORDS = ROOT/"results/upstream-agent/review-03"
@@ -19,7 +18,6 @@ read = lambda p: json.loads(p.read_text())
 summary = read(RECORDS/"summary.json")
 rows = {(r["case"],r["arm"]):r for r in summary["rows"]}
 ARMS = ["tests","raw","explained"]
-LABELS = ["Tests only","Raw warning","Explained"]
 OLD = ["networkx","cpython","more-itertools","pypdf"]
 NEW = ["tree","exports","subtract"]
 
@@ -57,52 +55,70 @@ def outcomes():
     save(fig,"04-rule-outcomes")
 
 
+def grouped_counts(labels, series, *, ylabel, tick_max, headroom):
+    """Draw a single-column count comparison with a shared grayscale legend."""
+    fig, ax = plt.subplots(figsize=(3.35, 2.02))
+    fig.subplots_adjust(left=.15, right=.98, bottom=.20, top=.82)
+
+    bar_width = .24
+    for index, ((name, values), shade) in enumerate(zip(series, ("white", "0.64", "0.15"), strict=True)):
+        centers = [x + (index - 1) * bar_width for x in range(len(labels))]
+        bars = ax.bar(centers, values, width=bar_width, label=name,
+                      color=shade, edgecolor="0.15", linewidth=.55)
+        ax.bar_label(bars, padding=1.5, fontsize=7.8, color="0.10")
+
+    ax.set_xlim(-.52, len(labels) - .48)
+    ax.set_ylim(0, tick_max + headroom)
+    ax.set_xticks(range(len(labels)), labels)
+    ax.set_yticks(range(tick_max + 1))
+    ax.set_ylabel(ylabel, fontsize=8.5, color="0.10")
+    ax.tick_params(axis="both", labelsize=8, colors="0.10", width=.5, length=2.5)
+    ax.tick_params(axis="x", length=0, pad=4)
+    for spine in ax.spines.values():
+        spine.set_color("0.30")
+        spine.set_linewidth(.5)
+    fig.legend(loc="upper center", bbox_to_anchor=(.51, .99), ncol=3,
+               frameon=False, fontsize=7.8, columnspacing=.85,
+               handlelength=1.0, handletextpad=.36, labelcolor="0.10")
+    return fig
+
+
 def endpoints():
-    fig,axes=plt.subplots(1,2,figsize=(8.3,3.28),gridspec_kw={"width_ratios":[1.20,1]})
-    fig.subplots_adjust(left=.20,right=.99,top=.77,bottom=.18,wspace=.48)
-    data=summary["all_cases"]
-    for ax,(letter,title,keys,labels) in zip(axes,[
-        ("a","Format and upstream tests",["format_ok","target_pass","group_pass"],
-         ["Conforming reply","Reported target passes","Whole group passes"]),
-        ("b","Complete repairs",["group_pass","strict_success"],["Code recovered","Strict format required"])]):
-        header(ax,letter,title)
-        for i,k in enumerate(keys):
-            for j,arm in enumerate(ARMS):
-                y=i+(j-1)*.22
-                n=data[arm][k]
-                ax.hlines(y,0,n,color=ARM_COLORS[j],alpha=.36,lw=1.4)
-                ax.scatter(n,y,s=29,marker=["o","s","D"][j],color=ARM_COLORS[j],zorder=2)
-                ax.annotate(str(n),(n,y),xytext=(6,0),textcoords="offset points",va="center",fontsize=8.3)
-        ax.set_yticks(range(len(keys)),labels,fontsize=8.2)
-        ax.set_xlim(0,7.9);ax.set_ylim(len(keys)-.48,-.46);ax.set_xticks([0,2,4,6,7])
-        ax.set_xlabel("Projects (out of seven)",fontsize=8.5);frame(ax)
-        ax.spines["left"].set_visible(False);ax.tick_params(axis="y",length=0)
-    handles=[Line2D([],[],ls="",marker=m,color=c,label=l) for m,c,l in zip(["o","s","D"],ARM_COLORS,LABELS)]
-    fig.legend(handles=handles,loc="upper center",bbox_to_anchor=(.55,.985),frameon=False,ncol=3,fontsize=8.5)
-    save(fig,"05-format-and-behavior")
+    metrics = [
+        ("format_ok", "Response\nformat"),
+        ("target_pass", "Target\ntest"),
+        ("group_pass", "Whole\ngroup"),
+        ("strict_success", "Format +\ngroup"),
+    ]
+    data = summary["all_cases"]
+    series = []
+    for arm, name in (("tests", "Baseline"), ("raw", "Raw warning"), ("explained", "Explained warning")):
+        series.append((name, [data[arm][key] for key, _ in metrics]))
+    projects = len({row["case"] for row in summary["rows"]})
+    fig = grouped_counts([label for _, label in metrics], series,
+                         ylabel=f"Projects (of {projects})", tick_max=projects, headroom=.9)
+    save(fig, "05-format-and-behavior")
 
 
 def rescans():
-    ev=read(RECORDS/"evaluation.json")["cases"]
-    scans=read(HERE/"scans.json")
-    post=read(RECORDS/"post-scans.json")["scans_by_sha256"]
-    fig,axes=plt.subplots(1,3,figsize=(8.25,3.1),sharey=True)
-    fig.subplots_adjust(left=.11,right=.975,top=.71,bottom=.27,wspace=.30)
-    for ax,case,letter in zip(axes,NEW,"abc"):
-        spec=rows[case,"raw"]
-        rule="python:"+spec["rule"]
-        codes=[scans[case]["before"],post[ev[case]["raw"]["source_sha256"]],scans[case]["after"]]
-        counts=[sum(f["rule"]==rule for f in item["findings"]) for item in codes]
-        header(ax,letter,spec["project"]+" · "+spec["rule"])
-        ax.bar(range(3),counts,width=.55,color=["#8b999e",ARM_COLORS[1],TEAL])
-        for i,n in enumerate(counts):
-            ax.text(i,n+.05,str(n),ha="center",fontsize=9,weight="bold")
-        ax.set_ylim(0,2.45);ax.set_yticks([0,1,2]);ax.set_xlim(-.58,2.58)
-        ax.set_xticks(range(3),["Parent","Raw","Fix"],fontsize=8.4);frame(ax)
-        ax.text(.5,-.33,f"Raw patch: {spec['passed']}/{spec['total']} tests",transform=ax.transAxes,
-                ha="center",fontsize=9,color=TEAL if spec["group_pass"] else ORANGE,weight="bold")
-    axes[0].set_ylabel("Target-rule findings",fontsize=9)
-    save(fig,"06-post-repair-findings")
+    candidates = read(RECORDS / "evaluation.json")["cases"]
+    controls = read(HERE / "scans.json")
+    rescanned = read(RECORDS / "post-scans.json")["scans_by_sha256"]
+    labels = []
+    series = [("Buggy parent", []), ("Raw patch", []), ("Maintainer fix", [])]
+    for case in NEW:
+        result = rows[case, "raw"]
+        labels.append(f"{result['project']}\n{result['rule']} · {result['passed']}/{result['total']}")
+        rule = "python:" + result["rule"]
+        digest = candidates[case]["raw"]["source_sha256"]
+        scans = (controls[case]["before"], rescanned[digest], controls[case]["after"])
+        for (_, counts), scan in zip(series, scans, strict=True):
+            counts.append(sum(finding["rule"] == rule for finding in scan["findings"]))
+
+    highest_count = max(max(counts) for _, counts in series)
+    fig = grouped_counts(labels, series, ylabel="Selected-rule findings",
+                         tick_max=highest_count, headroom=.45)
+    save(fig, "06-post-repair-findings")
 
 
 if __name__ == "__main__":

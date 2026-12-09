@@ -1,6 +1,6 @@
 # Raw Sonar warnings across four upstream projects
 
-**The lead did not replicate.** In the new pair, tests alone passed 0/2 complete upstream test groups, raw warnings passed 0/2, and explained warnings passed 1/2. Across both cohorts the corresponding results were 1/4, 2/4 and 2/4. Each project carries equal weight. [Updated seven-project report and brief](../rules/README.md)
+**The lead did not replicate.** In the new pair, tests alone passed 0/2 complete upstream test groups, raw warnings passed 0/2, and explained warnings passed 1/2. Across both cohorts the corresponding results were 1/4, 2/4 and 2/4. Each project carries equal weight. [Full seven-project report (PDF)](../../../output/pdf/upstream-repair-study.pdf)
 
 | New project | Parent | Tests alone | Tests + raw | Tests + explained | Maintainer |
 |---|---:|---:|---:|---:|---:|
@@ -31,12 +31,12 @@ git clone --mirror https://github.com/py-pdf/pypdf.git .local/upstream-mirrors/p
 
 To generate new responses, start the project's pinned loopback model and use `run.py generate --trees .local/extension-inputs --records .local/new-upstream-run`. The recorded campaign has six model calls at seed 17. It was run after the protocol freeze at commit `045fd21`. The archived official responses are immutable inputs to the offline replay. [Actual prompts, replies and schedule](../../../results/upstream-agent/review-02/manifest.json) · [Project model setup](../../../README.md#reproduce-the-phase-4-comparison)
 
-## Rebuild the reports
+## Rebuild the report
 
-The figures use Matplotlib 3.10.8. The current reports incorporate the third cohort. Build the current charts using the instructions in the [seven-project study](../rules/README.md#reproduce) before compiling the report sources. The reports use Typst 0.15, STIX Two Text and Helvetica Neue. Run from the repository root, with Matplotlib available to the selected Python interpreter. The generated vector artwork and printed documents are included. Source excerpts in the response archives retain their upstream licenses. [more-itertools license](licenses/more-itertools.txt) · [PyPDF2 license](licenses/pypdf.txt)
+The report covers all three cohorts. Run these commands from the repository root with Matplotlib 3.10.8, Typst 0.15, Libertinus Serif and Helvetica Neue installed. The two plotting scripts regenerate the archived figures for the four-project and seven-project analyses. Source excerpts in the response archives retain their upstream licenses. [more-itertools license](licenses/more-itertools.txt) · [PyPDF2 license](licenses/pypdf.txt)
 
 ```sh
 python experiments/upstream/extension/figures.py
+python experiments/upstream/rules/plot_rules.py
 typst compile --root . experiments/upstream/extension/report/article.typ output/pdf/upstream-repair-study.pdf
-typst compile --root . experiments/upstream/extension/report/brief.typ output/pdf/upstream-repair-brief.pdf
 ```

@@ -2,7 +2,7 @@
 
 **When does a SonarQube warning help an LLM repair Python code?**
 
-**[Read the one-page research brief](output/pdf/upstream-repair-brief.pdf)** · [Full seven-project study (PDF)](output/pdf/upstream-repair-study.pdf) · [Inspect a NetworkX patch](results/upstream-agent/review-01/networkx-raw.json) · [See its upstream test results](experiments/upstream/agent/RESULTS.md#networkx)
+**[Read the seven-project study (PDF)](output/pdf/upstream-repair-study.pdf)** · [Inspect a NetworkX patch](results/upstream-agent/review-01/networkx-raw.json) · [See its upstream test results](experiments/upstream/agent/RESULTS.md#networkx)
 
 | Experiment | What counted as a repair? | Result |
 |---|---|---|
@@ -72,7 +72,7 @@ The wrapper issues a temporary token for the dedicated local SonarQube instance 
 
 ## Evidence and provenance
 
-- [Technical report](docs/TECHNICAL_REPORT.md) and [printable report](output/pdf/vericode-report.pdf)
+- [Ten-case iterative repair pilot report](docs/TECHNICAL_REPORT.md)
 - [Success intervals](results/figures/p0-01/01-verified-repairs.png), [ten-case breakdown](results/figures/p0-01/02-case-outcomes.png), and [computational cost](results/figures/p0-01/03-cost-performance.png)
 - [Research protocol](docs/RESEARCH_PROTOCOL.md), [architecture decisions](docs/DECISION_LOG.md), and [engineering pilots](docs/PROGRESS.md)
 - [Exploratory follow-up on the review instruction](experiments/self-check/RESULTS.md)

@@ -1,6 +1,6 @@
 # Seven-project repair study
 
-**Across the three newly tested rules, all three conditions passed the same one of three complete groups.** All nine replies met the format contract, compiled and ran. Across seven projects and five Sonar rules, the raw condition gained two complete repairs over tests alone after code extraction. Both gains occurred on S8493, in NetworkX and PyPDF2. The same warning improved more-itertools from 0/4 to 3/4. Its remaining failure concerned when invalid input raises. [Illustrated report](../../../output/pdf/upstream-repair-study.pdf) · [One-page brief](../../../output/pdf/upstream-repair-brief.pdf)
+**Across the three newly tested rules, all three conditions passed the same one of three complete groups.** All nine replies met the format contract, compiled and ran. Across seven projects and five Sonar rules, the raw condition gained two complete repairs over tests alone after code extraction. Both gains occurred on S8493, in NetworkX and PyPDF2. The same warning improved more-itertools from 0/4 to 3/4. Its remaining failure concerned when invalid input raises. [Full seven-project report (PDF)](../../../output/pdf/upstream-repair-study.pdf)
 
 | New project and rule | Buggy parent | Tests alone | With raw finding | With explained finding | Maintainer |
 |---|---:|---:|---:|---:|---:|
@@ -43,12 +43,11 @@ git clone --bare --single-branch https://github.com/sympy/sympy.git .local/rule-
 
 To collect a separate set of responses, start the pinned model and run `run.py generate --trees .local/rules-inputs --records .local/new-rule-run` from the appropriate script path. To replicate the supplementary static check, start the local Sonar service with JDK 21 and run `experiments/upstream/rules/post_scan.py` under the orchestration interpreter with `--trees .local/rules-inputs --output .local/rule-rescan.json`. Fresh analysis IDs and timings will differ. [Local model and scanner setup](../../../README.md#reproduce-the-phase-4-comparison)
 
-Rebuild the artwork with Matplotlib 3.10.8, then compile both PDFs with Typst 0.15. The figure directory includes SVG and 300 dpi PNG versions. [Per-case results](../../../results/figures/upstream/04-rule-outcomes.svg) · [Format and behavioral endpoints](../../../results/figures/upstream/05-format-and-behavior.svg) · [Post-repair warning counts](../../../results/figures/upstream/06-post-repair-findings.svg)
+Rebuild the artwork with Matplotlib 3.10.8, then compile the seven-project report with Typst 0.15. The figure directory includes SVG and 300 dpi PNG versions. [Per-case results](../../../results/figures/upstream/04-rule-outcomes.svg) · [Format and behavioral endpoints](../../../results/figures/upstream/05-format-and-behavior.svg) · [Post-repair warning counts](../../../results/figures/upstream/06-post-repair-findings.svg)
 
 ```sh
 python experiments/upstream/rules/plot_rules.py
 typst compile --root . experiments/upstream/extension/report/article.typ output/pdf/upstream-repair-study.pdf
-typst compile --root . experiments/upstream/extension/report/brief.typ output/pdf/upstream-repair-brief.pdf
 ```
 
 The accepted upstream changes and their licenses provide provenance for the historical code excerpts. [TheAlgorithms fix](https://github.com/TheAlgorithms/Python/commit/2595cf059d677c39513a9d75f1736bc5b84d6298) · [License](licenses/tree.txt) · [boltons fix](https://github.com/mahmoud/boltons/commit/469bb2679433b1229ba3978bdbc0e5bad5aac3ee) · [License](licenses/exports.txt) · [SymPy fix](https://github.com/sympy/sympy/commit/514a00afdd828ba48a7e3f0863ece80c8a401549) · [License](licenses/subtract.txt)
